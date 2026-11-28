@@ -73,9 +73,9 @@ Meteor.methods({
         const unSeenIndex = theGroup?.messages?.length - 1;
         await Meteor.callAsync(
           'createGroupNotification',
-          host,
           values,
-          unSeenIndex
+          unSeenIndex,
+          host
         );
       }
     } catch (error) {
@@ -83,126 +83,117 @@ Meteor.methods({
     }
   },
 
-  async createGroupNotification(host, values, unSeenIndex) {
+  async createGroupNotification(values, unSeenIndex, host) {
     const user = await Meteor.userAsync();
     if (!user) {
       throw new Meteor.Error('Not allowed!');
     }
 
-    const contextId = values.contextId;
+    const contextId = values?.contextId;
 
-    try {
-      const theGroup = await Groups.findOneAsync(contextId);
-      const members = await Meteor.users
-        .find({ 'groups.groupId': theGroup._id })
-        .fetchAsync();
+    // Assumes in scope: `user`, `host`, `unSeenIndex`, `contextId`.
+    // unSeenIndex MUST be defined by the caller — it was undefined before,
+    // which threw on every notification write.
 
-      if (!members || members.length < 1) {
-        return;
-      }
-      await Promise.all(
-        members.map(async (member) => {
-          if (!member || member._id === user._id) {
-            return;
-          }
-          let contextIdIndex = -1;
-          for (let i = 0; i < member.notifications?.length; i += 1) {
-            if (member.notifications[i].contextId === contextId) {
-              contextIdIndex = i;
-              break;
-            }
-          }
-
-          if (contextIdIndex !== -1) {
-            const notifications = [...member.notifications];
-            notifications[contextIdIndex].count += 1;
-            if (!notifications[contextIdIndex].unSeenIndexes) {
-              notifications[contextIdIndex].unSeenIndexes = [];
-            }
-
-            notifications[contextIdIndex].unSeenIndexes?.push(unSeenIndex);
-            await Meteor.users.updateAsync(member._id, {
-              $set: {
-                notifications,
-              },
-            });
-          } else {
-            await Meteor.users.updateAsync(member._id, {
-              $push: {
-                notifications: {
-                  title: theGroup.title,
-                  count: 1,
-                  context: 'groups',
-                  contextId: theGroup._id,
-                  host,
-                  unSeenIndexes: [unSeenIndex],
-                },
-              },
-            });
-          }
-          const memberEmail = member.emails[0]?.address;
-          if (!memberEmail) {
-            return;
-          }
-          const lang = member.lang || 'en';
-          const tr = mailtranslations[lang];
-          await Meteor.callAsync(
-            'sendEmail',
-            memberEmail,
-            tr.newGroupMessage.subject(theGroup.title),
-            tr.newGroupMessage.text(theGroup.title, host, theGroup._id)
-          );
-        })
-      );
-    } catch (error) {
-      console.log('error', error);
-      throw new Meteor.Error(error);
+    const theGroup = await Groups.findOneAsync(contextId);
+    if (!theGroup) {
+      // Group deleted between message insert and notification fan-out.
+      return;
     }
+
+    const members = await Meteor.users
+      .find({ 'groups.groupId': theGroup._id })
+      .fetchAsync();
+
+    const results = await Promise.allSettled(
+      members.map(async (member) => {
+        if (!member || member._id === user._id) {
+          return;
+        }
+
+        // Atomic upsert-or-increment. Avoids the read-modify-write race
+        // (and the shallow-copy bug) the old code had.
+        const updated = await Meteor.users.updateAsync(
+          { _id: member._id, 'notifications.contextId': theGroup._id },
+          {
+            $inc: { 'notifications.$.count': 1 },
+            $push: { 'notifications.$.unSeenIndexes': unSeenIndex },
+          }
+        );
+
+        if (updated === 0) {
+          await Meteor.users.updateAsync(member._id, {
+            $push: {
+              notifications: {
+                title: theGroup.title,
+                count: 1,
+                context: 'groups',
+                contextId: theGroup._id,
+                host,
+                unSeenIndexes: [unSeenIndex],
+              },
+            },
+          });
+        }
+
+        const memberEmail = member.emails?.[0]?.address;
+        if (!memberEmail) {
+          return;
+        }
+
+        const lang = member.lang || 'en';
+        const t = mailtranslations[lang] ?? mailtranslations.en;
+        const subject = t?.newGroupMessage?.subject?.(theGroup.title);
+        const text = t?.newGroupMessage?.text?.(
+          theGroup.title,
+          host,
+          theGroup._id
+        );
+        if (!subject || !text) {
+          return;
+        }
+
+        await Meteor.callAsync('sendEmail', memberEmail, subject, text);
+      })
+    );
+
+    results.forEach((r, i) => {
+      if (r.status === 'rejected') {
+        console.error('group notification failed', members[i]._id, r.reason);
+      }
+    });
   },
 
-  async removeNotification(contextId, messageIndex) {
+  async removeNotification({ contextId, messageIndex }) {
+    check(contextId, String);
+    check(messageIndex, Match.Maybe(Number));
+
     const user = await Meteor.userAsync();
-    if (!user) {
-      throw new Meteor.Error('Not allowed!');
+    if (!user) throw new Meteor.Error('not-authorized');
+
+    // Build the update conditionally: the index-pull only applies to
+    // notifications that track individual events (group chat).
+    const update = { $inc: { 'notifications.$.count': -1 } };
+    if (messageIndex !== undefined) {
+      update.$pull = { 'notifications.$.unSeenIndexes': messageIndex };
     }
 
-    try {
-      const notifications = [...user.notifications];
-      if (!notifications) {
-        return;
-      }
+    const updated = await Meteor.users.updateAsync(
+      { _id: user._id, 'notifications.contextId': contextId },
+      update
+    );
 
-      const notificationIndex = notifications.findIndex(
-        (notification) => notification.contextId === contextId
-      );
+    if (updated === 0) return false; // nothing to remove
 
-      if (notificationIndex < 0) {
-        return;
-      }
+    // Prune the entry once count bottoms out.
+    await Meteor.users.updateAsync(
+      {
+        _id: user._id,
+        notifications: { $elemMatch: { contextId, count: { $lte: 0 } } },
+      },
+      { $pull: { notifications: { contextId } } }
+    );
 
-      notifications[notificationIndex].count -= 1;
-
-      let newNotifications;
-      if (notifications[notificationIndex].count === 0) {
-        newNotifications = notifications.filter(
-          (notification, index) => index !== notificationIndex
-        );
-      } else {
-        const newUnSeenIndexes = notifications[
-          notificationIndex
-        ].unSeenIndexes.filter((unSeenIndex) => unSeenIndex !== messageIndex);
-        notifications[notificationIndex].unSeenIndexes = newUnSeenIndexes;
-        newNotifications = notifications;
-      }
-
-      await Meteor.users.updateAsync(user._id, {
-        $set: {
-          notifications: newNotifications,
-        },
-      });
-    } catch (error) {
-      console.log('error', error);
-      throw new Meteor.Error(error);
-    }
+    return true;
   },
 });

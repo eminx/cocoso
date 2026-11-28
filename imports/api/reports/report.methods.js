@@ -1,9 +1,73 @@
 import { Meteor } from 'meteor/meteor';
 import { check, Match } from 'meteor/check';
 
+import Memberships from '/imports/api/memberships/membership';
+
 import Reports from './report';
+import mailtranslations from './mailtranslations';
 import { isAdmin } from '../users/user.roles';
 import { getHost } from '../_utils/shared';
+
+async function createNotificationForAdmins(
+  { context, contextId, host, title },
+  { subject, text }
+) {
+  check(context, String);
+  check(contextId, String);
+  check(host, String);
+  check(title, Match.Maybe(String));
+  check(subject, Function);
+  check(text, Function);
+
+  const memberships = await Memberships.find({
+    host,
+    role: 'admin',
+  }).fetchAsync();
+
+  const results = await Promise.allSettled(
+    memberships.map(async (m) => {
+      const member = await Meteor.users.findOneAsync(m.userId);
+      if (!member) return;
+      const updated = await Meteor.users.updateAsync(
+        { _id: member._id, 'notifications.contextId': contextId },
+        { $inc: { 'notifications.$.count': 1 } }
+      );
+      if (updated === 0) {
+        await Meteor.users.updateAsync(member._id, {
+          $push: {
+            notifications: {
+              title,
+              count: 1,
+              context,
+              contextId,
+              host,
+            },
+          },
+        });
+      }
+      const memberEmail = member.emails?.[0]?.address;
+      if (!memberEmail) {
+        return;
+      }
+      const userLang = member.lang ?? 'en';
+      await Meteor.callAsync(
+        'sendEmail',
+        memberEmail,
+        subject(userLang),
+        text(userLang)
+      );
+    })
+  );
+  results.forEach((r, i) => {
+    if (r.status === 'rejected') {
+      console.error(
+        'admin notification failed',
+        memberships[i].userId,
+        r.reason
+      );
+    }
+  });
+}
 
 Meteor.methods({
   async reports_create({
@@ -29,11 +93,15 @@ Meteor.methods({
         'Please describe the issue.'
       );
 
-    const reportedUser = await Meteor.users.findOneAsync(reportedUserId);
+    const reportedUser = reportedUserId
+      ? await Meteor.users.findOneAsync(reportedUserId)
+      : null;
     const host = getHost(this);
-    const reportedLink = `https://${host}${reportedPathname}`;
+    const reportedLink = reportedPathname
+      ? `https://${host}${reportedPathname}`
+      : undefined;
 
-    return Reports.insertAsync({
+    const newReportId = await Reports.insertAsync({
       contentId: contentId ?? undefined,
       contentType,
       description: description.trim(),
@@ -46,6 +114,36 @@ Meteor.methods({
       status: 'pending',
       createdAt: new Date(),
     });
+
+    const tr = mailtranslations;
+
+    try {
+      await createNotificationForAdmins(
+        {
+          contextId: newReportId,
+          context: 'admin/reports',
+          host,
+          title: reportedTitle,
+        },
+        {
+          subject: (userLang) =>
+            (tr[userLang] ?? tr.en)?.newReport?.subject(reportedTitle),
+          text: (userLang) =>
+            (tr[userLang] ?? tr.en)?.newReport?.text(
+              reportedTitle,
+              host,
+              newReportId
+            ),
+        }
+      );
+    } catch (err) {
+      console.error(
+        'report created but admin notification failed',
+        newReportId,
+        err
+      );
+    }
+    return newReportId;
   },
 
   async getReports() {
@@ -57,10 +155,9 @@ Meteor.methods({
     if (!user.isSuperAdmin && !isAdminUser)
       throw new Meteor.Error('not-authorized');
 
-    const reports = await Reports.find(
-      {},
-      { sort: { createdAt: -1 } }
-    ).fetchAsync();
+    const reports = await Reports.find(isSuperAdmin ? {} : { host }, {
+      sort: { createdAt: -1 },
+    }).fetchAsync();
 
     const userIds = [
       ...new Set(
@@ -85,7 +182,7 @@ Meteor.methods({
 
   async reports_updateStatus({ reportId, status, reviewNote }) {
     check(reportId, String);
-    check(status, String);
+    check(status, Match.OneOf('pending', 'reviewed', 'resolved', 'rejected'));
     check(reviewNote, Match.Maybe(String));
 
     const user = await Meteor.userAsync();
@@ -96,7 +193,10 @@ Meteor.methods({
     if (!user.isSuperAdmin && !isAdminUser)
       throw new Meteor.Error('not-authorized');
 
-    return Reports.updateAsync(reportId, {
+    const report = await Reports.findOneAsync({ _id: reportId, host });
+    if (!report) throw new Meteor.Error('not-found');
+
+    const updated = await Reports.updateAsync(reportId, {
       $set: {
         status,
         reviewNote: reviewNote ?? '',
@@ -104,5 +204,23 @@ Meteor.methods({
         reviewedAt: new Date(),
       },
     });
+
+    // Once the report reaches a terminal state, no admin needs to act on it
+    // anymore — clear every notification that pointed at it.
+    if (status === 'resolved' || status === 'rejected') {
+      try {
+        await Meteor.users.updateAsync(
+          { 'notifications.contextId': reportId },
+          { $pull: { notifications: { contextId: reportId } } },
+          { multi: true }
+        );
+      } catch (err) {
+        // Status update already succeeded; don't fail the method over
+        // notification cleanup. The next dismiss / prune will catch stragglers.
+        console.error('failed to clear report notifications', reportId, err);
+      }
+    }
+
+    return updated;
   },
 });

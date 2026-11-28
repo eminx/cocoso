@@ -14,7 +14,7 @@ import '../../api/memberships/membershipConflictReport';
 import '../../api/memberships/membershipMigration.methods';
 import '../../api/users/user';
 import '../../api/users/user.roles';
-import '../../api/users/user.admin';
+import '../../api/users/admin.methods';
 import '../../api/users/user.methods';
 import '../../api/users/user.publications';
 import '../../api/pages/page';

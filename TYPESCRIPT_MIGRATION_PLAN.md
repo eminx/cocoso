@@ -13,18 +13,23 @@
 ---
 
 ## Phase 1: UI Components (Low Risk)
+
 **Priority: HIGH | Estimated Files: ~97 .jsx files**
 
 ### Strategy
+
 Migrate remaining React components from `.jsx` to `.tsx`. This is the safest phase as UI components are relatively isolated and many have already been migrated.
 
 ### Prerequisites
+
 1. Install additional type definitions:
+
 ```bash
 npm install --save-dev @types/react @types/react-table @types/react-big-calendar @types/react-color @types/react-csv @types/react-helmet @types/react-quill
 ```
 
 2. Create shared type definitions file:
+
 ```typescript
 // imports/ui/types.ts
 import type { Meteor } from 'meteor/meteor';
@@ -83,9 +88,11 @@ export interface Work extends BaseDocument {
 ### Migration Steps
 
 #### Step 1.1: Core UI Components (10 files)
+
 **Risk: Low | Dependencies: Minimal**
 
 Files to migrate:
+
 - `imports/ui/core/Checkbox.jsx` → `.tsx`
 - `imports/ui/core/RadioButtons.jsx` → `.tsx`
 - `imports/ui/generic/Tag.jsx` → `.tsx`
@@ -98,6 +105,7 @@ Files to migrate:
 - `imports/ui/layout/DummyWrapper.jsx` → `.tsx`
 
 **Migration Pattern Example**:
+
 ```typescript
 // Before: Checkbox.jsx
 import React from 'react';
@@ -131,9 +139,11 @@ export default function Checkbox({ label, checked, onChange }: CheckboxProps) {
 ```
 
 #### Step 1.2: Entry Components (9 files)
+
 **Risk: Low | Dependencies: Generic components**
 
 Files to migrate:
+
 - `imports/ui/entry/ActionDates.jsx` → `.tsx`
 - `imports/ui/entry/BackLink.jsx` → `.tsx`
 - `imports/ui/entry/DeleteEntryHandler.jsx` → `.tsx`
@@ -141,9 +151,11 @@ Files to migrate:
 - `imports/ui/entry/Terms.jsx` → `.tsx`
 
 #### Step 1.3: Form Components (17 files)
+
 **Risk: Medium | Dependencies: React Hook Form, validation**
 
 Files to migrate:
+
 - `imports/ui/forms/DatesAndTimes.jsx` → `.tsx`
 - `imports/ui/forms/EditEntryHandler.jsx` → `.tsx`
 - `imports/ui/forms/EntryFormHandler.jsx` → `.tsx`
@@ -154,6 +166,7 @@ Files to migrate:
 - `imports/ui/forms/UploadHelpers.jsx` → `.tsx`
 
 **Key Patterns**:
+
 ```typescript
 // React Hook Form typing
 import { useForm } from 'react-hook-form';
@@ -168,7 +181,11 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 function MyForm() {
-  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>({
     resolver: zodResolver(formSchema),
   });
 
@@ -179,9 +196,11 @@ function MyForm() {
 ```
 
 #### Step 1.4: Listing Components (9 files)
+
 **Risk: Low | Dependencies: Pagination, filtering**
 
 Files to migrate:
+
 - `imports/ui/listing/FiltrerSorter.jsx` → `.tsx`
 - `imports/ui/listing/HostFiltrer.jsx` → `.tsx`
 - `imports/ui/listing/InfiniteScroller.jsx` → `.tsx`
@@ -192,9 +211,11 @@ Files to migrate:
 - `imports/ui/listing/VirtualGridLister.jsx` → `.tsx`
 
 #### Step 1.5: Layout Components (10 files)
+
 **Risk: Medium | Dependencies: Router, i18n**
 
 Files to migrate:
+
 - `imports/ui/layout/ChangeLanguageMenu.jsx` → `.tsx`
 - `imports/ui/layout/FeedbackForm.jsx` → `.tsx`
 - `imports/ui/layout/Gridder.jsx` → `.tsx`
@@ -205,9 +226,11 @@ Files to migrate:
 - `imports/ui/layout/UserPopup.jsx` → `.tsx`
 
 #### Step 1.6: Page Components (42 files)
+
 **Risk: Medium-High | Dependencies: All above components**
 
 Groups:
+
 - **Admin pages** (13 files): `imports/ui/pages/admin/**/*.jsx`
 - **Auth pages** (1 file): `imports/ui/pages/auth/SignupPage.jsx`
 - **Activity pages** (3 files): `imports/ui/pages/activities/*.jsx`
@@ -221,19 +244,23 @@ Groups:
 - **Works pages** (3 files): `imports/ui/pages/works/**/*.jsx`
 
 #### Step 1.7: Chattery Components (2 files)
+
 **Risk: Low | Dependencies: Chat context**
 
 Files to migrate:
+
 - `imports/ui/chattery/ChatteryBubble.jsx` → `.tsx`
 - `imports/ui/chattery/ChatteryInput.jsx` → `.tsx`
 
 ### Testing Strategy
+
 - After each sub-step, run: `npm run lint` to check for TypeScript errors
 - Test affected pages manually in the browser
 - Ensure no runtime errors in console
 - Verify all imports resolve correctly
 
 ### Success Criteria
+
 - ✅ All `.jsx` files in `imports/ui/` converted to `.tsx`
 - ✅ No TypeScript compilation errors
 - ✅ All components render correctly
@@ -243,15 +270,19 @@ Files to migrate:
 ---
 
 ## Phase 2: Utilities & Helpers (Medium Risk)
+
 **Priority: HIGH | Estimated Files: ~20 .js files**
 
 ### Strategy
+
 Migrate utility functions, helpers, and shared code. These are used across the application, so careful typing is critical.
 
 **IMPORTANT**: Keep SimpleSchema utilities for MongoDB collections. Add Zod schemas for method/form validation.
 
 ### Prerequisites
+
 1. Create utility type definitions:
+
 ```typescript
 // imports/api/_utils/types.ts
 export interface MailOptions {
@@ -277,13 +308,16 @@ export interface ValidationError {
 ### Migration Steps
 
 #### Step 2.1: Schema Utilities (2 files)
+
 **Risk: MEDIUM | Impact: Database models**
 
 Files to migrate:
+
 - `imports/api/_utils/schemas.js` → `.ts`
 - `imports/api/_utils/shared.js` → `.ts`
 
 **KEEP SimpleSchema + ADD Zod Pattern**:
+
 ```typescript
 // schemas.ts - HYBRID APPROACH
 import SimpleSchema from 'simpl-schema';
@@ -297,7 +331,8 @@ export const Schemas = {
   },
   Hostname: {
     type: String,
-    regEx: /^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]).)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9])$/,
+    regEx:
+      /^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]).)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9])$/,
   },
   Email: {
     type: String,
@@ -317,7 +352,12 @@ export const Schemas = {
 // ADD Zod schemas - for method inputs and TypeScript types
 export const ZodSchemas = {
   Id: z.string().regex(/^[a-zA-Z0-9]{17}$/, 'Invalid ID format'),
-  Hostname: z.string().regex(/^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]).)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9])$/, 'Invalid hostname'),
+  Hostname: z
+    .string()
+    .regex(
+      /^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]).)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9])$/,
+      'Invalid hostname'
+    ),
   Email: z.string().email().optional(),
   Src: z.string().url(),
   Avatar: z.object({
@@ -334,14 +374,17 @@ export { SimpleSchema };
 ```
 
 #### Step 2.2: Mail Services (3 files)
+
 **Risk: Medium | Dependencies: Email templates, SMTP**
 
 Files to migrate:
+
 - `imports/api/_utils/services/mails/mail.helpers.js` → `.ts`
 - `imports/api/_utils/services/mails/mail.smtp.js` → `.ts`
 - `imports/api/_utils/services/mails/templates.mails.js` → `.ts`
 
 **Typing Pattern**:
+
 ```typescript
 // mail.helpers.ts
 interface MailTemplate {
@@ -355,12 +398,16 @@ interface MailContext {
   [key: string]: any;
 }
 
-export function generateMail(template: string, context: MailContext): MailTemplate {
+export function generateMail(
+  template: string,
+  context: MailContext
+): MailTemplate {
   // implementation
 }
 ```
 
 ### Testing Strategy
+
 - Unit test each utility function after migration
 - Verify imports in dependent files
 - Test mail sending functionality
@@ -368,6 +415,7 @@ export function generateMail(template: string, context: MailContext): MailTempla
 - Run `npm run lint`
 
 ### Success Criteria
+
 - ✅ All utility files in `imports/api/_utils/` converted to `.ts`
 - ✅ Zod schemas created for validation
 - ✅ No TypeScript errors
@@ -377,18 +425,23 @@ export function generateMail(template: string, context: MailContext): MailTempla
 ---
 
 ## Phase 3: Data Models (High Risk)
+
 **Priority: MEDIUM | Estimated Files: ~50 .js files**
 
 ### Strategy
+
 Migrate Mongo collection definitions and model files. This phase replaces SimpleSchema with Zod for better TypeScript integration.
 
 ### Prerequisites
+
 1. Install Meteor type definitions:
+
 ```bash
 npm install --save-dev @types/meteor
 ```
 
 2. Create base model types:
+
 ```typescript
 // imports/api/types/base.ts
 export interface BaseModel {
@@ -411,12 +464,15 @@ export interface AuthoredModel extends HostedModel {
 ### Migration Steps
 
 #### Step 3.1: Works Model (1 file)
+
 **Risk: MEDIUM | Dependencies: Categories, Documents**
 
 File to migrate:
+
 - `imports/api/works/work.js` → `.ts`
 
 **Migration Pattern - KEEP SimpleSchema for Collections**:
+
 ```typescript
 // Before: work.js
 import { Mongo } from 'meteor/mongo';
@@ -507,17 +563,23 @@ export const CreateWorkInputSchema = z.object({
   shortDescription: z.string().optional(),
   longDescription: z.string().default(''),
   additionalInfo: z.string().optional(),
-  category: z.object({
-    categoryId: ZodSchemas.Id,
-    label: z.string(),
-    color: z.string().optional(),
-  }).optional(),
+  category: z
+    .object({
+      categoryId: ZodSchemas.Id,
+      label: z.string(),
+      color: z.string().optional(),
+    })
+    .optional(),
   contactInfo: z.string().optional(),
-  documents: z.array(z.object({
-    documentId: z.string(),
-    downloadUrl: z.string(),
-    label: z.string(),
-  })).optional(),
+  documents: z
+    .array(
+      z.object({
+        documentId: z.string(),
+        downloadUrl: z.string(),
+        label: z.string(),
+      })
+    )
+    .optional(),
   images: z.array(z.string()).optional(),
   showAvatar: z.boolean().optional(),
 });
@@ -534,9 +596,11 @@ export default Works;
 ```
 
 #### Step 3.2: Other Models (Follow same pattern)
+
 Migrate in order of dependencies:
 
 **Group A: Independent Models** (5 files)
+
 - `imports/api/keywords/keyword.js` → `.ts`
 - `imports/api/platform/platform.js` → `.ts`
 - `imports/api/hosts/host.js` → `.ts`
@@ -544,9 +608,11 @@ Migrate in order of dependencies:
 - `imports/api/newsletters/newsletter.js` → `.ts`
 
 **Group B: User-dependent Models** (1 file)
+
 - `imports/api/users/user.js` → `.ts`
 
 **Group C: Content Models** (7 files)
+
 - `imports/api/activities/activity.js` → `.ts`
 - `imports/api/resources/resource.js` → `.ts`
 - `imports/api/pages/page.js` → `.ts`
@@ -556,25 +622,30 @@ Migrate in order of dependencies:
 - `imports/api/composablepages/composablepage.js` → `.ts`
 
 #### Step 3.3: Helper Files (8 files)
+
 **Risk: Medium | Dependencies: Models**
 
 Files to migrate:
+
 - `imports/api/activities/activity.helpers.js` → `.ts`
 - `imports/api/groups/group.helpers.js` → `.ts`
 - `imports/api/composablepages/composablepage.helpers.js` → `.ts`
 - `imports/api/users/user.roles.js` → `.ts`
-- `imports/api/users/user.admin.js` → `.ts`
+- `imports/api/users/admin.methods.js` → `.ts`
 
 #### Step 3.4: Mail-related Files (4 files)
+
 **Risk: Low | Dependencies: Mail utilities from Phase 2**
 
 Files to migrate:
+
 - `imports/api/activities/activity.mails.js` → `.ts`
 - `imports/api/activities/mailtranslations.js` → `.ts`
 - `imports/api/groups/group.mails.js` → `.ts`
 - `imports/api/groups/mailtranslations.js` → `.ts`
 
 ### Testing Strategy
+
 - After each model migration:
   - Test CRUD operations in Meteor shell
   - Verify Zod validation works correctly
@@ -584,6 +655,7 @@ Files to migrate:
 - Manually test features using each model
 
 ### Success Criteria
+
 - ✅ All model files converted to `.ts`
 - ✅ Zod schemas replace SimpleSchema
 - ✅ Type-safe collections created
@@ -594,14 +666,18 @@ Files to migrate:
 ---
 
 ## Phase 4: Server & Startup (High Risk)
+
 **Priority: MEDIUM | Estimated Files: ~8 .js files**
 
 ### Strategy
+
 Migrate server entry points, startup code, and configuration files. This affects application initialization and server-side logic.
 
 ### Prerequisites
+
 1. Ensure all previous phases completed successfully
 2. Create server type definitions:
+
 ```typescript
 // server/types.ts
 import type { Meteor } from 'meteor/meteor';
@@ -634,17 +710,18 @@ declare module 'meteor/meteor' {
 ### Migration Steps
 
 #### Step 4.1: Constants (1 file)
+
 **Risk: Low | Dependencies: None**
 
 File to migrate:
+
 - `imports/startup/constants.js` → `.ts`
 
 **Pattern**:
+
 ```typescript
 // Before: constants.js
-export const defaultCategories = [
-  { label: 'Art', color: 'blue' },
-];
+export const defaultCategories = [{ label: 'Art', color: 'blue' }];
 
 // After: constants.ts
 export interface Category {
@@ -658,12 +735,15 @@ export const defaultCategories: readonly Category[] = [
 ```
 
 #### Step 4.2: i18n Configuration (1 file)
+
 **Risk: Medium | Dependencies: i18next**
 
 File to migrate:
+
 - `imports/startup/i18n.js` → `.ts`
 
 **Pattern**:
+
 ```typescript
 // i18n.ts
 import i18n from 'i18next';
@@ -687,15 +767,18 @@ export default i18n;
 ```
 
 #### Step 4.3: Server Startup Files (3 files)
+
 **Risk: HIGH | Impact: Server initialization**
 
 Files to migrate:
+
 - `imports/startup/server/api.js` → `.ts`
 - `imports/startup/server/migrations.js` → `.ts`
 - `imports/startup/server/serverRenderer.js` → `.tsx`
 - `imports/startup/server/index.js` → `.ts`
 
 **Pattern for api.ts**:
+
 ```typescript
 // api.ts - Import all server-side code
 import '../api/users/user.methods';
@@ -714,6 +797,7 @@ if (Meteor.isServer) {
 ```
 
 **Pattern for migrations.ts**:
+
 ```typescript
 // migrations.ts
 import { Meteor } from 'meteor/meteor';
@@ -744,13 +828,16 @@ if (Meteor.isServer) {
 ```
 
 #### Step 4.4: Entry Points (2 files)
+
 **Risk: CRITICAL | Impact: Application startup**
 
 Files to migrate:
+
 - `server/main.js` → `.ts`
 - `client/main.js` → `.ts` (or `.tsx` if has JSX)
 
 **Pattern for server/main.ts**:
+
 ```typescript
 // server/main.ts
 import { Meteor } from 'meteor/meteor';
@@ -763,6 +850,7 @@ Meteor.startup(() => {
 ```
 
 **Pattern for client/main.tsx**:
+
 ```typescript
 // client/main.tsx
 import { Meteor } from 'meteor/meteor';
@@ -780,6 +868,7 @@ Meteor.startup(() => {
 ```
 
 ### Testing Strategy
+
 - **CRITICAL**: Test in development environment first
 - Verify server starts without errors
 - Check all publications load correctly
@@ -789,6 +878,7 @@ Meteor.startup(() => {
 - Verify i18n loads correctly
 
 ### Success Criteria
+
 - ✅ Server starts successfully
 - ✅ Client connects to server
 - ✅ All startup code executes without errors
@@ -799,14 +889,17 @@ Meteor.startup(() => {
 ---
 
 ## Phase 5: Methods & Publications - REFACTOR LAST (Highest Risk)
+
 **Priority: LOW | Estimated Files: ~30 .js files**
 
 ### Strategy
+
 **NOTE**: User plans to refactor these files, so migration can happen during or after refactoring. This phase provides guidance for when you're ready.
 
 ### Files to Migrate
 
 #### Publications (10 files)
+
 - `imports/api/activities/activity.publications.js` → `.ts`
 - `imports/api/chats/chat.publications.js` → `.ts`
 - `imports/api/documents/document.publications.js` → `.ts`
@@ -818,6 +911,7 @@ Meteor.startup(() => {
 - `imports/api/works/work.publications.js` → `.ts`
 
 #### Methods (12 files)
+
 - `imports/api/activities/activity.methods.js` → `.ts`
 - `imports/api/chats/chat.methods.js` → `.ts`
 - `imports/api/composablepages/composablepage.methods.js` → `.ts`
@@ -896,7 +990,7 @@ interface WorksPublicationArgs {
   host?: string;
 }
 
-Meteor.publish('works.list', function(args: WorksPublicationArgs = {}) {
+Meteor.publish('works.list', function (args: WorksPublicationArgs = {}) {
   const { limit = 10, host } = args;
 
   // Authorization check
@@ -935,6 +1029,7 @@ When you refactor methods/publications, consider:
 5. **Add comprehensive error handling** with typed errors
 
 ### Success Criteria (When Ready)
+
 - ✅ All methods converted to `.ts`
 - ✅ All publications converted to `.ts`
 - ✅ Zod validation for all method inputs
@@ -951,26 +1046,27 @@ As part of the migration, duplicate and inconsistent type definitions across the
 
 ### Consolidated Types in `/imports/ui/types.ts`
 
-| Type | Used In | Notes |
-|------|---------|-------|
-| `User` | User-related components | Extends `Meteor.User` |
-| `BaseDocument` | All document types | Base for MongoDB documents |
-| `Category` | Works, embedded categories | Uses `categoryId` for embedded docs |
-| `DocumentFile` | Works, Groups | File attachments |
-| `Work` | Work-related components | Extends `BaseDocument` |
-| `MenuItem` | Host settings, navigation | Menu configuration |
-| `Host` | Entry pages, listing components | Platform/organization host |
-| `Document` | Groups, Resources, Works | Generic document attachment |
-| `DotsProps` | `EmblaSlider`, `NiceSlider` | Slider dot indicators |
-| `SelectedResource` | `CalendarActivityForm`, `PublicActivityForm` | Resource selection in forms |
-| `Message` | `Chattery`, `ChatteryWindow` | Chat messages |
-| `MeteorUser` | `mail.methods.ts`, `aws.slingshot.ts` | Server-side user references |
-| `DateAndTime` | `DatesAndTimes`, `CalendarActivityForm`, `PublicActivityForm` | Activity date/time occurrences |
-| `CategoryItem` | `CategoriesAdmin`, `WorkForm` | MongoDB category documents (with `_id`) |
+| Type               | Used In                                                       | Notes                                   |
+| ------------------ | ------------------------------------------------------------- | --------------------------------------- |
+| `User`             | User-related components                                       | Extends `Meteor.User`                   |
+| `BaseDocument`     | All document types                                            | Base for MongoDB documents              |
+| `Category`         | Works, embedded categories                                    | Uses `categoryId` for embedded docs     |
+| `DocumentFile`     | Works, Groups                                                 | File attachments                        |
+| `Work`             | Work-related components                                       | Extends `BaseDocument`                  |
+| `MenuItem`         | Host settings, navigation                                     | Menu configuration                      |
+| `Host`             | Entry pages, listing components                               | Platform/organization host              |
+| `Document`         | Groups, Resources, Works                                      | Generic document attachment             |
+| `DotsProps`        | `EmblaSlider`, `NiceSlider`                                   | Slider dot indicators                   |
+| `SelectedResource` | `CalendarActivityForm`, `PublicActivityForm`                  | Resource selection in forms             |
+| `Message`          | `Chattery`, `ChatteryWindow`                                  | Chat messages                           |
+| `MeteorUser`       | `mail.methods.ts`, `aws.slingshot.ts`                         | Server-side user references             |
+| `DateAndTime`      | `DatesAndTimes`, `CalendarActivityForm`, `PublicActivityForm` | Activity date/time occurrences          |
+| `CategoryItem`     | `CategoriesAdmin`, `WorkForm`                                 | MongoDB category documents (with `_id`) |
 
 ### Re-exported Types from `/imports/api/_utils/shared.ts`
 
 These types are re-exported from `types.ts` for convenience:
+
 - `Activity`, `Resource`, `ResourceForCombo`, `Booking`, `DateTimeOccurrence`, `Group`, `CategoryLabel`
 
 ### Why This Won't Break the App
@@ -980,6 +1076,7 @@ These types are re-exported from `types.ts` for convenience:
 2. **Re-exports maintained** - Files like `DatesAndTimes.tsx` still re-export types for backward compatibility with existing imports.
 
 3. **Backward compatible** - The shared types are supersets of the original local types:
+
    - `DateAndTime` includes both `attendees` (from PublicActivityForm) and `isConflictHard` (from CalendarActivityForm)
    - `CategoryItem` includes both `_id`/`label` (from CategoriesAdmin) and optional `categoryId`/`color` (from WorkForm)
    - `MeteorUser` includes `emails` array (from mail.methods) while aws.slingshot only used `username`
@@ -989,6 +1086,7 @@ These types are re-exported from `types.ts` for convenience:
 ### Files Updated to Use Shared Types
 
 **UI Components:**
+
 - `imports/ui/chattery/ChatteryWindow.tsx` - `Message`
 - `imports/ui/chattery/Chattery.tsx` - `Message`
 - `imports/ui/generic/EmblaSlider.tsx` - `DotsProps`
@@ -1003,6 +1101,7 @@ These types are re-exported from `types.ts` for convenience:
 - `imports/ui/listing/PageHeading.tsx` - `Host`
 
 **Form Components:**
+
 - `imports/ui/forms/DatesAndTimes.tsx` - `DateAndTime` (re-exports)
 - `imports/ui/pages/calendar/CalendarActivityForm.tsx` - `SelectedResource`, `DateAndTime`
 - `imports/ui/pages/activities/PublicActivityForm.tsx` - `SelectedResource`, `DateAndTime`
@@ -1010,6 +1109,7 @@ These types are re-exported from `types.ts` for convenience:
 - `imports/ui/pages/works/WorkForm.tsx` - `CategoryItem`
 
 **API/Server Files:**
+
 - `imports/api/_utils/services/mails/mail.methods.ts` - `MeteorUser`
 
 ---
@@ -1017,6 +1117,7 @@ These types are re-exported from `types.ts` for convenience:
 ## Post-Migration Tasks
 
 ### 1. Update tsconfig.json
+
 Once migration is complete, tighten TypeScript settings:
 
 ```json
@@ -1025,7 +1126,7 @@ Once migration is complete, tighten TypeScript settings:
     "target": "es2018",
     "module": "esNext",
     "lib": ["esnext", "dom"],
-    "allowJs": false,  // ← Changed from true
+    "allowJs": false, // ← Changed from true
     "checkJs": false,
     "jsx": "preserve",
     "strict": true,
@@ -1033,27 +1134,31 @@ Once migration is complete, tighten TypeScript settings:
     "strictNullChecks": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noImplicitReturns": true,  // ← Changed from false
-    "noFallthroughCasesInSwitch": true,  // ← Changed from false
+    "noImplicitReturns": true, // ← Changed from false
+    "noFallthroughCasesInSwitch": true, // ← Changed from false
     "jsxImportSource": "react",
     "resolveJsonModule": true,
-    "types": ["meteor-typings", "node"],  // ← Added types
+    "types": ["meteor-typings", "node"], // ← Added types
     "esModuleInterop": true,
     "preserveSymlinks": true,
-    "skipLibCheck": false  // ← Added (check all d.ts files)
+    "skipLibCheck": false // ← Added (check all d.ts files)
   },
   "exclude": ["./.meteor/**", "./packages/**", "./node_modules/**"]
 }
 ```
 
 ### 2. Keep SimpleSchema for Collections
+
 **Do NOT remove SimpleSchema** - it's essential for Meteor collection validation:
+
 - SimpleSchema stays for `attachSchema()` on collections
 - Zod is used for method inputs and form validation
 - Both libraries work together
 
 ### 3. Update package.json Scripts
+
 Add TypeScript checking to your workflow:
+
 ```json
 {
   "scripts": {
@@ -1066,13 +1171,17 @@ Add TypeScript checking to your workflow:
 ```
 
 ### 4. Create Migration Documentation
+
 Document any breaking changes, new patterns, and migration learnings in:
+
 - `MIGRATION_NOTES.md` - What changed and why
 - `TYPESCRIPT_PATTERNS.md` - Established patterns for new code
 - Update `README.md` with TypeScript info
 
 ### 5. Set Up CI/CD Type Checking
+
 Add to your CI pipeline:
+
 ```yaml
 # Example GitHub Actions
 - name: Type Check
@@ -1084,6 +1193,7 @@ Add to your CI pipeline:
 ## Common Patterns & Best Practices
 
 ### 1. Meteor Method Typing
+
 ```typescript
 // Define method with Zod validation
 import { z } from 'zod';
@@ -1110,6 +1220,7 @@ Meteor.methods({
 ```
 
 ### 2. React Component Props
+
 ```typescript
 // Always define prop interfaces
 interface WorkCardProps {
@@ -1121,13 +1232,14 @@ interface WorkCardProps {
 export default function WorkCard({
   work,
   onClick,
-  showAuthor = true
+  showAuthor = true,
 }: WorkCardProps) {
   // Component logic
 }
 ```
 
 ### 3. Meteor Subscription Hooks
+
 ```typescript
 // Type-safe subscription hook
 import { useTracker } from 'meteor/react-meteor-data';
@@ -1144,16 +1256,20 @@ export function useWorks(options: UseWorksOptions = {}) {
 
     return {
       loading: !handle.ready(),
-      works: Works.find({}, {
-        limit: options.limit || 10,
-        sort: { creationDate: -1 }
-      }).fetch() as Work[],
+      works: Works.find(
+        {},
+        {
+          limit: options.limit || 10,
+          sort: { creationDate: -1 },
+        }
+      ).fetch() as Work[],
     };
   }, [options.limit, options.host]);
 }
 ```
 
 ### 4. Event Handlers
+
 ```typescript
 // Type React event handlers properly
 import React from 'react';
@@ -1179,6 +1295,7 @@ function MyComponent() {
 ```
 
 ### 5. Mongo Queries
+
 ```typescript
 // Type Mongo selectors and modifiers
 import { Mongo } from 'meteor/mongo';
@@ -1206,24 +1323,28 @@ Works.update(selector, modifier);
 ## Risk Mitigation Strategies
 
 ### 1. Version Control Discipline
+
 - Create feature branch: `git checkout -b typescript-migration`
 - Commit after each sub-phase completion
 - Tag stable points: `git tag phase-1-complete`
 - Never commit broken code
 
 ### 2. Incremental Testing
+
 - Test after every file migration
 - Run linter continuously: `npm run lint -- --watch`
 - Keep development server running to catch runtime errors
 - Test in staging environment before production
 
 ### 3. Rollback Plan
+
 - Keep detailed migration log
 - Document any breaking changes
 - Maintain ability to rollback to previous phase
 - Keep `allowJs: true` until fully complete
 
 ### 4. Communication
+
 - Inform team before starting each phase
 - Document breaking changes immediately
 - Share TypeScript patterns as they're established
@@ -1236,6 +1357,7 @@ Works.update(selector, modifier);
 **Note**: These are rough estimates. Actual time depends on codebase familiarity and complexity discovered during migration.
 
 - **Phase 1** (UI Components): 2-3 weeks
+
   - Core components: 2-3 days
   - Entry components: 2 days
   - Form components: 3-4 days
@@ -1245,16 +1367,19 @@ Works.update(selector, modifier);
   - Testing/fixes: 2-3 days
 
 - **Phase 2** (Utilities): 1 week
+
   - Schema migration: 2-3 days
   - Services migration: 2-3 days
   - Testing: 1-2 days
 
 - **Phase 3** (Data Models): 2-3 weeks
+
   - Model migrations: 7-10 days
   - Helper migrations: 3-4 days
   - Testing/validation: 3-4 days
 
 - **Phase 4** (Server & Startup): 1 week
+
   - Startup files: 2-3 days
   - Entry points: 1-2 days
   - Testing: 2-3 days
@@ -1274,16 +1399,20 @@ Works.update(selector, modifier);
 Track these metrics throughout migration:
 
 - **TypeScript Coverage**: `(TS files / Total files) * 100`
+
   - Start: 11%
   - Target: 100%
 
 - **Type Errors**: `tsc --noEmit`
+
   - Target: 0 errors
 
 - **ESLint Errors**: `npm run lint`
+
   - Target: 0 errors
 
 - **Runtime Errors**: Monitor console logs
+
   - Target: 0 new errors from migration
 
 - **Test Coverage**: If tests exist
@@ -1294,6 +1423,7 @@ Track these metrics throughout migration:
 ## Questions & Decisions
 
 ### Decisions Made
+
 - ✅ Migrate UI components first (safest, visible progress)
 - ✅ Use Zod for validation instead of SimpleSchema
 - ✅ Methods/Publications last (pending refactor)
@@ -1301,6 +1431,7 @@ Track these metrics throughout migration:
 - ✅ Create shared type definitions early
 
 ### Open Questions
+
 1. ✅ **RESOLVED**: Keep SimpleSchema for collections, use Zod for methods/forms (hybrid approach)
 2. Should we create a custom Meteor method/publication typing library for reuse?
 3. Any specific components or features that are higher priority?
@@ -1311,12 +1442,14 @@ Track these metrics throughout migration:
 ## Additional Resources
 
 ### Documentation
+
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
 - [Zod Documentation](https://zod.dev/)
 - [Meteor TypeScript Guide](https://guide.meteor.com/build-tool.html#typescript)
 - [React TypeScript Cheatsheet](https://react-typescript-cheatsheet.netlify.app/)
 
 ### Tools
+
 - TypeScript Playground: Test type definitions
 - Zod Playground: Test schema validations
 - VS Code Extensions: ESLint, Prettier, TypeScript

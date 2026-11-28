@@ -94,7 +94,10 @@ export function ChatUI({
     }
 
     try {
-      await call('removeNotification', item._id, messageIndex);
+      await call('removeNotification', {
+        contextId: item?._id,
+        messageIndex,
+      });
     } catch (error) {
       console.log('error', error);
     }
