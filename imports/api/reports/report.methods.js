@@ -120,7 +120,7 @@ Meteor.methods({
     try {
       await createNotificationForAdmins(
         {
-          contextId: newReportId,
+          contextId: contentId,
           context: 'admin/reports',
           host,
           title: reportedTitle,
@@ -146,14 +146,13 @@ Meteor.methods({
     return newReportId;
   },
 
-  async getReports() {
+  async getReports(hostPredefined) {
     const user = await Meteor.userAsync();
     if (!user) throw new Meteor.Error('not-authorized');
-
-    const host = getHost(this);
+    const host = hostPredefined ?? getHost(this);
     const isAdminUser = await isAdmin(user._id, host);
-    if (!user.isSuperAdmin && !isAdminUser)
-      throw new Meteor.Error('not-authorized');
+    const isSuperAdmin = user.isSuperAdmin;
+    if (!isSuperAdmin && !isAdminUser) throw new Meteor.Error('not-authorized');
 
     const reports = await Reports.find(isSuperAdmin ? {} : { host }, {
       sort: { createdAt: -1 },
@@ -178,6 +177,39 @@ Meteor.methods({
         ? usernameById[r.reportedUserId] ?? r.reportedUserId
         : undefined,
     }));
+  },
+
+  async getReportById(reportId, hostPredefined) {
+    check(reportId, String);
+
+    const host = hostPredefined || getHost(this);
+    const user = await Meteor.userAsync();
+    if (!user) throw new Meteor.Error('not-authorized');
+    const isAdminUser = await isAdmin(user._id, host);
+    const isSuperAdmin = user.isSuperAdmin;
+    if (!isSuperAdmin && !isAdminUser) throw new Meteor.Error('not-authorized');
+
+    // Super-admins can look up any host's report; everyone else is host-scoped.
+    const report = await Reports.findOneAsync(
+      isSuperAdmin ? { _id: reportId } : { _id: reportId, host }
+    );
+    if (!report) return undefined;
+
+    const userIds = [report.reporterId, report.reportedUserId].filter(Boolean);
+    const users = await Meteor.users
+      .find({ _id: { $in: userIds } }, { fields: { username: 1 } })
+      .fetchAsync();
+    const usernameById = Object.fromEntries(
+      users.map((u) => [u._id, u.username])
+    );
+
+    return {
+      ...report,
+      reporterUsername: usernameById[report.reporterId] ?? report.reporterId,
+      reportedUsername: report.reportedUserId
+        ? usernameById[report.reportedUserId] ?? report.reportedUserId
+        : undefined,
+    };
   },
 
   async reports_updateStatus({ reportId, status, reviewNote }) {

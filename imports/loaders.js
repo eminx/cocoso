@@ -353,11 +353,23 @@ export async function getNewsletterById({ params, host }) {
   };
 }
 
+export async function getReportById({ params, host }) {
+  if (!params) {
+    return null;
+  }
+  const { reportId } = params;
+  const report = await call('getReportById', reportId, host);
+
+  return {
+    report,
+  };
+}
+
 // getReports — server method enforces admin-only access.
 // Returns null on auth errors (DDP not yet authenticated on refresh); component revalidates once ready.
-export async function getReports() {
+export async function getReports({ host }) {
   try {
-    const reports = await call('getReports');
+    const reports = await call('getReports', host);
     return { reports };
   } catch {
     return { reports: null };

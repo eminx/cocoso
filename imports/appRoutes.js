@@ -156,6 +156,8 @@ const DirectMessageThread = loadable(() =>
 );
 const Reports = loadable(() => import('/imports/ui/pages/admin/Reports'));
 
+const Report = loadable(() => import('/imports/ui/pages/admin/Report'));
+
 const EditProfile = loadable(() =>
   import('/imports/ui/pages/profile/EditProfile')
 );
@@ -231,6 +233,7 @@ import {
   getNewsletters,
   getNewsletterById,
   getReports,
+  getReportById,
 } from './loaders';
 
 class RouteErrorBoundary extends React.Component {
@@ -290,158 +293,173 @@ const createRouteElement = (Component, props) => {
   );
 };
 
-const getAdminRoutes = (props) => [
-  {
-    path: 'home',
-    element: createRouteElement(AdminHome, props),
-  },
-  {
-    path: 'messages',
-    element: createRouteElement(DirectMessagesInbox, props),
-    children: [
-      {
-        path: ':conversationId',
-        element: createRouteElement(DirectMessageThread, props),
-      },
-    ],
-  },
-  {
-    path: 'my-profile',
-    element: createRouteElement(EditProfile, props),
-    children: [
-      {
-        path: 'general',
-        element: createRouteElement(EditProfileGeneral, props),
-      },
-      {
-        path: 'language',
-        element: createRouteElement(EditProfileLanguage, props),
-      },
-      {
-        path: 'privacy',
-        element: createRouteElement(EditProfilePrivacy, props),
-      },
-    ],
-  },
-  {
-    path: 'settings',
-    children: [
-      {
-        path: 'organization',
-        element: createRouteElement(AdminSettings, props),
-        children: [
-          {
-            path: 'logo',
-            element: createRouteElement(AdminSettingsLogo, props),
-          },
-          {
-            path: 'info',
-            element: createRouteElement(AdminSettingsForm, props),
-          },
-          {
-            path: 'footer',
-            element: createRouteElement(AdminSettingsFooter, props),
-          },
-        ],
-      },
-      {
-        path: 'design',
-        element: createRouteElement(AdminDesign, props),
-        children: [
-          {
-            path: 'theme',
-            element: createRouteElement(ThemeHandler, props),
-          },
-          {
-            path: 'navigation',
-            element: createRouteElement(MenuDesign, props),
-          },
-        ],
-      },
-      {
-        path: 'menu',
-        element: createRouteElement(MenuSettings, props),
-        children: [
-          {
-            path: 'order',
-            element: createRouteElement(MenuSettingsOrder, props),
-          },
-          {
-            path: 'options',
-            element: createRouteElement(MenuSettingsOptions, props),
-          },
-        ],
-      },
-    ],
-  },
-  {
-    path: 'composable-pages',
-    children: [
-      {
-        index: true,
-        element: createRouteElement(ComposablePages, props),
-        loader: async () => await getComposablePageTitles(),
-      },
-      {
-        path: ':composablePageId',
-        element: createRouteElement(ComposablePageForm, props),
-        loader: async ({ params }) => await getComposablePage({ params }),
-      },
-    ],
-  },
-  {
-    path: 'listing',
-    children: [
-      {
-        path: 'activities/*',
-        element: createRouteElement(ActivitiesAdmin, props),
-      },
-      {
-        path: 'calendar/*',
-        element: createRouteElement(CalendarAdmin, props),
-      },
-      {
-        path: 'groups/*',
-        element: createRouteElement(GroupsAdmin, props),
-      },
-      {
-        path: 'info/*',
-        element: createRouteElement(PagesAdmin, props),
-      },
-      {
-        path: 'people/*',
-        element: createRouteElement(PeopleAdmin, props),
-      },
-      {
-        path: 'resources/*',
-        element: createRouteElement(ResourcesAdmin, props),
-      },
-      {
-        path: 'works/*',
-        element: createRouteElement(WorksAdmin, props),
-      },
-    ],
-  },
-  {
-    path: 'users',
-    element: createRouteElement(Members, props),
-    loader: async () => await getHostMembersForAdmin(),
-  },
-  {
-    path: 'emails',
-    element: createRouteElement(Emails, props),
-    loader: async () => await getEmails(),
-  },
-  {
-    path: 'email-newsletter',
-    element: createRouteElement(EmailNewsletter, props),
-  },
-  {
-    path: 'reports',
-    element: createRouteElement(Reports, props),
-    loader: async () => await getReports(),
-  },
-];
+const getAdminRoutes = (props) => {
+  const Host = props?.Host;
+  const host = Host?.host;
+
+  return [
+    {
+      path: 'home',
+      element: createRouteElement(AdminHome, props),
+    },
+    {
+      path: 'messages',
+      element: createRouteElement(DirectMessagesInbox, props),
+      children: [
+        {
+          path: ':conversationId',
+          element: createRouteElement(DirectMessageThread, props),
+        },
+      ],
+    },
+    {
+      path: 'my-profile',
+      element: createRouteElement(EditProfile, props),
+      children: [
+        {
+          path: 'general',
+          element: createRouteElement(EditProfileGeneral, props),
+        },
+        {
+          path: 'language',
+          element: createRouteElement(EditProfileLanguage, props),
+        },
+        {
+          path: 'privacy',
+          element: createRouteElement(EditProfilePrivacy, props),
+        },
+      ],
+    },
+    {
+      path: 'settings',
+      children: [
+        {
+          path: 'organization',
+          element: createRouteElement(AdminSettings, props),
+          children: [
+            {
+              path: 'logo',
+              element: createRouteElement(AdminSettingsLogo, props),
+            },
+            {
+              path: 'info',
+              element: createRouteElement(AdminSettingsForm, props),
+            },
+            {
+              path: 'footer',
+              element: createRouteElement(AdminSettingsFooter, props),
+            },
+          ],
+        },
+        {
+          path: 'design',
+          element: createRouteElement(AdminDesign, props),
+          children: [
+            {
+              path: 'theme',
+              element: createRouteElement(ThemeHandler, props),
+            },
+            {
+              path: 'navigation',
+              element: createRouteElement(MenuDesign, props),
+            },
+          ],
+        },
+        {
+          path: 'menu',
+          element: createRouteElement(MenuSettings, props),
+          children: [
+            {
+              path: 'order',
+              element: createRouteElement(MenuSettingsOrder, props),
+            },
+            {
+              path: 'options',
+              element: createRouteElement(MenuSettingsOptions, props),
+            },
+          ],
+        },
+      ],
+    },
+    {
+      path: 'composable-pages',
+      children: [
+        {
+          index: true,
+          element: createRouteElement(ComposablePages, props),
+          loader: async () => await getComposablePageTitles(),
+        },
+        {
+          path: ':composablePageId',
+          element: createRouteElement(ComposablePageForm, props),
+          loader: async ({ params }) => await getComposablePage({ params }),
+        },
+      ],
+    },
+    {
+      path: 'listing',
+      children: [
+        {
+          path: 'activities/*',
+          element: createRouteElement(ActivitiesAdmin, props),
+        },
+        {
+          path: 'calendar/*',
+          element: createRouteElement(CalendarAdmin, props),
+        },
+        {
+          path: 'groups/*',
+          element: createRouteElement(GroupsAdmin, props),
+        },
+        {
+          path: 'info/*',
+          element: createRouteElement(PagesAdmin, props),
+        },
+        {
+          path: 'people/*',
+          element: createRouteElement(PeopleAdmin, props),
+        },
+        {
+          path: 'resources/*',
+          element: createRouteElement(ResourcesAdmin, props),
+        },
+        {
+          path: 'works/*',
+          element: createRouteElement(WorksAdmin, props),
+        },
+      ],
+    },
+    {
+      path: 'users',
+      element: createRouteElement(Members, props),
+      loader: async () => await getHostMembersForAdmin(),
+    },
+    {
+      path: 'emails',
+      element: createRouteElement(Emails, props),
+      loader: async () => await getEmails(),
+    },
+    {
+      path: 'email-newsletter',
+      element: createRouteElement(EmailNewsletter, props),
+    },
+    {
+      path: 'reports',
+      children: [
+        {
+          index: true,
+          element: createRouteElement(Reports, props),
+          loader: async () => await getReports({ host }),
+        },
+        {
+          path: ':reportId',
+          element: createRouteElement(Report, props),
+          loader: async ({ params }) => await getReportById({ params, host }),
+        },
+      ],
+    },
+  ];
+};
 
 const getSuperAdminRoutes = (props) => [
   {
