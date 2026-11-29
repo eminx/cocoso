@@ -195,11 +195,12 @@ export default function Report() {
   return (
     <>
       <Modal
+        hideHeader
         hideFooter
         id="report-item"
         open={Boolean(report)}
         size="2xl"
-        title={report.reportedTitle}
+        // title={report.reportedTitle}
         onClose={() => navigate('/admin/reports')}
       >
         <Center p="4">

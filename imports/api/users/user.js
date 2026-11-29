@@ -45,6 +45,7 @@ Users.schema.UserProfile = {
       context: { type: String },
       count: { type: SimpleSchema.Integer },
       host: { type: String, optional: true },
+      reportId: { type: Schemas.Id?.type ?? String, optional: true },
       title: { type: String, optional: true },
       unSeenIndexes: { type: Array, defaultValue: [], optional: true },
       'unSeenIndexes.$': {

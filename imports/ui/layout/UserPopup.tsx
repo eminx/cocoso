@@ -46,12 +46,18 @@ function NotificationLinkItem({
   children,
 }: NotificationLinkItemProps) {
   if (item.host && host === item.host) {
-    return <Link to={`/${item.context}/${item.contextId}`}>{children}</Link>;
+    return (
+      <Link to={`/${item.context}/${item.reportId ?? item.contextId}`}>
+        {children}
+      </Link>
+    );
   }
 
   return (
     <CLink
-      href={`https://${item.host || host}/${item.context}/${item.contextId}`}
+      href={`https://${item.host || host}/${item.context}/${
+        item.reportId ?? item.contextId
+      }`}
     >
       {children}
     </CLink>

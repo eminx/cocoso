@@ -9,7 +9,7 @@ import { isAdmin } from '../users/user.roles';
 import { getHost } from '../_utils/shared';
 
 async function createNotificationForAdmins(
-  { context, contextId, host, title },
+  { context, contextId, host, title, reportId },
   { subject, text }
 ) {
   check(context, String);
@@ -18,6 +18,7 @@ async function createNotificationForAdmins(
   check(title, Match.Maybe(String));
   check(subject, Function);
   check(text, Function);
+  check(reportId, Match.Maybe(String));
 
   const memberships = await Memberships.find({
     host,
@@ -41,6 +42,7 @@ async function createNotificationForAdmins(
               context,
               contextId,
               host,
+              reportId,
             },
           },
         });
@@ -54,7 +56,7 @@ async function createNotificationForAdmins(
         'sendEmail',
         memberEmail,
         subject(userLang),
-        text(userLang)
+        text(userLang, host, reportId)
       );
     })
   );
@@ -124,6 +126,7 @@ Meteor.methods({
           context: 'admin/reports',
           host,
           title: reportedTitle,
+          reportId: newReportId,
         },
         {
           subject: (userLang) =>
@@ -242,8 +245,8 @@ Meteor.methods({
     if (status === 'resolved' || status === 'rejected') {
       try {
         await Meteor.users.updateAsync(
-          { 'notifications.contextId': reportId },
-          { $pull: { notifications: { contextId: reportId } } },
+          { 'notifications.reportId': reportId },
+          { $pull: { notifications: { reportId } } },
           { multi: true }
         );
       } catch (err) {
