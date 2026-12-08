@@ -11,7 +11,6 @@ export const editorModules = {
     // [{ header: 1 }, { header: 2 }, { header: 3 }],
     [
       {
-        // size: sizeOptions.map((opt) => opt.label),
         size: ['12px', false, '20px', '32px', '48px'],
       },
     ],
@@ -31,7 +30,6 @@ export const editorModules = {
 };
 
 export const editorFormats = [
-  'header',
   'font',
   'size',
   'bold',
@@ -44,4 +42,8 @@ export const editorFormats = [
   'indent',
   'link',
   'color',
+  'background',
+  'align',
+  'clean',
+  'code-block',
 ];

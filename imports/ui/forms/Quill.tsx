@@ -2,18 +2,31 @@ import { Meteor } from 'meteor/meteor';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 // @ts-ignore
 import loadable from '@loadable/component';
-const ReactQuill = loadable(() => import('react-quill-new'));
 
-import { editorModules, sizeOptions } from '../utils/constants/quillConfig';
+import {
+  editorFormats,
+  editorModules,
+  sizeOptions,
+} from '../utils/constants/quillConfig';
 
 if (Meteor.isClient) {
   import('react-quill-new/dist/quill.snow.css');
 }
 
-let quillSizeRegistered = false;
+const ReactQuill = loadable(async () => {
+  const mod = await import('react-quill-new');
+  const Quill = (mod.default as any).Quill ?? (await import('quill')).default;
+
+  const SizeStyle = Quill.import('attributors/style/size');
+  SizeStyle.whitelist = sizeOptions.map((o) => o.value);
+  Quill.register(SizeStyle, true);
+
+  return mod;
+});
 
 export interface QuillEditorProps {
-  value?: string;
+  className?: string;
+  value?: string | null;
   onChange?: (value: string) => void;
   placeholder?: string;
 }
@@ -21,95 +34,122 @@ export interface QuillEditorProps {
 export default function QuillEditor(props: QuillEditorProps) {
   const [focused, setFocused] = useState(false);
   const [initialized, setInitialized] = useState(false);
+
+  const containerRef = useRef<HTMLDivElement>(null);
   const quillRef = useRef<any>(null);
-  const initRef = useRef(false);
 
   const changePickerValues = useCallback(() => {
-    const sizePickerItems = document.querySelectorAll(
-      '.ql-snow .ql-picker.ql-size .ql-picker-item'
+    const container = containerRef.current;
+    if (!container) return;
+
+    const items = container.querySelectorAll(
+      '.ql-picker.ql-size .ql-picker-item'
     );
-    sizePickerItems.forEach((item) => {
+
+    items.forEach((item) => {
       const dataValue = item.getAttribute('data-value') || '16px';
-      const option = sizeOptions.find((opt) => opt.value === dataValue);
-      if (!option) return;
-      item.textContent = option.label;
+      const option = sizeOptions.find((o) => o.value === dataValue);
+
+      if (option) {
+        item.textContent = option.label;
+      }
     });
   }, []);
 
   const changePickerLabel = useCallback(() => {
-    const sizePickerLabelSelected = document.querySelectorAll(
-      '.ql-snow .ql-picker.ql-size .ql-picker-label'
+    const container = containerRef.current;
+    if (!container) return;
+
+    const labels = container.querySelectorAll(
+      '.ql-picker.ql-size .ql-picker-label'
     );
-    sizePickerLabelSelected.forEach((item) => {
+
+    labels.forEach((item) => {
       const dataValue = item.getAttribute('data-value') || '16px';
-      const selectedOption = sizeOptions.find((opt) => opt.value === dataValue);
-      if (!selectedOption) return;
-      item.textContent = selectedOption.label;
+      const option = sizeOptions.find((o) => o.value === dataValue);
+
+      if (option) {
+        item.textContent = option.label;
+      }
     });
   }, []);
 
   useEffect(() => {
     if (!initialized) return;
+
     changePickerValues();
     changePickerLabel();
-  }, [initialized]);
+  }, [initialized, changePickerValues, changePickerLabel]);
 
   useEffect(() => {
     changePickerLabel();
-  }, [props.value]);
+  }, [props.value, changePickerLabel]);
 
-  const handleQuillInit = (quill: any) => {
-    if (!quill || initRef.current) return;
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
 
-    quillRef.current = quill;
+    const toolbar = container.querySelector('.ql-toolbar');
+    if (!toolbar) return;
+
+    const handleMouseDown = (event: Event) => {
+      event.preventDefault();
+    };
+
+    toolbar.addEventListener('mousedown', handleMouseDown);
+
+    return () => {
+      toolbar.removeEventListener('mousedown', handleMouseDown);
+    };
+  }, [initialized]);
+
+  const handleQuillInit = useCallback((quill: any) => {
+    if (!quill) {
+      quillRef.current = null;
+      return;
+    }
+
+    const quillInstance = quill.getEditor();
+
+    if (!quillInstance || quillRef.current === quillInstance) return;
+
+    quillRef.current = quillInstance;
 
     try {
-      const quillInstance = quill.getEditor();
-      if (!quillInstance) return;
+      const Delta = quillInstance.constructor.import('delta');
 
-      const QuillClass = quillInstance.constructor;
-
-      if (!quillSizeRegistered) {
-        const SizeStyle = QuillClass.import('attributors/style/size');
-        SizeStyle.whitelist = sizeOptions.map((opt) => opt.value);
-        QuillClass.register(SizeStyle, true);
-        quillSizeRegistered = true;
-      }
-
-      const Delta = QuillClass.import('delta');
       quillInstance.clipboard.addMatcher(
         Node.ELEMENT_NODE,
         (_node: any, delta: any) => {
           return new Delta(
             delta.ops.map((op: any) => {
-              if (typeof op.insert !== 'string') {
-                return op;
-              }
+              if (typeof op.insert !== 'string') return op;
 
-              return {
-                insert: op.insert,
-              };
+              return { insert: op.insert };
             })
           );
         }
       );
 
-      initRef.current = true;
       setInitialized(true);
     } catch (error) {
-      console.error('Error configuring Quill sizes:', error);
+      console.error('Error configuring Quill:', error);
     }
-  };
+  }, []);
 
-  let quillContainer = 'text-container quill-megacontainer';
-  if (focused) {
-    quillContainer += ' is-focused';
-  }
+  const quillContainer = [
+    'text-container',
+    'quill-megacontainer',
+    focused && 'is-focused',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className={quillContainer}>
+    <div ref={containerRef} className={quillContainer}>
       <ReactQuill
         ref={handleQuillInit}
+        formats={editorFormats}
         modules={editorModules}
         {...props}
         onChangeSelection={changePickerLabel}

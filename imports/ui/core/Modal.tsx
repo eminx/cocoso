@@ -58,6 +58,7 @@ const Body = (
   const { noPadding, children, ...rest } = props;
   return (
     <BodyStyled
+      className="cocoso-modal-body"
       css={{
         padding: noPadding ? '0px' : '1.5rem',
       }}
