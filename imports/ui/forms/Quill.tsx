@@ -1,5 +1,6 @@
 import { Meteor } from 'meteor/meteor';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+// @ts-ignore
 import loadable from '@loadable/component';
 const ReactQuill = loadable(() => import('react-quill-new'));
 
@@ -79,7 +80,17 @@ export default function QuillEditor(props: QuillEditorProps) {
       quillInstance.clipboard.addMatcher(
         Node.ELEMENT_NODE,
         (_node: any, delta: any) => {
-          return new Delta(delta.ops.map((op: any) => ({ insert: op.insert })));
+          return new Delta(
+            delta.ops.map((op: any) => {
+              if (typeof op.insert !== 'string') {
+                return op;
+              }
+
+              return {
+                insert: op.insert,
+              };
+            })
+          );
         }
       );
 
