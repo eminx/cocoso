@@ -110,6 +110,7 @@ Hosts.schema = new SimpleSchema({
   'theme.menu.fontStyle': { type: String, optional: true },
   'theme.menu.fontSize': { type: String, optional: true },
   'theme.menu.textTransform': { type: String, optional: true },
+  'theme.variant': { type: String, optional: true },
 
   verifiedBy: { type: Object, optional: true },
   'verifiedBy.username': { type: String },
