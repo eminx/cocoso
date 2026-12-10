@@ -1,7 +1,7 @@
 import React, { ReactNode, useState } from 'react';
 import { Trans } from 'react-i18next';
 
-import { Button, Flex, Heading, Modal } from '/imports/ui/core';
+import { Button, Flex, Modal } from '/imports/ui/core';
 
 interface WizardProps {
   activeStep?: number;
@@ -39,37 +39,32 @@ export default function Wizard({
   const lastStep = step === steps.length - 1;
 
   return (
-    <div>
-      <Modal
-        confirmButtonProps={{
-          colorScheme: 'red',
-        }}
-        // hideHeader
-        hideFooter
-        id="wizard"
-        open={open}
-        size="full"
-        title={steps[step]?.title}
-        onClose={onClose}
-      >
-        <Flex direction="column" justify="space-between">
-          {steps[step]?.content}
-          <Flex justify="space-between">
-            <Button
-              variant="outline"
-              css={{ visibility: firstStep ? 'hidden' : 'visible' }}
-              onClick={handleBack}
-            >
-              <Trans i18nKey="common:actions.previous" />
-            </Button>
-            <Button onClick={lastStep ? handleFinish : handleNext}>
-              <Trans
-                i18nKey={`common:actions.${lastStep ? 'finish' : 'next'}`}
-              />
-            </Button>
-          </Flex>
+    <Modal
+      confirmButtonProps={{
+        colorScheme: 'red',
+      }}
+      hideFooter
+      id="wizard"
+      open={open}
+      size="full"
+      title={steps[step]?.title}
+      onClose={onClose}
+    >
+      <Flex bg="gray.800" direction="column" justify="space-between">
+        {steps[step]?.content}
+        <Flex justify="space-between">
+          <Button
+            variant="outline"
+            css={{ visibility: firstStep ? 'hidden' : 'visible' }}
+            onClick={handleBack}
+          >
+            <Trans i18nKey="common:actions.previous" />
+          </Button>
+          <Button onClick={lastStep ? handleFinish : handleNext}>
+            <Trans i18nKey={`common:actions.${lastStep ? 'finish' : 'next'}`} />
+          </Button>
         </Flex>
-      </Modal>
-    </div>
+      </Flex>
+    </Modal>
   );
 }

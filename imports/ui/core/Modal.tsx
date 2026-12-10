@@ -172,7 +172,7 @@ const ModalContent = styled('div', {
   boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
   display: 'flex',
   flexDirection: 'column',
-  maxHeight: '90vh',
+  maxHeight: '96vh',
   minHeight: '50vh',
   overflow: 'hidden',
   position: 'relative',

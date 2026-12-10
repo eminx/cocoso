@@ -63,12 +63,16 @@ export default function ThemeHandler() {
     }));
   };
 
-  const handleStyleChange = (key, value) => {
+  const handleStyleChange = (
+    key: string,
+    value: string,
+    context: string = 'body'
+  ) => {
     setCurrentHost((prevState) => {
       const newTheme = {
         ...prevState?.theme,
-        body: {
-          ...prevState?.theme?.body,
+        [context]: {
+          ...prevState?.theme?.[context],
           [key]: value,
         },
       };
@@ -132,8 +136,8 @@ export default function ThemeHandler() {
         activeStep={0}
         steps={[
           {
-            title: 'Header',
-            content: <HeaderDesign />,
+            title: 'Design Header, Demo above',
+            content: <HeaderDesign onChange={handleStyleChange} />,
           },
         ]}
         open

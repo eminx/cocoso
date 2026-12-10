@@ -89,8 +89,8 @@ Hosts.schema = new SimpleSchema({
   'theme.body.backgroundRepeat': { type: String, optional: true },
   'theme.body.borderRadius': { type: String, optional: true },
   'theme.body.fontFamily': { type: String, optional: true },
-  'theme.headers': { type: Object, optional: true },
-  'theme.headers.fontFamily': { type: String, optional: true },
+  'theme.heading': { type: Object, optional: true },
+  'theme.heading.fontFamily': { type: String, optional: true },
   'theme.logo': { type: Object, optional: true },
   'theme.logo.height': { type: String, optional: true },
   'theme.logo.placement': {
