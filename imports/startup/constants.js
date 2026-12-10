@@ -11,46 +11,44 @@ const defaultMenu = [
     label: 'Activities',
     name: 'activities',
     isVisible: true,
+    visibility: 'everyone'
   },
   {
     label: 'Groups',
     name: 'groups',
     isVisible: true,
-  },
+    visibility: 'everyone'
   {
     label: 'Calendar',
     name: 'calendar',
     isVisible: true,
+    visibility: 'everyone'
   },
   {
     label: 'Works',
     name: 'works',
     isVisible: true,
+    visibility: 'everyone'
   },
   {
     label: 'People',
     name: 'people',
     isVisible: true,
+    visibility: 'everyone'
   },
   {
     label: 'Resources',
     name: 'resources',
     isVisible: true,
+    visibility: 'everyone'
   },
   {
     label: 'Info',
     name: 'info',
     isVisible: true,
+    visibility: 'everyone'
   },
 ];
-
-const defaultMainColor = {
-  hsl: {
-    h: '144',
-    s: 0.8,
-    l: 0.35,
-  },
-};
 
 const defaultEmails = [
   {
@@ -98,7 +96,6 @@ const defaultTheme = {
 export {
   defaultCalendar,
   defaultEmails,
-  defaultMainColor,
   defaultMenu,
   defaultTheme,
 };
