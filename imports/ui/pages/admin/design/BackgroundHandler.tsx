@@ -126,16 +126,16 @@ export default function BackgroundHandler({
       </Text>
 
       <Boxling mb="8" mt="4">
-        <Flex align="center" direction="column" gap="1">
+        <Flex align="center" direction="column" gap="2">
           <GenericColorPicker
             color={backgroundColor}
-            onChange={(selectedOption) =>
-              onStyleChange('backgroundColor', selectedOption?.hex)
-            }
+            onChange={(selectedOption) => {
+              onStyleChange('backgroundColor', selectedOption);
+            }}
           />
           <Button
             colorScheme="red"
-            size="sm"
+            size="xs"
             variant="ghost"
             onClick={() => onStyleChange('backgroundColor', '#f0ebe6')}
           >

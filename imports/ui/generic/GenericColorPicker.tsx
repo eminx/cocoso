@@ -1,27 +1,49 @@
 import React from 'react';
-import { ChromePicker, ColorResult } from 'react-color';
-import { Trans } from 'react-i18next';
+import { HexColorPicker, HexColorInput } from 'react-colorful';
 
-import Menu from '/imports/ui/generic/Menu';
-import { Box, Button } from '/imports/ui/core';
+import { Center, Flex, Text } from '/imports/ui/core';
 
-export interface GenericColorPickerProps {
+export interface HexColorPickerProps {
   color?: string;
-  onChange?: (color: ColorResult) => void;
+  onChange?: (color: any) => void;
 }
 
-export default function GenericColorPicker({ color, onChange }: GenericColorPickerProps) {
+export default function GenericColorPicker({
+  color,
+  onChange,
+}: HexColorPickerProps) {
   return (
-    <Menu
-      button={
-        <Box bg={color} p="4" mb="4">
-          <Button size="sm" variant="outline">
-            <Trans i18nKey="admin:design.color.pick" />
-          </Button>
-        </Box>
-      }
-    >
-      <ChromePicker color={color} onChange={onChange} />
-    </Menu>
+    <>
+      <HexColorPicker
+        className="hex-color-picker"
+        color={color}
+        onChangeEnd={onChange}
+      />
+      <Center>
+        <Flex align="center" gap="1">
+          <Text color="gray.500">#</Text>
+          <HexColorInput
+            className="hex-color-picker-input"
+            color={color}
+            onChange={onChange}
+          />
+          <Text css={{ visibility: 'hidden' }}>#</Text>
+        </Flex>
+      </Center>
+    </>
   );
+
+  // return (
+  //   <Menu
+  //     button={
+  //       <Box bg={color} p="4" mb="4">
+  //         <Button size="sm" variant="outline">
+  //           <Trans i18nKey="admin:design.color.pick" />
+  //         </Button>
+  //       </Box>
+  //     }
+  //   >
+  //     <ChromePicker color={color} onChange={onChange} />
+  //   </Menu>
+  // );
 }

@@ -116,7 +116,7 @@ export default function MenuDesign() {
               <GenericColorPicker
                 color={backgroundColor}
                 onChange={(selectedOption) =>
-                  handleStyleChange('backgroundColor', selectedOption.hex)
+                  handleStyleChange('backgroundColor', selectedOption)
                 }
               />
 

@@ -213,36 +213,6 @@ Meteor.methods({
     }
   },
 
-  async setMainColor(colorHSL) {
-    const user = await Meteor.userAsync();
-    const host = getHost(this);
-    const currentHost = await Hosts.findOneAsync({ host });
-    const isAdminUser = await isAdmin(user._id, host);
-
-    if (!user.isSuperAdmin && !isAdminUser) {
-      throw new Meteor.Error('You are not allowed');
-    }
-
-    const settings = currentHost.settings;
-    const newSettings = {
-      ...settings,
-      mainColor: colorHSL,
-    };
-
-    try {
-      await Hosts.updateAsync(
-        { host },
-        {
-          $set: {
-            settings: newSettings,
-          },
-        }
-      );
-    } catch (error) {
-      throw new Meteor.Error(error);
-    }
-  },
-
   async getEmails() {
     const user = await Meteor.userAsync();
     const host = getHost(this);

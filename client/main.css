@@ -1030,11 +1030,10 @@ body {
   }
 }
 
-/* Big Calendar Styles */
+/* React Big Calendar --start */
 .rbc-calendar {
   min-height: 800px;
 }
-
 .rbc-calendar .rbc-event-content,
 .rbc-calendar .rbc-agenda-date-cell,
 .rbc-calendar .rbc-agenda-time-cell,
@@ -1042,28 +1041,23 @@ body {
   color: #fff;
   font-size: 0.9rem;
 }
-
 .rbc-time-view,
 .rbc-month-view,
 .rbc-agenda-content {
   background-color: transparent;
 }
-
 .rbc-day-bg {
   background-color: white;
 }
-
 .rbc-day-bg.rbc-selected-cell:not(.rbc-off-range-bg) {
   cursor: move;
   background-color: var(--cocoso-colors-green-200);
 }
-
 .rbc-calendar .rbc-row-bg .rbc-day-bg.rbc-today,
 .rbc-calendar .rbc-today {
   background-color: var(--cocoso-colors-theme-100);
   border: 1px solid var(--cocoso-colors-theme-400);
 }
-
 .rbc-calendar {
   box-sizing: border-box;
   height: 100%;
@@ -1071,22 +1065,18 @@ body {
   flex-direction: column;
   align-items: stretch;
 }
-
 .rbc-m-b-negative-3 {
   margin-bottom: -3px;
 }
-
 .rbc-h-full {
   height: 100%;
 }
-
 .rbc-calendar *,
 .rbc-calendar *:before,
 .rbc-calendar *:after {
   -webkit-box-sizing: inherit;
   box-sizing: inherit;
 }
-
 .rbc-abs-full,
 .rbc-row-bg {
   overflow: hidden;
@@ -1096,7 +1086,6 @@ body {
   right: 0;
   bottom: 0;
 }
-
 .rbc-ellipsis,
 .rbc-show-more,
 .rbc-row-segment .rbc-event-content,
@@ -1106,19 +1095,15 @@ body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .rbc-rtl {
   direction: rtl;
 }
-
 .rbc-off-range {
   color: var(--cocoso-colors-gray-700);
 }
-
 .rbc-off-range-bg {
   background: var(--cocoso-colors-gray-50);
 }
-
 .rbc-header {
   overflow: hidden;
   -webkit-box-flex: 1;
@@ -1147,7 +1132,6 @@ body {
   color: inherit;
   text-decoration: none;
 }
-
 .rbc-button-link {
   color: inherit;
   background: none;
@@ -1157,13 +1141,11 @@ body {
   cursor: pointer;
   user-select: text;
 }
-
 .rbc-row-content {
   position: relative;
   user-select: none;
   z-index: 4;
 }
-
 .rbc-row-content-scrollable {
   display: flex;
   flex-direction: column;
@@ -1186,7 +1168,6 @@ body {
 .rbc-today {
   background-color: var(--cocoso-colors-blue-100);
 }
-
 .rbc-event,
 .rbc-day-slot .rbc-background-event {
   border: none;
@@ -1217,11 +1198,9 @@ body {
 .rbc-day-slot .rbc-background-event:focus {
   outline: 5px auto #3b99fc;
 }
-
 .rbc-event-label {
   font-size: 80%;
 }
-
 .rbc-event-overlaps {
   box-shadow: -1px 1px 5px 0px rgba(51, 51, 51, 0.5);
 }
@@ -1229,14 +1208,12 @@ body {
   display: flex;
   flex-direction: row;
 }
-
 .rbc-row-segment {
   padding: 0 1px 1px 1px;
 }
 .rbc-selected-cell {
   background-color: var(--cocoso-colors-green-200);
 }
-
 .rbc-show-more {
   background-color: rgba(255, 255, 255, 0.3);
   z-index: 4;
@@ -1250,7 +1227,6 @@ body {
 .rbc-show-more:focus {
   color: var(--cocoso-colors-blue-700);
 }
-
 .rbc-month-view {
   position: relative;
   border: 1px solid var(--cocoso-colors-gray-100);
@@ -1261,12 +1237,10 @@ body {
   height: 100%;
   user-select: none;
 }
-
 .rbc-month-header {
   display: flex;
   flex-direction: row;
 }
-
 .rbc-month-row {
   display: flex;
   position: relative;
@@ -1279,7 +1253,6 @@ body {
 .rbc-month-row + .rbc-month-row {
   border-top: 1px solid var(--cocoso-colors-gray-100);
 }
-
 .rbc-date-cell {
   flex: 1 1 0;
   min-width: 0;
@@ -1295,7 +1268,6 @@ body {
   color: inherit;
   text-decoration: none;
 }
-
 .rbc-row-bg {
   display: flex;
   flex-direction: row;
@@ -1303,7 +1275,6 @@ body {
   overflow: hidden;
   right: 1px;
 }
-
 .rbc-day-bg {
   flex: 1 0 0%;
 }
@@ -1314,7 +1285,6 @@ body {
   border-left-width: 0;
   border-right: 1px solid #ddd;
 }
-
 .rbc-overlay {
   background-color: #fff;
   border: 1px solid var(--cocoso-colors-gray-50);
@@ -1326,13 +1296,11 @@ body {
 .rbc-overlay > * + * {
   margin-top: 1px;
 }
-
 .rbc-overlay-header {
   border-bottom: 1px solid var(--cocoso-colors-gray-50);
   margin: -10px -10px 5px -10px;
   padding: 2px 10px;
 }
-
 .rbc-agenda-view {
   display: flex;
   flex-direction: column;
@@ -1372,7 +1340,6 @@ body {
 .rbc-rtl .rbc-agenda-view table.rbc-agenda-table thead > tr > th {
   text-align: right;
 }
-
 .rbc-agenda-time-cell {
   text-transform: lowercase;
 }
@@ -1382,16 +1349,13 @@ body {
 .rbc-agenda-time-cell .rbc-continues-prior:before {
   content: '« ';
 }
-
 .rbc-agenda-date-cell,
 .rbc-agenda-time-cell {
   white-space: nowrap;
 }
-
 .rbc-agenda-event-cell {
   width: 100%;
 }
-
 .rbc-time-column {
   display: flex;
   flex-direction: column;
@@ -1400,19 +1364,16 @@ body {
 .rbc-time-column .rbc-timeslot-group {
   flex: 1;
 }
-
 .rbc-timeslot-group {
   border-bottom: 1px solid #ddd;
   min-height: 40px;
   display: flex;
   flex-flow: column nowrap;
 }
-
 .rbc-time-gutter,
 .rbc-header-gutter {
   flex: none;
 }
-
 .rbc-label {
   padding: 0 5px;
 }
@@ -1462,7 +1423,6 @@ body {
 .rbc-day-slot .rbc-time-slot {
   border-top: 1px solid #f7f7f7;
 }
-
 .rbc-time-view-resources .rbc-time-gutter,
 .rbc-time-view-resources .rbc-time-header-gutter {
   position: sticky;
@@ -1492,22 +1452,18 @@ body {
   flex: 1 1 0;
   flex-basis: 0 px;
 }
-
 .rbc-time-header-content + .rbc-time-header-content {
   margin-left: -1px;
 }
-
 .rbc-time-slot {
   flex: 1 0 0;
 }
 .rbc-time-slot.rbc-now {
   font-weight: bold;
 }
-
 .rbc-day-header {
   text-align: center;
 }
-
 .rbc-slot-selection {
   z-index: 10;
   position: absolute;
@@ -1517,11 +1473,9 @@ body {
   width: 100%;
   padding: 3px;
 }
-
 .rbc-slot-selecting {
   cursor: move;
 }
-
 .rbc-time-view {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1553,7 +1507,6 @@ body {
   box-sizing: border-box;
   min-height: 20px;
 }
-
 .rbc-time-header {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1574,11 +1527,9 @@ body {
 .rbc-time-header > .rbc-row.rbc-row-resource {
   border-bottom: 1px solid var(--cocoso-colors-gray-100);
 }
-
 .rbc-time-header-cell-single-day {
   display: none;
 }
-
 .rbc-time-header-content {
   flex: 1;
   display: -webkit-box;
@@ -1596,7 +1547,6 @@ body {
   border-bottom: 1px solid #ddd;
   flex-shrink: 0;
 }
-
 .rbc-time-content {
   background-color: var(--cocoso-colors-theme-50);
   display: -webkit-box;
@@ -1623,7 +1573,6 @@ body {
   width: 100%;
   user-select: none;
 }
-
 .rbc-current-time-indicator {
   position: absolute;
   z-index: 3;
@@ -1633,7 +1582,6 @@ body {
   background-color: var(--cocoso-colors-green-600);
   pointer-events: none;
 }
-
 .rbc-resource-grouping.rbc-time-header-content {
   display: flex;
   flex-direction: column;
@@ -1641,11 +1589,9 @@ body {
 .rbc-resource-grouping .rbc-row .rbc-header {
   width: 141px;
 }
-
 .rbc-calendar .rbc-row-content {
   z-index: 0;
 }
-
 /* === Calendar loading skeleton ======================================
  * Shown only while [data-calendar-loading="true"] — i.e. during the SSR
  * / pre-hydration phase, before react-big-calendar has mounted on the
@@ -1657,19 +1603,16 @@ body {
  * pieces as a subtle shimmer on top of the real shell, then fade the
  * whole thing out once hydration completes (attribute flips to "false").
  * ================================================================== */
-
 [data-calendar-loading='true'] .rbc-month-view {
   position: relative;
   animation: rbc-skeleton-pulse 1.8s ease-in-out infinite;
 }
-
 /* Paint the missing day-cell column dividers. The date cells exist on the
    server (7 per week row) but the .rbc-day-bg backgrounds do not, so we
    lay a faint 7-column grid behind the content. */
 [data-calendar-loading='true'] .rbc-month-view .rbc-month-row {
   position: relative;
 }
-
 [data-calendar-loading='true'] .rbc-month-view .rbc-month-row::before {
   content: '';
   position: absolute;
@@ -1682,7 +1625,6 @@ body {
   );
   background-size: calc(100% / 7) 100%;
 }
-
 /* The empty placeholder events RBC emits — turn them into shimmer bars. */
 [data-calendar-loading='true'] .rbc-event {
   background-color: transparent !important;
@@ -1691,7 +1633,6 @@ body {
   cursor: default;
   height: 100%;
 }
-
 [data-calendar-loading='true'] .rbc-event-content {
   border-radius: 4px;
   background: linear-gradient(
@@ -1705,12 +1646,10 @@ body {
   min-height: 14px;
   height: 100%;
 }
-
 /* Non-interactive until hydrated — avoids dead clicks on the shell. */
 [data-calendar-loading='true'] {
   pointer-events: none;
 }
-
 /* Stagger the shimmer slightly per week row for a livelier feel. */
 [data-calendar-loading='true'] .rbc-month-row:nth-child(2) .rbc-event-content {
   animation-delay: 0.1s;
@@ -1727,18 +1666,15 @@ body {
 [data-calendar-loading='true'] .rbc-month-row:nth-child(6) .rbc-event-content {
   animation-delay: 0.5s;
 }
-
 [data-calendar-loading='true'] .rbc-calendar .rbc-row-content {
   flex-grow: 1;
   display: flex;
   width: 100%;
   flex-direction: column;
 }
-
 [data-calendar-loading='true'] .rbc-row-segment {
   flex-grow: 1;
 }
-
 @keyframes rbc-skeleton-shimmer {
   0% {
     background-position: 100% 0;
@@ -1747,7 +1683,6 @@ body {
     background-position: -100% 0;
   }
 }
-
 @keyframes rbc-skeleton-pulse {
   0%,
   100% {
@@ -1757,7 +1692,6 @@ body {
     opacity: 0.85;
   }
 }
-
 /* Respect reduced-motion preferences. */
 @media (prefers-reduced-motion: reduce) {
   [data-calendar-loading='true'] .rbc-month-view,
@@ -1765,13 +1699,11 @@ body {
     animation: none;
   }
 }
-
 /* Smooth hand-off: once hydrated the skeleton styles no longer match, so
    the real calendar simply appears; give it a tiny fade-in. */
 [data-calendar-loading='false'] .rbc-month-view {
   animation: rbc-calendar-fade-in 0.35s ease-out both;
 }
-
 @keyframes rbc-calendar-fade-in {
   from {
     opacity: 0.6;
@@ -1780,13 +1712,12 @@ body {
     opacity: 1;
   }
 }
+/* React Big Calendar --end */
 
-/* Quill Editor */
-
+/* Quill --start */
 .ql-container .ql-editor {
   min-height: 18em;
 }
-
 .ql-container .ql-editor {
   p,
   li,
@@ -1797,7 +1728,6 @@ body {
     font-family: var(--cocoso-body-font-family);
   }
 }
-
 .quill > .ql-toolbar.ql-snow {
   background: var(--cocoso-colors-bluegray-50);
   border: none;
@@ -1807,16 +1737,13 @@ body {
   transition: box-shadow 0.2s ease;
   z-index: 100;
 }
-
 .cocoso-modal-body .quill > .ql-toolbar.ql-snow {
   background: var(--cocoso-colors-gray-50);
   top: -24px;
 }
-
 .quill-megacontainer .ql-container.ql-snow {
   border: none;
 }
-
 .quill-megacontainer .ql-container.ql-snow .ql-editor {
   background-color: #fff;
   border-color: var(--cocoso-colors-theme-200);
@@ -1824,30 +1751,24 @@ body {
   border-style: solid;
   border-width: 2px;
 }
-
 .quill-megacontainer .ql-container.ql-snow .ql-editor {
   transition: all 0.2s;
 }
-
 .quill-megacontainer:not(.is-focused) .ql-container.ql-snow .ql-editor:hover {
   background-color: #fff;
   border-color: var(--cocoso-colors-theme-300);
 }
-
 .quill-megacontainer:focus-within .ql-container.ql-snow .ql-editor,
 .quill-megacontainer.is-focused .ql-container.ql-snow .ql-editor {
   border-color: var(--cocoso-colors-theme-400);
 }
-
 .quill.ql-editor-text-align-center .ql-editor {
   text-align: center;
 }
-
 .quill .ql-toolbar.ql-snow .ql-picker.ql-size .ql-picker-label::before,
 .quill .ql-toolbar.ql-snow .ql-picker.ql-size .ql-picker-item::before {
   content: '';
 }
-
 .quill-megacontainer .ql-picker.ql-size .ql-picker-label::after {
   content: '';
   display: inline-block;
@@ -1855,12 +1776,12 @@ body {
   height: 18px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpolygon points='7 11 9 13 11 11 7 11' fill='none' stroke='%23444' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpolygon points='7 7 9 5 11 7 7 7' fill='none' stroke='%23444' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")
     center / 18px 18px no-repeat;
-
   background-repeat: no-repeat;
   background-position: center;
   margin-left: 12px;
   vertical-align: middle;
 }
+/* Quill --end */
 
 .pageheading-container {
   transition: width 0.5s ease;
@@ -1869,3 +1790,34 @@ body {
 #main-menu-info .main-menu-info-item:hover .main-menu-info-item-text {
   text-decoration: underline;
 }
+
+/* React Colorful --start */
+.hex-color-picker.react-colorful {
+  width: 180px;
+  height: 180px;
+}
+input.hex-color-picker-input {
+  width: 64px;
+  font-size: 0.8rem;
+  padding: 4px;
+  border: 2px solid var(--cocoso-colors-theme-200);
+  border-radius: var(--cocoso-border-radius);
+  background: var(--cocoso-colors-gray-50);
+  outline: none;
+  text-transform: uppercase;
+  text-align: center;
+}
+input.hex-color-picker-input:focus {
+  border-color: var(--cocoso-colors-theme-500);
+}
+.hue-color-picker.react-colorful {
+  width: 100%;
+  height: 48px;
+}
+.hue-color-picker.react-colorful .react-colorful__hue {
+  border-radius: var(--cocoso-border-radius);
+}
+.hue-color-picker.react-colorful .react-colorful__saturation {
+  display: none;
+}
+/* React Colorful --end */

@@ -1,28 +1,26 @@
 import React, { useState } from 'react';
-import { HuePicker as HuePickerComponent } from 'react-color';
+import { OklchColorPicker } from 'react-colorful';
 import { Trans } from 'react-i18next';
 import { useAtom } from 'jotai';
+import type { OklchColor } from 'react-colorful';
 
+import { currentHostAtom } from '/imports/state';
 import { Box, Button, Center, Code, Flex, Text } from '/imports/ui/core';
-import { currentHostAtom } from '../../../../state';
-import Boxling from '/imports/ui/pages/admin/Boxling';
+import { getThemeStepColor } from '/imports/ui/utils/globalStylesManager';
 
-const getColorForPicker = (hue) => ({ h: hue, s: 80, l: 0.1, a: 0 });
-
-const parseHue = (hue, lightness) => {
-  if (!hue) {
-    return null;
-  }
-  return `hsla(${hue}deg, 80%,${lightness}%, 1)`;
-};
+const getColorForPicker = (oklchHue: number): OklchColor => ({
+  h: oklchHue,
+  c: 0.16,
+  l: 0.5,
+});
 
 export default function HuePicker({ onChange }) {
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
   const [initialHue] = useState(currentHost?.theme?.hue);
 
   const handleChange = (pickedColor) => {
-    const pickedHue = parseInt(pickedColor?.hsl?.h, 10) + 1;
-    if (pickedHue === pickedColor?.hsl?.h) {
+    const pickedHue = Number(pickedColor?.h);
+    if (!Number.isFinite(pickedHue)) {
       return;
     }
 
@@ -30,7 +28,7 @@ export default function HuePicker({ onChange }) {
       ...prevState,
       theme: {
         ...prevState.theme,
-        hue: pickedHue,
+        hue: Math.round(pickedHue).toString(),
       },
     }));
 
@@ -46,39 +44,42 @@ export default function HuePicker({ onChange }) {
     onChange();
   };
 
-  const hue = currentHost?.theme?.hue;
-  const color = getColorForPicker(hue);
+  const hue = Number(currentHost?.theme?.hue);
+  const safeHue = Number.isFinite(hue) ? hue : 220;
+  const color = getColorForPicker(safeHue);
 
   return (
     <>
       <Box pb="4">
         <p>
-          <Text mb="2" css={{ fontWeight: 'bold' }}>
+          <Text css={{ fontWeight: 'bold' }}>
             <Trans i18nKey="admin:design.color.select" />
           </Text>
         </p>
-        <Text mb="4" size="sm">
+        <Text size="sm">
           <Trans i18nKey="admin:design.color.info" />
         </Text>
       </Box>
 
-      <Center css={{ paddingBottom: '1rem', position: 'relative' }}>
-        <HuePickerComponent
+      <Center>
+        <OklchColorPicker
+          className="hue-color-picker"
           color={color}
-          height="20px"
-          width="100%"
           onChange={handleChange}
         />
       </Center>
 
-      {hue !== color?.hsl?.h && (
+      {Number(initialHue) !== safeHue && (
         <>
-          <Center p="4" css={{ backgroundColor: parseHue(hue, 90) }}>
+          <Center
+            p="4"
+            css={{ backgroundColor: getThemeStepColor(safeHue, '100') }}
+          >
             <Flex
               css={{
                 alignItems: 'center',
                 borderRadius: '50%',
-                backgroundColor: parseHue(hue, 50),
+                backgroundColor: getThemeStepColor(safeHue, '500'),
                 flexDirection: 'column',
                 justifyContent: 'center',
                 height: '120px',
@@ -86,22 +87,20 @@ export default function HuePicker({ onChange }) {
               }}
             >
               <Code fontWeight="bold" size="sm">
-                hue: {hue}
+                hue: {safeHue}
               </Code>
             </Flex>
           </Center>
 
-          <Center style={{ justifyContent: 'center', padding: '1rem 0' }}>
-            <Flex align="center" direction="column">
-              <Button
-                colorScheme="red"
-                size="sm"
-                variant="ghost"
-                onClick={resetHue}
-              >
-                <Trans i18nKey="admin:design.color.revert" />
-              </Button>
-            </Flex>
+          <Center pt="4">
+            <Button
+              colorScheme="red"
+              size="sm"
+              variant="ghost"
+              onClick={resetHue}
+            >
+              <Trans i18nKey="admin:design.color.revert" />
+            </Button>
           </Center>
         </>
       )}

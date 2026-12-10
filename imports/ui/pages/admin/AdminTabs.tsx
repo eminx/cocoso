@@ -3,7 +3,13 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { Box, Tabs } from '/imports/ui/core';
 
-export default function AdminTabs({ tabs, children }) {
+export default function AdminTabs({
+  tabs,
+  children,
+}: {
+  tabs: any[];
+  children: any;
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const pathname = location?.pathname;

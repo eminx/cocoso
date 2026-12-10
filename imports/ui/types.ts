@@ -95,6 +95,9 @@ export interface Host {
     menu?: MenuItem[];
     lang?: string;
   };
+  theme?: {
+    variant?: string;
+  };
 }
 
 /**

@@ -61,7 +61,6 @@ Hosts.schema = new SimpleSchema({
   'settings.lang': { type: String, optional: true },
   'settings.menu': { type: Array },
   'settings.menu.$': new SimpleSchema(SchemasHost.menu),
-  'settings.mainColor': { type: Object, optional: true },
   'settings.backgroundColor': { type: String, optional: true },
   'settings.backgroundImage': { type: String, optional: true },
   'settings.footer': { type: String, optional: true },
@@ -110,6 +109,11 @@ Hosts.schema = new SimpleSchema({
   'theme.menu.fontStyle': { type: String, optional: true },
   'theme.menu.fontSize': { type: String, optional: true },
   'theme.menu.textTransform': { type: String, optional: true },
+  'theme.variant': {
+    type: String,
+    optional: true,
+    allowedValues: ['gray', 'custom'],
+  },
 
   verifiedBy: { type: Object, optional: true },
   'verifiedBy.username': { type: String },

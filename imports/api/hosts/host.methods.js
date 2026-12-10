@@ -241,27 +241,6 @@ Meteor.methods({
     );
   },
 
-  async setHostHue(hue) {
-    check(hue, String);
-    const host = getHost(this);
-    const currentHost = Hosts.findOneAsync({ host });
-    const currentUser = await Meteor.userAsync();
-
-    if (!currentUser || !(await isAdmin(currentUser._id, host))) {
-      throw new Meteor.Error('You are not allowed!');
-    }
-
-    try {
-      await Hosts.updateAsync(currentHost._id, {
-        $set: {
-          'settings.hue': hue,
-        },
-      });
-    } catch (error) {
-      throw new Meteor.Error(error);
-    }
-  },
-
   async updateHostTheme(theme) {
     const host = getHost(this);
     const currentHost = await Hosts.findOneAsync({ host });

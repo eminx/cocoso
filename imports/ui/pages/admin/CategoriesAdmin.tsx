@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAtomValue } from 'jotai';
 
+import { currentUserAtom, roleAtom } from '/imports/state';
 import {
   Alert,
   Box,
@@ -11,11 +12,10 @@ import {
   Loader,
   Text,
 } from '/imports/ui/core';
+import type { CategoryItem } from '/imports/ui/types';
 import Tag from '/imports/ui/generic/Tag';
 import { message } from '/imports/ui/generic/message';
-import { currentUserAtom, roleAtom } from '../../../state';
-import { call } from '../../../api/_utils/shared';
-import type { CategoryItem } from '/imports/ui/types';
+import { call } from '/imports/api/_utils/shared';
 
 import Boxling from './Boxling';
 
@@ -34,7 +34,7 @@ export default function CategoriesAdmin() {
     try {
       const latestCategories = await call('getCategories');
       setCategories(
-        latestCategories.sort((a, b) => a.label.localeCompare(b.label))
+        latestCategories?.sort((a, b) => a.label.localeCompare(b.label))
       );
     } catch (error: any) {
       message.error(error.reason);
