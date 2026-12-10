@@ -9,6 +9,8 @@ import { call } from '/imports/api/_utils/shared';
 import Boxling, { BoxlingColumn } from '/imports/ui/pages/admin/Boxling';
 import GenericColorPicker from '/imports/ui/generic/GenericColorPicker';
 import Menu from '/imports/ui/generic/Menu';
+
+import { MenuDemo, BoxWiz } from './HeaderDesign';
 import {
   borderRadiusOptions,
   borderStyleOptions,
@@ -101,208 +103,155 @@ export default function MenuDesign() {
 
   return (
     <>
-      <Box>
-        <Text fontWeight="bold">
-          <Trans i18nKey="admin:design.color.colors" />
-        </Text>
-      </Box>
+      <MenuDemo />
 
-      <Boxling mb="8" mt="4" w="100%">
-        <Flex justify="space-around">
-          <Center>
-            <BoxlingColumn
-              title={<Trans i18nKey="admin:design.background.color" />}
+      <BoxWiz title="Menu" question="Please compose the menu style">
+        <Flex>
+          <Flex align="center" direction="column">
+            <GenericColorPicker
+              color={backgroundColor}
+              onChange={(selectedOption) =>
+                handleStyleChange('backgroundColor', selectedOption)
+              }
+            />
+
+            <Button
+              size="xs"
+              variant="ghost"
+              onClick={() => handleStyleChange('backgroundColor', '#faf7f5')}
             >
-              <GenericColorPicker
-                color={backgroundColor}
-                onChange={(selectedOption) =>
-                  handleStyleChange('backgroundColor', selectedOption)
-                }
-              />
+              <Trans i18nKey="common:actions.reset" />
+            </Button>
+          </Flex>
 
-              <Button
-                size="xs"
-                variant="ghost"
-                onClick={() => handleStyleChange('backgroundColor', '#faf7f5')}
-              >
-                <Trans i18nKey="common:actions.reset" />
-              </Button>
-            </BoxlingColumn>
-          </Center>
+          <Flex align="center" direction="column">
+            <GenericColorPicker
+              color={color}
+              onChange={(selectedOption) =>
+                handleStyleChange('color', selectedOption.hex)
+              }
+            />
 
-          <Center>
-            <BoxlingColumn title={<Trans i18nKey="admin:design.color.text" />}>
-              <GenericColorPicker
-                color={color}
-                onChange={(selectedOption) =>
-                  handleStyleChange('color', selectedOption.hex)
-                }
-              />
+            <Button
+              size="xs"
+              variant="ghost"
+              onClick={() => handleStyleChange('color', defaultMenuStyle.color)}
+            >
+              <Trans i18nKey="common:actions.reset" />
+            </Button>
+          </Flex>
 
-              <Button
-                size="xs"
-                variant="ghost"
-                onClick={() =>
-                  handleStyleChange('color', defaultMenuStyle.color)
-                }
-              >
-                <Trans i18nKey="common:actions.reset" />
-              </Button>
-            </BoxlingColumn>
-          </Center>
+          <Box>
+            <Menu
+              buttonLabel={
+                <Trans
+                  i18nKey={`admin:design.text.fontStyleOptions.${fontStyle}`}
+                />
+              }
+              options={fontStyleOptions}
+              onSelect={(selectedOption) =>
+                handleStyleChange('fontStyle', selectedOption.value)
+              }
+            >
+              {(item) => (
+                <Trans
+                  i18nKey={`admin:design.text.fontStyleOptions.${item.value}`}
+                />
+              )}
+            </Menu>
+          </Box>
+
+          <Box>
+            <Menu
+              buttonLabel={
+                <Trans
+                  i18nKey={`admin:design.text.textTransformOptions.${textTransform}`}
+                />
+              }
+              options={textTransformOptions}
+              onSelect={(selectedOption) =>
+                handleStyleChange('textTransform', selectedOption.value)
+              }
+            >
+              {(item) => (
+                <Trans
+                  i18nKey={`admin:design.text.textTransformOptions.${item.value}`}
+                />
+              )}
+            </Menu>
+          </Box>
+          {/*</Flex>
+        <Flex>*/}
+          <Box>
+            <GenericColorPicker
+              color={borderColor}
+              onChange={(selectedOption) =>
+                handleStyleChange('borderColor', selectedOption.hex)
+              }
+            />
+          </Box>
+
+          <Box>
+            <Menu
+              buttonLabel={
+                <Trans
+                  i18nKey={`admin:design.border.radiusOptions.${borderRadiusLabel}`}
+                />
+              }
+              options={borderRadiusOptions}
+              onSelect={(selectedOption) =>
+                handleStyleChange('borderRadius', selectedOption.value)
+              }
+            >
+              {(item) => (
+                <Trans
+                  i18nKey={`admin:design.border.radiusOptions.${item.label}`}
+                />
+              )}
+            </Menu>
+          </Box>
+
+          <Box>
+            <Menu
+              buttonLabel={
+                <Trans
+                  i18nKey={`admin:design.border.styleOptions.${borderStyle}`}
+                />
+              }
+              options={borderStyleOptions}
+              onSelect={(selectedOption) =>
+                handleStyleChange('borderStyle', selectedOption.value)
+              }
+            >
+              {(item) => (
+                <Trans
+                  i18nKey={`admin:design.border.styleOptions.${item.value}`}
+                />
+              )}
+            </Menu>
+          </Box>
+
+          <Box>
+            <Menu
+              buttonLabel={
+                <Trans
+                  i18nKey={`admin:design.border.widthOptions.${borderWidthLabel}`}
+                />
+              }
+              options={borderWidthOptions}
+              onSelect={(selectedOption) =>
+                handleStyleChange('borderWidth', selectedOption.value)
+              }
+            >
+              {(item) => (
+                <Trans
+                  i18nKey={`admin:design.border.widthOptions.${item.label}`}
+                />
+              )}
+            </Menu>
+          </Box>
         </Flex>
-      </Boxling>
-
-      <Box py="4">
-        <Text fontWeight="bold">
-          <Trans i18nKey="admin:design.text.title" />
-        </Text>
-      </Box>
-      <Boxling mb="8" w="100%">
-        <Flex justify="space-around">
-          <Center>
-            <BoxlingColumn
-              title={<Trans i18nKey="admin:design.text.fontStyle" />}
-            >
-              <Menu
-                buttonLabel={
-                  <Trans
-                    i18nKey={`admin:design.text.fontStyleOptions.${fontStyle}`}
-                  />
-                }
-                options={fontStyleOptions}
-                onSelect={(selectedOption) =>
-                  handleStyleChange('fontStyle', selectedOption.value)
-                }
-              >
-                {(item) => (
-                  <Trans
-                    i18nKey={`admin:design.text.fontStyleOptions.${item.value}`}
-                  />
-                )}
-              </Menu>
-            </BoxlingColumn>
-          </Center>
-
-          <Center>
-            <BoxlingColumn
-              title={<Trans i18nKey="admin:design.text.textTransform" />}
-            >
-              <Menu
-                buttonLabel={
-                  <Trans
-                    i18nKey={`admin:design.text.textTransformOptions.${textTransform}`}
-                  />
-                }
-                options={textTransformOptions}
-                onSelect={(selectedOption) =>
-                  handleStyleChange('textTransform', selectedOption.value)
-                }
-              >
-                {(item) => (
-                  <Trans
-                    i18nKey={`admin:design.text.textTransformOptions.${item.value}`}
-                  />
-                )}
-              </Menu>
-            </BoxlingColumn>
-          </Center>
-        </Flex>
-      </Boxling>
-
-      <Box py="4">
-        <Text fontWeight="bold">
-          <Trans i18nKey="admin:design.border.title" />
-        </Text>
-      </Box>
-      <Boxling mb="8" w="100%">
-        <Flex justify="space-around">
-          <Center>
-            <BoxlingColumn
-              title={<Trans i18nKey="admin:design.border.color" />}
-            >
-              <GenericColorPicker
-                color={borderColor}
-                onChange={(selectedOption) =>
-                  handleStyleChange('borderColor', selectedOption.hex)
-                }
-              />
-            </BoxlingColumn>
-          </Center>
-
-          <Center>
-            <BoxlingColumn
-              title={<Trans i18nKey="admin:design.border.radius" />}
-            >
-              <Menu
-                buttonLabel={
-                  <Trans
-                    i18nKey={`admin:design.border.radiusOptions.${borderRadiusLabel}`}
-                  />
-                }
-                options={borderRadiusOptions}
-                onSelect={(selectedOption) =>
-                  handleStyleChange('borderRadius', selectedOption.value)
-                }
-              >
-                {(item) => (
-                  <Trans
-                    i18nKey={`admin:design.border.radiusOptions.${item.label}`}
-                  />
-                )}
-              </Menu>
-            </BoxlingColumn>
-          </Center>
-
-          <Center>
-            <BoxlingColumn
-              title={<Trans i18nKey="admin:design.border.style" />}
-            >
-              <Menu
-                buttonLabel={
-                  <Trans
-                    i18nKey={`admin:design.border.styleOptions.${borderStyle}`}
-                  />
-                }
-                options={borderStyleOptions}
-                onSelect={(selectedOption) =>
-                  handleStyleChange('borderStyle', selectedOption.value)
-                }
-              >
-                {(item) => (
-                  <Trans
-                    i18nKey={`admin:design.border.styleOptions.${item.value}`}
-                  />
-                )}
-              </Menu>
-            </BoxlingColumn>
-          </Center>
-
-          <Center>
-            <BoxlingColumn
-              title={<Trans i18nKey="admin:design.border.width" />}
-            >
-              <Menu
-                buttonLabel={
-                  <Trans
-                    i18nKey={`admin:design.border.widthOptions.${borderWidthLabel}`}
-                  />
-                }
-                options={borderWidthOptions}
-                onSelect={(selectedOption) =>
-                  handleStyleChange('borderWidth', selectedOption.value)
-                }
-              >
-                {(item) => (
-                  <Trans
-                    i18nKey={`admin:design.border.widthOptions.${item.label}`}
-                  />
-                )}
-              </Menu>
-            </BoxlingColumn>
-          </Center>
-        </Flex>
-      </Boxling>
+      </BoxWiz>
 
       <Flex justify="flex-end" mb="12">
         <Button loading={state.updating} mt="2" onClick={updateHostTheme}>

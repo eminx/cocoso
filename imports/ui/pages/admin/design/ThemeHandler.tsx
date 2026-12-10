@@ -27,7 +27,8 @@ import {
 import HuePicker from './HuePicker';
 import BackgroundHandler from './BackgroundHandler';
 import FontSelector from './FontSelector';
-import HeaderDesign from './HeaderDesign';
+import HeaderDesign, { LogoSize } from './HeaderDesign';
+import MenuDesign from './MenuDesign';
 
 export default function ThemeHandler() {
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
@@ -138,11 +139,11 @@ export default function ThemeHandler() {
       },
       {
         title: 'Design: Logo Size (Demo above)',
-        content: <HeaderDesign onChange={handleStyleChange} />,
+        content: <LogoSize onChange={handleStyleChange} />,
       },
       {
         title: 'Design: Menu (Demo above)',
-        content: <HeaderDesign onChange={handleStyleChange} />,
+        content: <MenuDesign />,
       },
       {
         title: 'Design: Typography (Demo at right)',
