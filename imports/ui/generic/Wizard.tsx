@@ -1,7 +1,7 @@
 import React, { ReactNode, useState } from 'react';
 import { Trans } from 'react-i18next';
 
-import { Button, Flex, Modal } from '/imports/ui/core';
+import { Box, Button, Flex, Modal } from '/imports/ui/core';
 
 interface WizardProps {
   activeStep?: number;
@@ -40,31 +40,25 @@ export default function Wizard({
 
   return (
     <Modal
-      confirmButtonProps={{
-        colorScheme: 'red',
-      }}
-      hideFooter
+      confirmText={
+        <Trans i18nKey={`common:actions.${lastStep ? 'finish' : 'next'}`} />
+      }
+      cancelText={
+        <Trans
+          i18nKey={`common:actions.${firstStep ? 'cancel' : 'previous'}`}
+        />
+      }
       id="wizard"
       open={open}
       size="full"
       title={steps[step]?.title}
       onClose={onClose}
+      onCancel={firstStep ? onClose : handleBack}
+      onConfirm={lastStep ? handleFinish : handleNext}
     >
-      <Flex bg="gray.800" direction="column" justify="space-between">
+      <Box bg="gray.800" w="100%">
         {steps[step]?.content}
-        <Flex justify="space-between">
-          <Button
-            variant="outline"
-            css={{ visibility: firstStep ? 'hidden' : 'visible' }}
-            onClick={handleBack}
-          >
-            <Trans i18nKey="common:actions.previous" />
-          </Button>
-          <Button onClick={lastStep ? handleFinish : handleNext}>
-            <Trans i18nKey={`common:actions.${lastStep ? 'finish' : 'next'}`} />
-          </Button>
-        </Flex>
-      </Flex>
+      </Box>
     </Modal>
   );
 }

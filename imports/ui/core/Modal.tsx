@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom';
 import { Trans } from 'react-i18next';
 import { styled } from '/stitches.config';
 
-import { Box, Button } from '/imports/ui/core';
+import { Box } from './Box';
+import { Button } from './Button';
 
 // Common props interface
 interface BaseProps {

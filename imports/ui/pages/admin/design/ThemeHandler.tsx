@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { useAtom } from 'jotai';
 
@@ -130,16 +130,49 @@ export default function ThemeHandler() {
     return <Loader />;
   }
 
+  const wizardSteps = useMemo(
+    () => [
+      {
+        title: 'Design: Header Layout (Demo above)',
+        content: <HeaderDesign onChange={handleStyleChange} />,
+      },
+      {
+        title: 'Design: Logo Size (Demo above)',
+        content: <HeaderDesign onChange={handleStyleChange} />,
+      },
+      {
+        title: 'Design: Menu (Demo above)',
+        content: <HeaderDesign onChange={handleStyleChange} />,
+      },
+      {
+        title: 'Design: Typography (Demo at right)',
+        content: <HeaderDesign onChange={handleStyleChange} />,
+      },
+      {
+        title: 'Design: Main Color (Demo at right)',
+        content: <HeaderDesign onChange={handleStyleChange} />,
+      },
+      {
+        title: 'Design: Borders (Demo at right)',
+        content: <HeaderDesign onChange={handleStyleChange} />,
+      },
+      {
+        title: 'Design: Background (Demo at right)',
+        content: <HeaderDesign onChange={handleStyleChange} />,
+      },
+      {
+        title: 'Design: Footer Background (Demo at right)',
+        content: <HeaderDesign onChange={handleStyleChange} />,
+      },
+    ],
+    []
+  );
+
   return (
     <>
       <Wizard
         activeStep={0}
-        steps={[
-          {
-            title: 'Design Header, Demo above',
-            content: <HeaderDesign onChange={handleStyleChange} />,
-          },
-        ]}
+        steps={wizardSteps}
         open
         onClose={() => {}}
         onFinish={() => {}}

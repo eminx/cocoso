@@ -1,7 +1,8 @@
 import React from 'react';
 import { styled } from '/stitches.config';
 
-import { Flex, Text } from '/imports/ui/core';
+import { Flex } from './Box';
+import { Text } from './Text';
 
 // Styled components
 const RadioContainerStyled = styled('label', {

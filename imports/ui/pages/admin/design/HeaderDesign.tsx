@@ -55,6 +55,8 @@ export default function HeaderDesign({ onChange }: HeaderDesignProps) {
         w="100%"
         css={{
           backgroundColor: body?.backgroundColor,
+          cursor: 'not-allowed !important',
+          pointerEvents: 'none',
           position: 'sticky',
           top: 0,
           transform: 'translateY(-1.5rem)',
@@ -63,32 +65,33 @@ export default function HeaderDesign({ onChange }: HeaderDesignProps) {
       >
         <Header currentHost={currentHost} pageTitles={pageTitles} />
       </Center>
-      <Flex w="100%" px="4">
-        <Box
-          css={{
-            flex: 1,
-          }}
-        >
-          <Heading color="gray.100" size="sm">
+      <Center w="100%" px="4" pb="8">
+        <Box>
+          <Heading color="gray.100" size="sm" textAlign="center">
             Layout
           </Heading>
-          <Boxling>
+          <Boxling bg="gray.100">
             <Box pb="4">
-              <Text>
-                Select how you would like to position the logo and the menu
+              <Text size="lg">
+                How would you like to position the logo and the menu?
               </Text>
+              <br />
+              <Center>
+                <Text size="sm" textAlign="center">
+                  Only for desktop
+                </Text>
+              </Center>
             </Box>
-            <RadioGroup
-              options={layoutOptions}
-              value={theme?.logo?.placement ?? 'center'}
-              onChange={handleLayoutChange}
-            />
+            <Center>
+              <RadioGroup
+                options={layoutOptions}
+                value={theme?.logo?.placement ?? 'center'}
+                onChange={handleLayoutChange}
+              />
+            </Center>
           </Boxling>
         </Box>
-        <Box css={{ flex: 1 }}>
-          <MenuDesign />
-        </Box>
-      </Flex>
+      </Center>
     </>
   );
 }
