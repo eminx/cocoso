@@ -33,6 +33,7 @@ actions:
   previous: Tidigare
   skip: Hoppa
   start: Börja användning
+  finish: Avsluta
 
 # ACTION PAGE TITLES
 labels:

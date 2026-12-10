@@ -33,6 +33,7 @@ actions:
   previous: Önceki
   skip: Atla
   start: Kullanıma başla
+  finish: Bitir
 
 # ACTION PAGE TITLES
 labels:

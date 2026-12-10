@@ -13,6 +13,7 @@ import {
   Text,
 } from '/imports/ui/core';
 import Menu from '/imports/ui/generic/Menu';
+import Wizard from '/imports/ui/generic/Wizard';
 import { call } from '/imports/api/_utils/shared';
 import { message } from '/imports/ui/generic/message';
 import Boxling, { BoxlingColumn } from '/imports/ui/pages/admin/Boxling';
@@ -26,6 +27,7 @@ import {
 import HuePicker from './HuePicker';
 import BackgroundHandler from './BackgroundHandler';
 import FontSelector from './FontSelector';
+import HeaderDesign from './HeaderDesign';
 
 export default function ThemeHandler() {
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
@@ -126,6 +128,18 @@ export default function ThemeHandler() {
 
   return (
     <>
+      <Wizard
+        activeStep={0}
+        steps={[
+          {
+            title: 'Header',
+            content: <HeaderDesign />,
+          },
+        ]}
+        open
+        onClose={() => {}}
+        onFinish={() => {}}
+      />
       <Box py="4">
         <Text size="lg" css={{ fontWeight: '300' }}>
           <Trans i18nKey="admin:design.color.description" />

@@ -2,14 +2,13 @@ import React, { useState } from 'react';
 import { Trans } from 'react-i18next';
 import { useAtom } from 'jotai';
 
+import { currentHostAtom } from '/imports/state';
 import { Box, Button, Center, Flex, Text } from '/imports/ui/core';
 import { message } from '/imports/ui/generic/message';
-import { call } from '../../../../api/_utils/shared';
-import { currentHostAtom } from '../../../../state';
-import Boxling from '/imports/ui/pages/admin/Boxling';
+import { call } from '/imports/api/_utils/shared';
+import Boxling, { BoxlingColumn } from '/imports/ui/pages/admin/Boxling';
 import GenericColorPicker from '/imports/ui/generic/GenericColorPicker';
 import Menu from '/imports/ui/generic/Menu';
-import { BoxlingColumn } from '/imports/ui/pages/admin/Boxling';
 import {
   borderRadiusOptions,
   borderStyleOptions,
@@ -17,18 +16,6 @@ import {
   fontStyleOptions,
   textTransformOptions,
 } from './styleOptions';
-
-const demoMenuItems = [
-  {
-    name: 'Home',
-  },
-  {
-    name: 'Program',
-  },
-  {
-    name: 'Calendar',
-  },
-];
 
 const defaultMenuStyle = {
   backgroundColor: '#faf7f5',
@@ -114,42 +101,6 @@ export default function MenuDesign() {
 
   return (
     <>
-      <Box pt="4">
-        <Text fontWeight="bold">Demo</Text>
-      </Box>
-
-      <Box mb="8" mt="4" w="100%">
-        <Flex
-          css={{
-            alignItems: 'center',
-            backgroundColor,
-            color,
-            fontStyle,
-            justifyContent: 'center',
-            padding: '0.5rem',
-            textTransform,
-            ...menuStyle,
-          }}
-        >
-          {demoMenuItems?.map((item) => (
-            <Box key={item.name} as="span" px="2">
-              <Text
-                css={{
-                  borderBottom: '1px solid transparent',
-                  color: menuStyle.color,
-                  '&:hover': {
-                    borderBottom: '1px solid',
-                    cursor: 'pointer',
-                  },
-                }}
-              >
-                {item.name}
-              </Text>
-            </Box>
-          ))}
-        </Flex>
-      </Box>
-
       <Box>
         <Text fontWeight="bold">
           <Trans i18nKey="admin:design.color.colors" />

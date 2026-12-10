@@ -33,6 +33,7 @@ actions:
   previous: Previous
   skip: Skip
   start: Start using
+  finish: Finish
 
 # ACTION PAGE TITLES
 labels:

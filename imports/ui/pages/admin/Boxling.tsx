@@ -13,8 +13,8 @@ export function BoxlingColumn({
   title,
   children,
 }: {
-  title: string;
-  children: React.ReactNode;
+  title: string | ReactNode;
+  children: ReactNode;
 }) {
   return (
     <Flex align="center" direction="column" gap="1">
