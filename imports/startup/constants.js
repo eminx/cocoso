@@ -11,42 +11,43 @@ const defaultMenu = [
     label: 'Activities',
     name: 'activities',
     isVisible: true,
-    visibility: 'everyone'
+    visibility: 'everyone',
   },
   {
     label: 'Groups',
     name: 'groups',
     isVisible: true,
-    visibility: 'everyone'
+    visibility: 'everyone',
+  },
   {
     label: 'Calendar',
     name: 'calendar',
     isVisible: true,
-    visibility: 'everyone'
+    visibility: 'everyone',
   },
   {
     label: 'Works',
     name: 'works',
     isVisible: true,
-    visibility: 'everyone'
+    visibility: 'everyone',
   },
   {
     label: 'People',
     name: 'people',
     isVisible: true,
-    visibility: 'everyone'
+    visibility: 'everyone',
   },
   {
     label: 'Resources',
     name: 'resources',
     isVisible: true,
-    visibility: 'everyone'
+    visibility: 'everyone',
   },
   {
     label: 'Info',
     name: 'info',
     isVisible: true,
-    visibility: 'everyone'
+    visibility: 'everyone',
   },
 ];
 
@@ -93,9 +94,4 @@ const defaultTheme = {
   variant: 'custom',
 };
 
-export {
-  defaultCalendar,
-  defaultEmails,
-  defaultMenu,
-  defaultTheme,
-};
+export { defaultCalendar, defaultEmails, defaultMenu, defaultTheme };
