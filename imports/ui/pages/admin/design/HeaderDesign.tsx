@@ -39,7 +39,7 @@ const layoutOptions = [
   },
 ];
 
-export function MenuDemo() {
+export function HeaderDemo() {
   const currentHost = useAtomValue(currentHostAtom);
   const pageTitles = useAtomValue(pageTitlesAtom);
   const body = currentHost?.theme?.body;
@@ -48,6 +48,7 @@ export function MenuDemo() {
     <Center
       w="100%"
       css={{
+        border: '2px dashed purple',
         backgroundColor: body?.backgroundColor,
         cursor: 'not-allowed !important',
         pointerEvents: 'none',
@@ -57,6 +58,20 @@ export function MenuDemo() {
         zIndex: 1000,
       }}
     >
+      <Box
+        css={{
+          backgroundColor: 'rgba(255, 255, 255, 0.8)',
+          left: '0',
+          position: 'absolute',
+          top: '0',
+        }}
+        px="1.5"
+        py="0.5"
+      >
+        <Text color="purple" fontWeight="bold" size="sm">
+          DEMO
+        </Text>
+      </Box>
       <Header currentHost={currentHost} pageTitles={pageTitles} />
     </Center>
   );
@@ -92,19 +107,19 @@ interface HeaderDesignProps {
   onChange: (key: string, value: string, context: string) => void;
 }
 
-export default function HeaderDesign({ onChange }: HeaderDesignProps) {
+export function HeaderLayout({ onChange }: HeaderDesignProps) {
   const currentHost = useAtomValue(currentHostAtom);
 
   const theme = currentHost?.theme;
 
-  const handleLayoutChange = (value: string) => {
+  const handleChange = (value: string) => {
     console.log(value);
     onChange('placement', value, 'logo');
   };
 
   return (
     <>
-      <MenuDemo />
+      <HeaderDemo />
       <BoxWiz
         title="Layout"
         question="How would you like to position the logo and the menu?"
@@ -112,7 +127,7 @@ export default function HeaderDesign({ onChange }: HeaderDesignProps) {
         <RadioGroup
           options={layoutOptions}
           value={theme?.logo?.placement ?? 'center'}
-          onChange={handleLayoutChange}
+          onChange={handleChange}
         />
       </BoxWiz>
     </>
@@ -134,10 +149,11 @@ export function LogoSize({ onChange }: LogoSizeProps) {
   };
 
   const value = theme?.logo?.height;
+  console.log('value read:', value);
 
   return (
     <>
-      <MenuDemo />
+      <HeaderDemo />
       <BoxWiz title="Logo Size" question="How large should the logo be?">
         <Input
           type="range"

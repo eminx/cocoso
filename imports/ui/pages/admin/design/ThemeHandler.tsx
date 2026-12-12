@@ -27,7 +27,7 @@ import {
 import HuePicker from './HuePicker';
 import BackgroundHandler from './BackgroundHandler';
 import FontSelector from './FontSelector';
-import HeaderDesign, { LogoSize } from './HeaderDesign';
+import { HeaderLayout, LogoSize } from './HeaderDesign';
 import MenuDesign from './MenuDesign';
 
 export default function ThemeHandler() {
@@ -135,7 +135,7 @@ export default function ThemeHandler() {
     () => [
       {
         title: 'Design: Header Layout (Demo above)',
-        content: <HeaderDesign onChange={handleStyleChange} />,
+        content: <HeaderLayout onChange={handleStyleChange} />,
       },
       {
         title: 'Design: Logo Size (Demo above)',
@@ -143,27 +143,27 @@ export default function ThemeHandler() {
       },
       {
         title: 'Design: Menu (Demo above)',
-        content: <MenuDesign />,
+        content: <MenuDesign onChange={handleStyleChange} />,
       },
       {
         title: 'Design: Typography (Demo at right)',
-        content: <HeaderDesign onChange={handleStyleChange} />,
+        content: <HeaderLayout onChange={handleStyleChange} />,
       },
       {
         title: 'Design: Main Color (Demo at right)',
-        content: <HeaderDesign onChange={handleStyleChange} />,
+        content: <HeaderLayout onChange={handleStyleChange} />,
       },
       {
         title: 'Design: Borders (Demo at right)',
-        content: <HeaderDesign onChange={handleStyleChange} />,
+        content: <HeaderLayout onChange={handleStyleChange} />,
       },
       {
         title: 'Design: Background (Demo at right)',
-        content: <HeaderDesign onChange={handleStyleChange} />,
+        content: <HeaderLayout onChange={handleStyleChange} />,
       },
       {
         title: 'Design: Footer Background (Demo at right)',
-        content: <HeaderDesign onChange={handleStyleChange} />,
+        content: <HeaderLayout onChange={handleStyleChange} />,
       },
     ],
     []

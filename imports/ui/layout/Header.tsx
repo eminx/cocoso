@@ -167,78 +167,57 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
     return `/${item.name}`;
   };
 
+  const logoPlacement = Host?.theme?.logo?.placement;
+  const justifyValue =
+    logoPlacement === 'left'
+      ? 'flex-end'
+      : logoPlacement === 'right'
+      ? 'flex-start'
+      : 'center';
+
   return (
-    <Center
+    <Flex
+      align="center"
       data-burger-mobile={isBurgerMenuOnMobile ? 'true' : 'false'}
       data-desktop-mobile={isBurgerMenuOnDesktop ? 'true' : 'false'}
       id="main-menu"
-      mb="4"
-      px="4"
+      justify={justifyValue}
+      p="2"
+      pb="3"
+      wrap="wrap"
+      style={menuStyles}
     >
-      <Flex
-        align="center"
-        justify="center"
-        mb="2"
-        p="2"
-        pb="3"
-        wrap="wrap"
-        style={menuStyles}
-      >
-        {menuItems?.map((item, index) =>
-          item.name === 'info' ? (
-            <Box
-              key="info"
-              css={{
-                display: 'flex',
-                alignItems: 'center',
-                transform: 'translateY(0.07rem)',
-                zIndex: 999,
-              }}
-            >
-              <InfoPagesMenu
-                label={item.label}
-                menuStyles={menuStyles}
-                pageTitles={pageTitles}
-                pathname={pathname}
-              />
-            </Box>
-          ) : (
-            <Link
-              key={item.name}
-              className="main-menu-item"
-              to={getMenuItemLink(item)}
-            >
-              <Box as="span" px="2">
-                <Text
-                  css={{
-                    ...baseTextStyles,
-                    borderBottomColor: isCurrentContext(item, index)
-                      ? menuStyles.color
-                      : 'transparent',
-                    color: menuStyles?.color,
-                    '&:hover': {
-                      borderBottomColor: menuStyles?.color,
-                      borderBottomWidth: '1px',
-                    },
-                  }}
-                >
-                  {item.label}
-                </Text>
-              </Box>
-            </Link>
-          )
-        )}
-
-        {Host?.isPortalHost && (
-          <Link key="communities" className="main-menu-item" to="/communities">
+      {menuItems?.map((item, index) =>
+        item.name === 'info' ? (
+          <Box
+            key="info"
+            css={{
+              display: 'flex',
+              alignItems: 'center',
+              transform: 'translateY(0.07rem)',
+              zIndex: 999,
+            }}
+          >
+            <InfoPagesMenu
+              label={item.label}
+              menuStyles={menuStyles}
+              pageTitles={pageTitles}
+              pathname={pathname}
+            />
+          </Box>
+        ) : (
+          <Link
+            key={item.name}
+            className="main-menu-item"
+            to={getMenuItemLink(item)}
+          >
             <Box as="span" px="2">
               <Text
                 css={{
                   ...baseTextStyles,
-                  borderBottomColor:
-                    pathname === '/communities'
-                      ? menuStyles.color
-                      : 'transparent',
+                  borderBottomColor: isCurrentContext(item, index)
+                    ? menuStyles.color
+                    : 'transparent',
                   color: menuStyles?.color,
                   '&:hover': {
                     borderBottomColor: menuStyles?.color,
@@ -246,61 +225,118 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
                   },
                 }}
               >
-                <Trans i18nKey="common:platform.communities">Communities</Trans>
+                {item.label}
               </Text>
             </Box>
           </Link>
+        )
+      )}
+
+      {Host?.isPortalHost && (
+        <Link key="communities" className="main-menu-item" to="/communities">
+          <Box as="span" px="2">
+            <Text
+              css={{
+                ...baseTextStyles,
+                borderBottomColor:
+                  pathname === '/communities'
+                    ? menuStyles.color
+                    : 'transparent',
+                color: menuStyles?.color,
+                '&:hover': {
+                  borderBottomColor: menuStyles?.color,
+                  borderBottomWidth: '1px',
+                },
+              }}
+            >
+              <Trans i18nKey="common:platform.communities">Communities</Trans>
+            </Text>
+          </Box>
+        </Link>
+      )}
+    </Flex>
+  );
+}
+
+function Logo({ Host }: { Host: any }) {
+  const logo = Host.logo;
+  const logoHeight = Host?.theme?.logo?.height ?? '96';
+
+  return (
+    <Link className="logo-container" to="/">
+      <Box>
+        {logo ? (
+          <Image
+            alt={`${Host?.settings?.name} logo`}
+            src={logo}
+            css={{
+              height: `${logoHeight}px`,
+              maxWidth: '480px',
+              objectFit: 'contain',
+              width: '100%',
+            }}
+          />
+        ) : (
+          <Heading
+            color="theme.800"
+            fontWeight="400"
+            css={{ fontFamily: 'Raleway, sans-serif' }}
+          >
+            {Host?.settings?.name}
+          </Heading>
         )}
-      </Flex>
-    </Center>
+      </Box>
+    </Link>
   );
 }
 
 export interface HeaderProps {
   currentHost: any;
   pageTitles: any[];
-  isLogoSmall?: boolean;
 }
 
-export default function Header({
-  currentHost,
-  pageTitles,
-  isLogoSmall = false,
-}: HeaderProps) {
+export default function Header({ currentHost, pageTitles }: HeaderProps) {
   if (!currentHost) {
     return null;
   }
 
-  return (
-    <Box id="header" w="100%">
-      <Center p="6">
-        <Link className="logo-container" to="/">
-          <Box css={{ maxHeight: isLogoSmall ? '48px' : '96px' }}>
-            {currentHost.logo ? (
-              <Image
-                alt={`${currentHost?.settings?.name} logo`}
-                src={currentHost.logo}
-                css={{
-                  height: isLogoSmall ? '48px' : '96px',
-                  maxWidth: '360px',
-                  objectFit: 'contain',
-                  width: '100%',
-                }}
-              />
-            ) : (
-              <Heading
-                color="theme.800"
-                fontWeight="400"
-                fontFamily="Raleway, sans-serif"
-              >
-                {currentHost?.settings?.name}
-              </Heading>
-            )}
-          </Box>
-        </Link>
-      </Center>
+  const logoPlacement = currentHost?.theme?.logo?.placement ?? 'center';
 
-      <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+  const props = {
+    align: 'center',
+    gap: '36',
+    id: 'header',
+    justify: 'space-between',
+    p: '6',
+    w: '100%',
+  };
+
+  if (logoPlacement === 'left') {
+    return (
+      <Flex {...props}>
+        <Logo Host={currentHost} />
+        <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+      </Flex>
+    );
+  }
+
+  if (logoPlacement === 'right') {
+    return (
+      <Flex {...props}>
+        <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+        <Logo Host={currentHost} />
+      </Flex>
+    );
+  }
+
+  return (
+    <Box id="header" mb="6" w="100%">
+      <Center p="6">
+        <Logo Host={currentHost} />
+      </Center>
+      <Center>
+        <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+      </Center>
     </Box>
   );
 }

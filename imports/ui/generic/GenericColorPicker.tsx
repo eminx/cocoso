@@ -23,10 +23,16 @@ export default function GenericColorPicker({
           <Box
             bg={color}
             p="4"
-            mb="4"
             css={{ border: '1px solid #ccc', borderRadius: '4px' }}
           >
-            <Button size="sm" variant="outline">
+            <Button
+              size="xs"
+              variant="ghost"
+              css={{
+                color: 'var(--cocoso-colors-theme-600)',
+                backgroundColor: 'rgba(255, 255,255, 0.6)',
+              }}
+            >
               <Trans i18nKey="admin:design.color.pick" />
             </Button>
           </Box>

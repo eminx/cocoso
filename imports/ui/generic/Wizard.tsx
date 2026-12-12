@@ -1,7 +1,7 @@
 import React, { ReactNode, useState } from 'react';
 import { Trans } from 'react-i18next';
 
-import { Box, Button, Flex, Modal } from '/imports/ui/core';
+import { Box, Modal } from '/imports/ui/core';
 
 interface WizardProps {
   activeStep?: number;
@@ -48,6 +48,7 @@ export default function Wizard({
           i18nKey={`common:actions.${firstStep ? 'cancel' : 'previous'}`}
         />
       }
+      dark
       id="wizard"
       open={open}
       size="full"
