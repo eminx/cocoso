@@ -28,7 +28,7 @@ import HuePicker from './HuePicker';
 import BackgroundHandler from './BackgroundHandler';
 import FontSelector from './FontSelector';
 import { HeaderLayout, LogoSize } from './HeaderDesign';
-import MenuDesign from './MenuDesign';
+import { MenuBorder, MenuColors, MenuTypography } from './MenuDesign';
 
 export default function ThemeHandler() {
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
@@ -134,16 +134,24 @@ export default function ThemeHandler() {
   const wizardSteps = useMemo(
     () => [
       {
-        title: 'Design: Header Layout (Demo above)',
+        title: 'Design: Header Layout',
         content: <HeaderLayout onChange={handleStyleChange} />,
       },
       {
-        title: 'Design: Logo Size (Demo above)',
+        title: 'Design: Logo Size',
         content: <LogoSize onChange={handleStyleChange} />,
       },
       {
+        title: 'Design: Menu Colors',
+        content: <MenuColors onChange={handleStyleChange} />,
+      },
+      {
+        title: 'Design: Menu Border',
+        content: <MenuBorder onChange={handleStyleChange} />,
+      },
+      {
         title: 'Design: Menu (Demo above)',
-        content: <MenuDesign onChange={handleStyleChange} />,
+        content: <MenuTypography onChange={handleStyleChange} />,
       },
       {
         title: 'Design: Typography (Demo at right)',
