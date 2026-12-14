@@ -114,6 +114,11 @@ const getThemeHue = (theme: any) => {
 const getFontDefinition = (fontFamily?: string) =>
   `${fontFamily?.replace(/\+/g, ' ') || 'Raleway'}, sans-serif`;
 
+// Used by app chrome (admin panel, UserPopup, modals, etc.) so controls stay
+// legible and consistent regardless of the host's themed body font.
+const SYSTEM_FONT_DEFINITION =
+  "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+
 // The gray variant reuses the same ramp with a tiny warm tint, so it needs no
 // separate hardcoded palette. GRAY_HUE is an HSL hue like `theme.hue`.
 const GRAY_HUE = 30;
@@ -175,9 +180,13 @@ export const getGlobalStyles = (theme: any): string => {
       --cocoso-border-style: ${theme?.body?.borderStyle || 'solid'};
       --cocoso-border-width: ${theme?.body?.borderWidth || '0px'};
       --cocoso-box-shadow: 1px 1px 0px rgba(205, 205, 205, 0.5), 1px 1px 3px rgba(55, 55, 55, 0.5);
-      --cocoso-body-font-family: ${bodyFontDefinition};
-      --cocoso-menu-font-family: ${menuFontDefinition};
-      --cocoso-heading-font-family: ${headingFontDefinition};
+      --cocoso-system-font-family: ${SYSTEM_FONT_DEFINITION};
+      --cocoso-theme-body-font-family: ${bodyFontDefinition};
+      --cocoso-theme-menu-font-family: ${menuFontDefinition};
+      --cocoso-theme-heading-font-family: ${headingFontDefinition};
+      --cocoso-body-font-family: var(--cocoso-theme-body-font-family);
+      --cocoso-menu-font-family: var(--cocoso-theme-menu-font-family);
+      --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
     }
 
     body {
@@ -198,6 +207,22 @@ export const getGlobalStyles = (theme: any): string => {
     .main-menu-item,
     .main-menu-info-item-text {
       font-family: var(--cocoso-menu-font-family);
+    }
+
+    /* App chrome: admin panel, UserPopup, app modals, etc. */
+    .cocoso-system-font {
+      --cocoso-body-font-family: var(--cocoso-system-font-family);
+      --cocoso-menu-font-family: var(--cocoso-system-font-family);
+      --cocoso-heading-font-family: var(--cocoso-system-font-family);
+      font-family: var(--cocoso-system-font-family);
+    }
+
+    /* Opt back into the host's themed fonts (e.g. admin design previews). */
+    .cocoso-theme-font {
+      --cocoso-body-font-family: var(--cocoso-theme-body-font-family);
+      --cocoso-menu-font-family: var(--cocoso-theme-menu-font-family);
+      --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
+      font-family: var(--cocoso-body-font-family);
     }
   `;
 };

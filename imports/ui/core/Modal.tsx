@@ -5,6 +5,7 @@ import { styled } from '/stitches.config';
 
 import { Box } from './Box';
 import { Button } from './Button';
+import { SYSTEM_FONT_CLASS, useSystemFont } from './SystemFont';
 
 // Common props interface
 interface BaseProps {
@@ -586,6 +587,7 @@ const Modal: React.FC<ModalProps> = ({
   onSecondaryButtonClick,
 }) => {
   const portalContainer = usePortal(open, onClose, id);
+  const systemFont = useSystemFont();
 
   // Handle overlay click
   const handleOverlayClick = (event: React.MouseEvent) => {
@@ -602,6 +604,7 @@ const Modal: React.FC<ModalProps> = ({
   const modalContent = (
     <Overlay visible={open} onClick={handleOverlayClick} centered>
       <ModalContent
+        className={systemFont ? SYSTEM_FONT_CLASS : undefined}
         dark={dark}
         size={size}
         visible={open}
@@ -656,6 +659,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   styles,
 }) => {
   const portalContainer = usePortal(open, onClose, 'drawer-portal');
+  const systemFont = useSystemFont();
 
   // Handle overlay click
   const handleOverlayClick = (event: React.MouseEvent) => {
@@ -672,6 +676,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   const drawerContent = (
     <Overlay visible={open} onClick={handleOverlayClick}>
       <DrawerContent
+        className={systemFont ? SYSTEM_FONT_CLASS : undefined}
         position={position}
         size={size}
         css={styles}

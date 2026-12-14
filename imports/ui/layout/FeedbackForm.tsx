@@ -8,6 +8,8 @@ import {
   Input,
   Modal,
   Select,
+  SYSTEM_FONT_CLASS,
+  SystemFontProvider,
   Textarea,
 } from '/imports/ui/core';
 import FormField from '/imports/ui/forms/FormField';
@@ -43,12 +45,14 @@ export interface FeedbackFormProps {
   isDarkText?: boolean;
 }
 
-export default function FeedbackForm({ isDarkText = false }: FeedbackFormProps) {
+export default function FeedbackForm({
+  isDarkText = false,
+}: FeedbackFormProps) {
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
 
   return (
-    <>
-      <Center p="2">
+    <SystemFontProvider>
+      <Center className={SYSTEM_FONT_CLASS} p="2">
         <Button
           colorScheme="gray"
           size="sm"
@@ -122,6 +126,6 @@ export default function FeedbackForm({ isDarkText = false }: FeedbackFormProps) 
           </Flex>
         </form>
       </Modal>
-    </>
+    </SystemFontProvider>
   );
 }

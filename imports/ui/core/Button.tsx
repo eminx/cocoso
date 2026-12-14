@@ -7,6 +7,7 @@ import { xToRem } from './functions';
 // Button
 interface ButtonProps {
   as?: string;
+  className?: string;
   children?: any;
   color?: string;
   colorScheme?: string;

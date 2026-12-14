@@ -18,6 +18,8 @@ export default function UserProfileHandler({ Host }: { Host: Host }) {
   const rendered = useAtomValue(renderedAtom);
   const currentUser = useAtomValue(currentUserAtom);
 
+  if (!user) return null;
+
   return (
     <>
       <UserHybrid Host={Host} user={user} />

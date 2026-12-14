@@ -164,7 +164,7 @@ export default function WrapperHybrid({
       <I18nextProvider i18n={i18nInstance || i18n}>
         <Suspense fallback={<Loader />}>
           <DummyWrapper
-            animate={rendered && !isDesktopValue}
+            animate={rendered}
             theme={currentHost?.theme || Host?.theme}
           >
             {rendered && !adminPage && <TopBarHandler slideStart={rendered} />}

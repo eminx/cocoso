@@ -31,6 +31,7 @@ export function HeaderDemo() {
 
   return (
     <Center
+      className="cocoso-theme-font"
       w="100%"
       css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
     >
@@ -49,6 +50,7 @@ export function FontsDemo() {
   const body = currentHost?.theme?.body;
   return (
     <Box
+      className="cocoso-theme-font"
       p="4"
       css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
     >
@@ -92,7 +94,7 @@ export function FontsDemo() {
 
 export function MixDemo() {
   return (
-    <Box mb="8" mt="4">
+    <Box className="cocoso-theme-font" mb="8" mt="4">
       <Flex align="center" justify="center">
         <Button size="lg">
           <Trans i18nKey="admin:design.theme.button" />

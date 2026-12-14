@@ -3,7 +3,15 @@ import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAtomValue } from 'jotai';
 
-import { Button, Divider, Flex, Image, Modal } from '/imports/ui/core';
+import {
+  Button,
+  Divider,
+  Flex,
+  Image,
+  Modal,
+  SYSTEM_FONT_CLASS,
+  SystemFontProvider,
+} from '/imports/ui/core';
 import Menu, { MenuItem } from '/imports/ui/generic/Menu';
 import {
   allHostsAtom,
@@ -33,10 +41,10 @@ export default function FederationIconMenu() {
   }
 
   return (
-    <>
+    <SystemFontProvider>
       <Flex
         align="center"
-        className="federation-logo"
+        className={`federation-logo ${SYSTEM_FONT_CLASS}`}
         gap="0"
         mr="1"
         ml="2"
@@ -113,6 +121,6 @@ export default function FederationIconMenu() {
       >
         <RegistrationIntro isModal />
       </Modal>
-    </>
+    </SystemFontProvider>
   );
 }
