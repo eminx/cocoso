@@ -140,6 +140,10 @@ export default function AdminDesign() {
         content: <HuePicker />,
       },
       {
+        title: 'Design: Border Radius',
+        content: <BorderRadiusSelector onChange={handleStyleChange} />,
+      },
+      {
         title: 'Design: Background',
         content: (
           <BackgroundHandler
@@ -157,10 +161,6 @@ export default function AdminDesign() {
             }
           />
         ),
-      },
-      {
-        title: 'Design: Border Radius',
-        content: <BorderRadiusSelector onChange={handleStyleChange} />,
       },
       // Footer bg
     ],
