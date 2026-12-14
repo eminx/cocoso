@@ -13,10 +13,20 @@ export default function HelmetHybrid({ Host }: HelmetHybridProps) {
     return null;
   }
   const lang = Host.settings?.lang;
-  const fontFamily = Host?.theme?.body?.fontFamily;
-  const fontHref = fontFamily
-    ? `https://fonts.googleapis.com/css2?family=${fontFamily}:ital,wght@0,300;0,400;0,700;1,400&display=swap`
-    : null;
+  const fontFamilies = Array.from(
+    new Set(
+      [
+        Host?.theme?.body?.fontFamily,
+        Host?.theme?.menu?.fontFamily,
+        Host?.theme?.heading?.fontFamily,
+      ].filter(Boolean)
+    )
+  );
+
+  const fontHrefs = fontFamilies.map(
+    (fontFamily) =>
+      `https://fonts.googleapis.com/css2?family=${fontFamily}:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap`
+  );
 
   return (
     <Helmet htmlAttributes={{ lang }}>
@@ -25,7 +35,9 @@ export default function HelmetHybrid({ Host }: HelmetHybridProps) {
 
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin />
-      {fontHref && <link href={fontHref} rel="stylesheet" />}
+      {fontHrefs.map((href) => (
+        <link key={href} href={href} rel="stylesheet" />
+      ))}
 
       <link
         rel="android-chrome-192x192"

@@ -1,9 +1,9 @@
 import React, { ReactNode, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import LinkIcon from 'lucide-react/dist/esm/icons/link';
 import { Trans } from 'react-i18next';
 import { Helmet } from 'react-helmet';
 import { useAtomValue } from 'jotai';
+import LinkIcon from 'lucide-react/dist/esm/icons/link';
 
 import { isMobileAtom } from '/imports/state';
 import {

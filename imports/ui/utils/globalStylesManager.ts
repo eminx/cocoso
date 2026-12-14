@@ -111,6 +111,9 @@ const getThemeHue = (theme: any) => {
   return theme?.hue !== '' && Number.isFinite(hue) ? hue : 220;
 };
 
+const getFontDefinition = (fontFamily?: string) =>
+  `${fontFamily?.replace(/\+/g, ' ') || 'Raleway'}, sans-serif`;
+
 // The gray variant reuses the same ramp with a tiny warm tint, so it needs no
 // separate hardcoded palette. GRAY_HUE is an HSL hue like `theme.hue`.
 const GRAY_HUE = 30;
@@ -143,9 +146,9 @@ export const getGlobalStyles = (theme: any): string => {
   const hue = getThemeHue(theme);
   const variant = theme?.variant;
   const isGray = variant === 'gray';
-  const bodyFontDefinition = `${
-    theme?.body?.fontFamily?.replace(/\+/g, ' ') || 'Raleway'
-  }, sans-serif`;
+  const bodyFontDefinition = getFontDefinition(theme?.body?.fontFamily);
+  const menuFontDefinition = getFontDefinition(theme?.menu?.fontFamily);
+  const headingFontDefinition = getFontDefinition(theme?.heading?.fontFamily);
 
   const color = (step: string) =>
     getThemeStepColor(
@@ -173,10 +176,28 @@ export const getGlobalStyles = (theme: any): string => {
       --cocoso-border-width: ${theme?.body?.borderWidth || '0px'};
       --cocoso-box-shadow: 1px 1px 0px rgba(205, 205, 205, 0.5), 1px 1px 3px rgba(55, 55, 55, 0.5);
       --cocoso-body-font-family: ${bodyFontDefinition};
+      --cocoso-menu-font-family: ${menuFontDefinition};
+      --cocoso-heading-font-family: ${headingFontDefinition};
     }
 
     body {
-      font-family: ${bodyFontDefinition};
+      font-family: var(--cocoso-body-font-family);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--cocoso-heading-font-family);
+    }
+
+    #main-menu,
+    #main-menu-info,
+    .main-menu-item,
+    .main-menu-info-item-text {
+      font-family: var(--cocoso-menu-font-family);
     }
   `;
 };

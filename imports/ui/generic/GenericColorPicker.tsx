@@ -1,11 +1,9 @@
 import React from 'react';
 import { HexColorPicker, HexColorInput } from 'react-colorful';
-
-import Menu from '/imports/ui/generic/Menu';
-import { Box, Button } from '/imports/ui/core';
 import { Trans } from 'react-i18next';
 
-import { Center, Flex, Text } from '/imports/ui/core';
+import { Box, Button, Center, Flex, Text } from '/imports/ui/core';
+import Menu from '/imports/ui/generic/Menu';
 
 export interface HexColorPickerProps {
   color?: string;
@@ -42,7 +40,7 @@ export default function GenericColorPicker({
           <HexColorPicker
             className="hex-color-picker"
             color={color}
-            onChangeEnd={onChange}
+            onChange={onChange}
           />
           <Center mt="2">
             <Flex align="center" gap="1">

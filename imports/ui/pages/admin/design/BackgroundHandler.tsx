@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { useAtom } from 'jotai';
 
-import { Button, Center, Flex, Checkbox, Text } from '/imports/ui/core';
-import Boxling from '/imports/ui/pages/admin/Boxling';
+import { Box, Button, Center, Flex, Checkbox, Text } from '/imports/ui/core';
 import FileDropper from '/imports/ui/forms/FileDropper';
 import { currentHostAtom } from '/imports/state';
 import {
@@ -12,6 +11,8 @@ import {
 } from '/imports/api/_utils/services/clientUpload';
 import { message } from '/imports/ui/generic/message';
 import GenericColorPicker from '/imports/ui/generic/GenericColorPicker';
+
+import { BoxWiz, MixDemo } from './components';
 
 export default function BackgroundHandler({
   uploadPing,
@@ -120,79 +121,79 @@ export default function BackgroundHandler({
   };
 
   return (
-    <>
-      <Text fontWeight="bold">
-        <Trans i18nKey="admin:design.background.color" />
-      </Text>
-
-      <Boxling mb="8" mt="4">
-        <Flex align="center" direction="column" gap="2">
-          <GenericColorPicker
-            color={backgroundColor}
-            onChange={(selectedOption) => {
-              onStyleChange('backgroundColor', selectedOption);
-            }}
-          />
-          <Button
-            colorScheme="red"
-            size="xs"
-            variant="ghost"
-            onClick={() => onStyleChange('backgroundColor', '#f0ebe6')}
-          >
-            <Trans i18nKey="admin:design.color.revert" />
-          </Button>
-        </Flex>
-      </Boxling>
-
-      <Text fontWeight="bold">
-        <Trans i18nKey="admin:design.background.image" />
-      </Text>
-      <br />
-      <Text fontWeight="light" size="sm">
-        <Trans i18nKey="admin:messages.upload.helper" />
-      </Text>
-
-      <Boxling mb="8" mt="4">
+    <Flex justify="space-between" w="100%" wrap="wrap">
+      <Flex direction="column" flex="1" gap="0" css={{ flexBasis: '540px' }}>
         <Center>
-          <FileDropper
-            imageUrl={existingBackgroundImage}
-            height="180px"
-            setUploadableImage={setUploadableImage}
-            uploadableImageLocal={state.uploadableBgImageLocal}
-          />
+          <BoxWiz title={<Trans i18nKey="admin:design.background.color" />}>
+            <Flex align="center" direction="column" gap="2">
+              <GenericColorPicker
+                color={backgroundColor}
+                onChange={(selectedOption) => {
+                  onStyleChange('backgroundColor', selectedOption);
+                }}
+              />
+              <Button
+                colorScheme="red"
+                size="xs"
+                variant="ghost"
+                onClick={() => onStyleChange('backgroundColor', '#f0ebe6')}
+              >
+                <Trans i18nKey="admin:design.color.revert" />
+              </Button>
+            </Flex>
+          </BoxWiz>
         </Center>
 
-        <Center>
-          <Button
-            bg="white"
-            colorScheme="red"
-            mt="2"
-            size="xs"
-            variant="ghost"
-            onClick={() => onStyleChange('backgroundImage', 'none')}
-          >
-            <Trans i18nKey="common:actions.remove" />
-          </Button>
-        </Center>
-
-        {backgroundImage && backgroundImage !== 'none' && (
-          <Center pt="8">
-            <Checkbox
-              checked={backgroundRepeat}
-              id="background-repeat"
-              onChange={(event) => {
-                const checked = event.target.checked;
-                onStyleChange(
-                  'backgroundRepeat',
-                  checked ? 'repeat' : 'no-repeat'
-                );
-              }}
-            >
-              <Trans i18nKey="admin:design.background.repeat" />
-            </Checkbox>
+        <BoxWiz title={<Trans i18nKey="admin:design.background.image" />}>
+          <Text fontWeight="light" size="sm">
+            <Trans i18nKey="admin:messages.upload.helper" />
+          </Text>
+          <Center mt="4">
+            <FileDropper
+              imageUrl={existingBackgroundImage}
+              height="180px"
+              setUploadableImage={setUploadableImage}
+              uploadableImageLocal={state.uploadableBgImageLocal}
+            />
           </Center>
-        )}
-      </Boxling>
-    </>
+
+          <Center>
+            <Button
+              colorScheme="red"
+              mt="2"
+              size="xs"
+              variant="ghost"
+              onClick={() => onStyleChange('backgroundImage', 'none')}
+            >
+              <Trans i18nKey="common:actions.remove" />
+            </Button>
+          </Center>
+
+          {backgroundImage && backgroundImage !== 'none' && (
+            <Center pt="4">
+              <Checkbox
+                checked={backgroundRepeat}
+                id="background-repeat"
+                onChange={(event) => {
+                  const checked = event.target.checked;
+                  onStyleChange(
+                    'backgroundRepeat',
+                    checked ? 'repeat' : 'no-repeat'
+                  );
+                }}
+              >
+                <Text color="gray.600">
+                  <Trans i18nKey="admin:design.background.repeat" />
+                </Text>
+              </Checkbox>
+            </Center>
+          )}
+        </BoxWiz>
+      </Flex>
+
+      <Box flex="1" css={{ flexBasis: '540px' }}>
+        <MixDemo />
+      </Box>
+    </Flex>
   );
 }

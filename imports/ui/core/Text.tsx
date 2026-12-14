@@ -160,7 +160,7 @@ export const Heading = (props: HeadingProps) => {
           ? `var(--cocoso-colors-${color[0]}-${color[1]})`
           : 'inherit',
         fontSize: size ? headingSizes[size] : headingSizes.lg,
-        fontFamily: 'Raleway, sans-serif',
+        fontFamily: 'var(--cocoso-heading-font-family)',
         fontWeight: fontWeight || 'bold',
         lineHeight: lineHeight || '1.2',
         marginBottom: '1rem',

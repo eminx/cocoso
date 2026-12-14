@@ -16,7 +16,7 @@ interface PopupHeaderProps {
 }
 
 function PopupHeader({ subTitle, tags, title }: PopupHeaderProps) {
-  const fontFamily = "'Raleway', sans-serif";
+  const fontFamily = 'var(--cocoso-heading-font-family)';
 
   const styles = {
     lineHeight: 1,

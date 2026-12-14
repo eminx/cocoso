@@ -23,7 +23,7 @@ const baseTextStyles = {
   borderBottomWidth: '2px',
   borderBottomStyle: 'solid',
   borderBottomColor: 'transparent',
-  fontFamily: 'Raleway, sans-serif',
+  fontFamily: 'var(--cocoso-menu-font-family)',
   fontSize: 16,
   fontWeight: '500',
 };
@@ -185,7 +185,7 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
       p="2"
       pb="3"
       wrap="wrap"
-      style={menuStyles}
+      css={{ ...menuStyles, fontFamily: 'var(--cocoso-menu-font-family)' }}
     >
       {menuItems?.map((item, index) =>
         item.name === 'info' ? (

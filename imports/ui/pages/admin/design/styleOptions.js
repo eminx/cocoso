@@ -3,9 +3,9 @@ import { Trans } from 'react-i18next';
 
 export const borderRadiusOptions = [
   { label: 'none', value: '0' },
-  { label: 'tiny', value: '0.125rem' },
-  { label: 'small', value: '0.25rem' },
-  { label: 'medium', value: '0.5rem' },
+  { label: 'tiny', value: '0.25rem' },
+  { label: 'small', value: '0.5rem' },
+  { label: 'medium', value: '0.8rem' },
   { label: 'large', value: '1.25rem' },
   { label: 'xlarge', value: '2rem' },
 ];
@@ -22,11 +22,19 @@ export const borderStyleOptions = [
 ];
 
 export const borderWidthOptions = [
-  { label: 'none', value: '0' },
   { label: 'thin', value: '1px' },
   { label: 'medium', value: '2px' },
   { label: 'thick', value: '4px' },
 ];
+
+export const defaultMenuStyle = {
+  backgroundColor: 'var(--cocoso-colors-theme-50)',
+  borderColor: 'var(--cocoso-colors-theme-200)',
+  color: 'var(--cocoso-colors-theme-700)',
+  fontStyle: 'normal',
+  fontWeight: 'normal',
+  textTransform: 'none',
+};
 
 export const fontOptions = [
   {
@@ -84,6 +92,29 @@ export const fontStyleOptions = [
   { label: 'Italic', value: 'italic' },
 ];
 
+export const layoutOptions = [
+  {
+    label: (
+      <Trans i18nKey="admin:design.header.center">
+        Both centered, Logo on top
+      </Trans>
+    ),
+    value: 'center',
+  },
+  {
+    label: (
+      <Trans i18nKey="admin:design.header.left">Logo left, Menu right</Trans>
+    ),
+    value: 'left',
+  },
+  {
+    label: (
+      <Trans i18nKey="admin:design.header.right">Logo right, Menu left</Trans>
+    ),
+    value: 'right',
+  },
+];
+
 export const textTransformOptions = [
   { label: 'None', value: 'none' },
   { label: 'Uppercase', value: 'uppercase' },
@@ -112,6 +143,8 @@ export const getGrayTheme = (theme) => ({
     borderRadius: theme?.body?.borderRadius,
     fontFamily: theme?.body?.fontFamily || 'sans-serif',
   },
+  heading: theme?.heading,
+  logo: theme?.logo,
   menu: {
     backgroundColor: 'var(--cocoso-colors-gray-50)',
     borderColor: 'var(--cocoso-colors-gray-200)',
@@ -119,29 +152,35 @@ export const getGrayTheme = (theme) => ({
     borderStyle: theme?.menu?.borderStyle || 'solid',
     borderWidth: theme?.menu?.borderWidth || '0px',
     color: 'var(--cocoso-colors-gray-800)',
+    fontFamily: theme?.menu?.fontFamily,
     fontStyle: theme?.menu?.fontStyle || 'normal',
+    fontSize: theme?.menu?.fontSize,
     textTransform: theme?.menu?.textTransform || 'none',
   },
 });
 
 export const getCustomTheme = (theme) => ({
-  hue: theme.hue, // Keep for potential reverse case
+  hue: theme?.hue, // Keep for potential reverse case
   variant: 'custom',
   body: {
     backgroundColor: 'var(--cocoso-colors-theme-100)',
     backgroundImage: 'none',
     backgroundRepeat: 'no-repeat',
-    borderRadius: theme.body.borderRadius || '0.25rem',
-    fontFamily: theme.body.fontFamily || 'sans-serif',
+    borderRadius: theme?.body?.borderRadius || '0.25rem',
+    fontFamily: theme?.body?.fontFamily || 'sans-serif',
   },
+  heading: theme?.heading,
+  logo: theme?.logo,
   menu: {
     backgroundColor: 'var(--cocoso-colors-theme-50)',
     borderColor: 'var(--cocoso-colors-theme-200)',
-    borderRadius: theme.menu.borderRadius || '0.25rem',
-    borderStyle: theme.menu.borderStyle || 'solid',
-    borderWidth: theme.menu.borderWidth || '0px',
+    borderRadius: theme?.menu?.borderRadius || '0.25rem',
+    borderStyle: theme?.menu?.borderStyle || 'solid',
+    borderWidth: theme?.menu?.borderWidth || '0px',
     color: 'var(--cocoso-colors-theme-800)',
-    fontStyle: theme.menu.fontStyle || 'normal',
-    textTransform: theme.menu.textTransform || 'none',
+    fontFamily: theme?.menu?.fontFamily,
+    fontStyle: theme?.menu?.fontStyle || 'normal',
+    fontSize: theme?.menu?.fontSize,
+    textTransform: theme?.menu?.textTransform || 'none',
   },
 });
