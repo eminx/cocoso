@@ -6,7 +6,7 @@ import { currentHostAtom } from '/imports/state';
 import { Box, Center, Flex, Text } from '/imports/ui/core';
 import Menu from '/imports/ui/generic/Menu';
 
-import { BoxWiz, FontsDemo, MixDemo } from './components';
+import { BorderRadiusDemo, BoxWiz, FontsDemo } from './components';
 import { borderRadiusOptions, fontOptions } from './styleOptions';
 
 type Option = {
@@ -25,52 +25,45 @@ export function FontSelector({ onChange }: SelectorProps) {
   const headingFont = currentHost?.theme?.heading?.fontFamily || 'Raleway';
 
   return (
-    <Flex justify="space-between" w="100%" wrap="wrap">
-      <Flex flex="1" py="8" css={{ flexBasis: '540px' }}>
-        <Center>
-          <BoxWiz title="Compose General Typography">
-            <Flex direction="column">
-              <Flex align="center">
-                <Text>Title Font:</Text>
-                <Menu
-                  buttonLabel={
-                    fontOptions.find((option) => headingFont === option.value)
-                      ?.label || headingFont
-                  }
-                  options={fontOptions}
-                  onSelect={(selectedOption: Option) =>
-                    onChange('fontFamily', selectedOption?.value, 'heading')
-                  }
-                >
-                  {(item) => item.label}
-                </Menu>
-              </Flex>
+    <>
+      <FontsDemo />
+      <BoxWiz title="Compose General Typography">
+        <Flex direction="column">
+          <Flex align="center">
+            <Text>Title Font:</Text>
+            <Menu
+              buttonLabel={
+                fontOptions.find((option) => headingFont === option.value)
+                  ?.label || headingFont
+              }
+              options={fontOptions}
+              onSelect={(selectedOption: Option) =>
+                onChange('fontFamily', selectedOption?.value, 'heading')
+              }
+            >
+              {(item) => item.label}
+            </Menu>
+          </Flex>
 
-              <Flex align="center">
-                <Text>Body Font:</Text>
+          <Flex align="center">
+            <Text>Body Font:</Text>
 
-                <Menu
-                  buttonLabel={
-                    fontOptions.find((option) => bodyFont === option.value)
-                      ?.label || bodyFont
-                  }
-                  options={fontOptions}
-                  onSelect={(selectedOption: Option) =>
-                    onChange('fontFamily', selectedOption?.value, 'body')
-                  }
-                >
-                  {(item) => item.label}
-                </Menu>
-              </Flex>
-            </Flex>
-          </BoxWiz>
-        </Center>
-      </Flex>
-
-      <Box flex="1" css={{ flexBasis: '540px' }}>
-        <FontsDemo />
-      </Box>
-    </Flex>
+            <Menu
+              buttonLabel={
+                fontOptions.find((option) => bodyFont === option.value)
+                  ?.label || bodyFont
+              }
+              options={fontOptions}
+              onSelect={(selectedOption: Option) =>
+                onChange('fontFamily', selectedOption?.value, 'body')
+              }
+            >
+              {(item) => item.label}
+            </Menu>
+          </Flex>
+        </Flex>
+      </BoxWiz>
+    </>
   );
 }
 
@@ -82,36 +75,30 @@ export function BorderRadiusSelector({ onChange }: SelectorProps) {
   );
 
   return (
-    <Flex justify="space-between" w="100%" wrap="wrap">
-      <Flex flex="1" css={{ flexBasis: '540px' }}>
-        <Center>
-          <BoxWiz title="Select Main Color">
-            <Flex align="center" direction="column">
-              <Text>Border Radius:</Text>
-              <Menu
-                buttonLabel={
-                  <Trans
-                    i18nKey={`admin:design.border.radiusOptions.${currentBorderRadius?.label}`}
-                  />
-                }
-                options={borderRadiusOptions}
-                onSelect={(selectedOption: { value: string }) =>
-                  onChange('borderRadius', selectedOption?.value, 'body')
-                }
-              >
-                {(item) => (
-                  <Trans
-                    i18nKey={`admin:design.border.radiusOptions.${item.label}`}
-                  />
-                )}
-              </Menu>
-            </Flex>
-          </BoxWiz>
-        </Center>
-      </Flex>
-      <Box flex="1" css={{ flexBasis: '540px' }}>
-        <MixDemo />
-      </Box>
-    </Flex>
+    <>
+      <BorderRadiusDemo />
+      <BoxWiz title="Select Main Color">
+        <Flex align="center" direction="column">
+          <Text>Border Radius:</Text>
+          <Menu
+            buttonLabel={
+              <Trans
+                i18nKey={`admin:design.border.radiusOptions.${currentBorderRadius?.label}`}
+              />
+            }
+            options={borderRadiusOptions}
+            onSelect={(selectedOption: { value: string }) =>
+              onChange('borderRadius', selectedOption?.value, 'body')
+            }
+          >
+            {(item) => (
+              <Trans
+                i18nKey={`admin:design.border.radiusOptions.${item.label}`}
+              />
+            )}
+          </Menu>
+        </Flex>
+      </BoxWiz>
+    </>
   );
 }

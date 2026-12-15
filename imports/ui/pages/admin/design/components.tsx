@@ -16,10 +16,12 @@ import {
   Text,
 } from '/imports/ui/core';
 import Header from '/imports/ui/layout/Header';
+import { UserThumb } from '/imports/ui/layout/UserPopup';
+import NewGridThumb from '/imports/ui/listing/NewGridThumb';
 
 import Boxling from '../Boxling';
 
-function LiveDemo() {
+function LiveDemoText() {
   return (
     <Box css={demoTextStyles} px="1.5" py="0.5">
       <Text color="purple" fontWeight="bold" size="sm">
@@ -41,12 +43,6 @@ function DemoText() {
         He studied briefly at the University of Lisbon, and began to publish
         criticism, prose, and poetry soon thereafter while working as a
         commercial translator.
-      </p>
-      <p>
-        During his life, most of Pessoa’s considerable creative output appeared
-        only in journals, and he published just three collections of poetry in
-        English—Antinous (1918), Sonnets (1918), and English Poems (1921)—and
-        one collection in Portuguese, Mensagem (1933).
       </p>
     </>
   );
@@ -85,7 +81,7 @@ export function HeaderDemo() {
       w="100%"
       css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
     >
-      <LiveDemo />
+      <LiveDemoText />
       <Header currentHost={currentHost} pageTitles={pageTitles} />
     </Center>
   );
@@ -101,21 +97,23 @@ export function FontsDemo() {
       p="4"
       css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
     >
-      <LiveDemo />
-      <Center color="#000" pt="8" pb="4">
-        <Heading>About Fernando Pêssoa</Heading>
-      </Center>
-      <Center>
-        <Box
-          bg="white"
-          className="text-content"
-          color="#000"
-          maxW="540px"
-          p="6"
-        >
-          <DemoText />
-        </Box>
-      </Center>
+      <LiveDemoText />
+      <Box maxH="40vh" css={{ overflowY: 'auto' }}>
+        <Center color="#000" pt="8" pb="4">
+          <Heading>About Fernando Pêssoa</Heading>
+        </Center>
+        <Center>
+          <Box
+            bg="white"
+            className="text-content"
+            color="#000"
+            maxW="540px"
+            p="6"
+          >
+            <DemoText />
+          </Box>
+        </Center>
+      </Box>
     </Box>
   );
 }
@@ -127,10 +125,10 @@ export function MixDemo() {
   return (
     <Box
       className="cocoso-theme-font"
-      p="4"
+      p="12"
       css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
     >
-      <LiveDemo />
+      <LiveDemoText />
       <Flex align="center" justify="center" gap="8" wrap="wrap">
         <Flex wrap="wrap">
           <Tag>keywords</Tag>
@@ -154,6 +152,43 @@ export function MixDemo() {
           variant="outline"
         />
         <Tabs index={0} tabs={tabs} />
+      </Flex>
+    </Box>
+  );
+}
+
+export function BorderRadiusDemo() {
+  const currentHost = useAtomValue(currentHostAtom);
+  const body = currentHost?.theme?.body;
+
+  return (
+    <Box
+      className="cocoso-theme-font"
+      p="12"
+      css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
+    >
+      <LiveDemoText />
+      <Flex align="center" justify="center" gap="8" wrap="wrap">
+        <NewGridThumb title="Sample Content" />
+        <UserThumb />
+        <Flex wrap="wrap">
+          <Tag>keywords</Tag>
+          <Tag>color</Tag>
+          <Tag>lightly</Tag>
+        </Flex>
+        <Flex align="center" justify="center">
+          <Button size="lg">
+            <Trans i18nKey="admin:design.theme.button" />
+          </Button>
+          <Button variant="outline">
+            <Trans i18nKey="admin:design.theme.button" />
+          </Button>
+        </Flex>
+        <IconButton
+          aria-label="Chat button"
+          icon={<MessagesSquare />}
+          variant="outline"
+        />
       </Flex>
     </Box>
   );
