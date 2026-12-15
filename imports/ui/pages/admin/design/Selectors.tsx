@@ -28,8 +28,8 @@ export function FontSelector({ onChange }: SelectorProps) {
     <>
       <FontsDemo />
       <BoxWiz title="Compose General Typography">
-        <Flex direction="column">
-          <Flex align="center">
+        <Flex wrap="wrap" gap="12">
+          <Flex align="center" direction="column">
             <Text>Title Font:</Text>
             <Menu
               buttonLabel={
@@ -45,7 +45,7 @@ export function FontSelector({ onChange }: SelectorProps) {
             </Menu>
           </Flex>
 
-          <Flex align="center">
+          <Flex align="center" direction="column">
             <Text>Body Font:</Text>
 
             <Menu
@@ -77,7 +77,7 @@ export function BorderRadiusSelector({ onChange }: SelectorProps) {
   return (
     <>
       <BorderRadiusDemo />
-      <BoxWiz title="Select Main Color">
+      <BoxWiz title="Rounding of Borders">
         <Flex align="center" direction="column">
           <Text>Border Radius:</Text>
           <Menu

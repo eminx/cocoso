@@ -79,7 +79,11 @@ export function HeaderDemo() {
     <Center
       className="cocoso-theme-font"
       w="100%"
-      css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
+      css={{
+        ...demoContainerStyles,
+        backgroundColor: body?.backgroundColor,
+        backgroundImage: body?.backgroundImage,
+      }}
     >
       <LiveDemoText />
       <Header currentHost={currentHost} pageTitles={pageTitles} />
@@ -99,7 +103,7 @@ export function FontsDemo() {
     >
       <LiveDemoText />
       <Box maxH="40vh" css={{ overflowY: 'auto' }}>
-        <Center color="#000" pt="8" pb="4">
+        <Center color="#000" pt="6" pb="4">
           <Heading>About Fernando Pêssoa</Heading>
         </Center>
         <Center>

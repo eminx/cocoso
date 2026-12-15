@@ -12,14 +12,21 @@ import {
 import { message } from '/imports/ui/generic/message';
 import GenericColorPicker from '/imports/ui/generic/GenericColorPicker';
 
-import { BoxWiz, MixDemo } from './components';
+import { BoxWiz, HeaderDemo } from './components';
+
+interface BackgroundHandlerProps {
+  uploadPing: boolean;
+  onStyleChange: (key: string, value: string) => void;
+  onUploadFinish: () => void;
+  onUploadError: () => void;
+}
 
 export default function BackgroundHandler({
   uploadPing,
   onStyleChange,
   onUploadFinish,
   onUploadError,
-}) {
+}: BackgroundHandlerProps) {
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
   const [state, setState] = useState({
     uploadingBgImage: false,
@@ -121,28 +128,27 @@ export default function BackgroundHandler({
   };
 
   return (
-    <Flex justify="space-between" w="100%" wrap="wrap">
-      <Flex direction="column" flex="1" gap="0" css={{ flexBasis: '540px' }}>
-        <Center>
-          <BoxWiz title={<Trans i18nKey="admin:design.background.color" />}>
-            <Flex align="center" direction="column" gap="2">
-              <GenericColorPicker
-                color={backgroundColor}
-                onChange={(selectedOption) => {
-                  onStyleChange('backgroundColor', selectedOption);
-                }}
-              />
-              <Button
-                colorScheme="red"
-                size="xs"
-                variant="ghost"
-                onClick={() => onStyleChange('backgroundColor', '#f0ebe6')}
-              >
-                <Trans i18nKey="admin:design.color.revert" />
-              </Button>
-            </Flex>
-          </BoxWiz>
-        </Center>
+    <>
+      <HeaderDemo />
+      <Flex>
+        <BoxWiz title={<Trans i18nKey="admin:design.background.color" />}>
+          <Flex align="center" direction="column" gap="2">
+            <GenericColorPicker
+              color={backgroundColor}
+              onChange={(selectedOption) => {
+                onStyleChange('backgroundColor', selectedOption);
+              }}
+            />
+            <Button
+              colorScheme="red"
+              size="xs"
+              variant="ghost"
+              onClick={() => onStyleChange('backgroundColor', '#f0ebe6')}
+            >
+              <Trans i18nKey="admin:design.color.revert" />
+            </Button>
+          </Flex>
+        </BoxWiz>
 
         <BoxWiz title={<Trans i18nKey="admin:design.background.image" />}>
           <Text fontWeight="light" size="sm">
@@ -190,10 +196,6 @@ export default function BackgroundHandler({
           )}
         </BoxWiz>
       </Flex>
-
-      <Box flex="1" css={{ flexBasis: '540px' }}>
-        <MixDemo />
-      </Box>
-    </Flex>
+    </>
   );
 }
