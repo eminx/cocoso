@@ -80,11 +80,7 @@ export default function ResourceHybrid({
   if (documents && documents[0]) {
     tabs.push({
       title: <Trans i18nKey="common:documents.label">Documents</Trans>,
-      content: (
-        <Box p="6">
-          <Documents documents={documents} />
-        </Box>
-      ),
+      content: <Documents documents={documents} />,
       path: 'documents',
     });
   }

@@ -66,11 +66,7 @@ export default function WorkHybrid({ documents, work, Host }: WorkHybridProps) {
   if (documents && documents[0]) {
     tabs.push({
       title: <Trans i18nKey="common:documents.label">Documents</Trans>,
-      content: (
-        <Box>
-          <Documents documents={documents} />
-        </Box>
-      ),
+      content: <Documents documents={documents} />,
       path: 'documents',
     });
   }
