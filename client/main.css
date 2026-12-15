@@ -393,6 +393,11 @@ a,
   background-color: rgb(248, 248, 248);
 }
 
+.text-content {
+  --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
+  font-family: var(--cocoso-body-font-family);
+}
+
 .text-content p {
   /* color: rgba(0, 0, 0, 0.85); */
   font-size: 1em;
@@ -1716,7 +1721,9 @@ body {
 
 /* Quill --start */
 .ql-container .ql-editor {
+  --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
   min-height: 18em;
+  font-family: var(--cocoso-body-font-family);
 }
 .ql-container .ql-editor {
   p,

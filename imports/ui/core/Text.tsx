@@ -55,6 +55,7 @@ export const Tag = (props: any) => {
 };
 
 interface TextProps {
+  className?: string;
   color?: string;
   colorScheme?: string;
   css?: CSSProperties;

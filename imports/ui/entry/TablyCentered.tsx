@@ -103,6 +103,7 @@ const Header: React.FC<HeaderProps> = ({
       >
         <Box px="2">
           <Heading
+            className="cocoso-heading-font"
             size="lg"
             css={{
               lineHeight: 1,
@@ -115,6 +116,7 @@ const Header: React.FC<HeaderProps> = ({
           </Heading>
           {subTitle && (
             <Heading
+              className="cocoso-heading-font"
               size="sm"
               css={{
                 lineHeight: 1,

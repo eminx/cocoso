@@ -186,11 +186,14 @@ export const getGlobalStyles = (theme: any): string => {
       --cocoso-theme-heading-font-family: ${headingFontDefinition};
       --cocoso-body-font-family: var(--cocoso-theme-body-font-family);
       --cocoso-menu-font-family: var(--cocoso-theme-menu-font-family);
-      --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
+      --cocoso-heading-font-family: var(--cocoso-system-font-family);
     }
 
+    /* General UI defaults to the system stack; user-generated body content
+       (e.g. .text-content and the Quill editor) opts into the themed body
+       font instead. */
     body {
-      font-family: var(--cocoso-body-font-family);
+      font-family: var(--cocoso-system-font-family);
     }
 
     h1,
@@ -211,10 +214,15 @@ export const getGlobalStyles = (theme: any): string => {
 
     /* App chrome: admin panel, UserPopup, app modals, etc. */
     .cocoso-system-font {
-      --cocoso-body-font-family: var(--cocoso-system-font-family);
       --cocoso-menu-font-family: var(--cocoso-system-font-family);
       --cocoso-heading-font-family: var(--cocoso-system-font-family);
       font-family: var(--cocoso-system-font-family);
+    }
+
+    /* Opt into the host's heading font (listing page titles + entry titles). */
+    .cocoso-heading-font {
+      --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
+      font-family: var(--cocoso-heading-font-family);
     }
 
     /* Opt back into the host's themed fonts (e.g. admin design previews). */

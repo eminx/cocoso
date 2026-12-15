@@ -1,5 +1,7 @@
 .ql-container .ql-editor {
+  --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
   min-height: 18em;
+  font-family: var(--cocoso-body-font-family);
 }
 
 .ql-container .ql-editor {
