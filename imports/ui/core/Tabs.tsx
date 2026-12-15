@@ -1,5 +1,5 @@
 import React, { useId, ReactNode } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 
 import { styled } from '/stitches.config';
 import Badge from './Badge';

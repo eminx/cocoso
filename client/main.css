@@ -112,11 +112,11 @@ img {
   padding-top: 48px;
 }
 
-@media (min-width: 960px) {
+/*@media (min-width: 960px) {
   .logo-container {
     z-index: 1001;
   }
-}
+}*/
 
 .logo {
   max-width: 360px;

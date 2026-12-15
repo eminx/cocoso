@@ -47,70 +47,65 @@ export default function HuePicker() {
   const color = getColorForPicker(safeHue);
 
   return (
-    <Flex justify="space-between" w="100%" wrap="wrap">
-      <Flex flex="1" css={{ flexBasis: '540px' }}>
+    <>
+      <MixDemo />
+
+      <BoxWiz title="Select Main Color">
+        <Box pb="4">
+          <p>
+            <Text css={{ fontWeight: 'bold' }}>
+              <Trans i18nKey="admin:design.color.select" />
+            </Text>
+          </p>
+          <Text size="sm">
+            <Trans i18nKey="admin:design.color.info" />
+          </Text>
+        </Box>
+
         <Center>
-          <BoxWiz title="Select Main Color">
-            <Box pb="4">
-              <p>
-                <Text css={{ fontWeight: 'bold' }}>
-                  <Trans i18nKey="admin:design.color.select" />
-                </Text>
-              </p>
-              <Text size="sm">
-                <Trans i18nKey="admin:design.color.info" />
-              </Text>
-            </Box>
-
-            <Center>
-              <OklchColorPicker
-                className="hue-color-picker"
-                color={color}
-                onChange={handleChange}
-              />
-            </Center>
-
-            <Center
-              p="4"
-              css={{ backgroundColor: getThemeStepColor(safeHue, '100') }}
-            >
-              <Flex
-                css={{
-                  alignItems: 'center',
-                  borderRadius: '50%',
-                  backgroundColor: getThemeStepColor(safeHue, '500'),
-                  flexDirection: 'column',
-                  justifyContent: 'center',
-                  height: '120px',
-                  width: '120px',
-                }}
-              >
-                <Code
-                  color="white"
-                  size="sm"
-                  css={{ backgroundColor: 'transparent', fontWeight: 'bold' }}
-                >
-                  hue: {safeHue}
-                </Code>
-              </Flex>
-            </Center>
-
-            <Center pt="4">
-              <Button
-                colorScheme="red"
-                size="sm"
-                variant="ghost"
-                onClick={resetHue}
-              >
-                <Trans i18nKey="admin:design.color.revert" />
-              </Button>
-            </Center>
-          </BoxWiz>
+          <OklchColorPicker
+            className="hue-color-picker"
+            color={color}
+            onChange={handleChange}
+          />
         </Center>
-      </Flex>
-      <Box flex="1" css={{ flexBasis: '540px' }}>
-        <MixDemo />
-      </Box>
-    </Flex>
+
+        <Center
+          p="4"
+          css={{ backgroundColor: getThemeStepColor(safeHue, '100') }}
+        >
+          <Flex
+            css={{
+              alignItems: 'center',
+              borderRadius: '50%',
+              backgroundColor: getThemeStepColor(safeHue, '500'),
+              flexDirection: 'column',
+              justifyContent: 'center',
+              height: '120px',
+              width: '120px',
+            }}
+          >
+            <Code
+              color="white"
+              size="sm"
+              css={{ backgroundColor: 'transparent', fontWeight: 'bold' }}
+            >
+              hue: {safeHue}
+            </Code>
+          </Flex>
+        </Center>
+
+        <Center pt="4">
+          <Button
+            colorScheme="red"
+            size="sm"
+            variant="ghost"
+            onClick={resetHue}
+          >
+            <Trans i18nKey="admin:design.color.revert" />
+          </Button>
+        </Center>
+      </BoxWiz>
+    </>
   );
 }

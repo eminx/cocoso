@@ -67,7 +67,7 @@ export default function WorkHybrid({ documents, work, Host }: WorkHybridProps) {
     tabs.push({
       title: <Trans i18nKey="common:documents.label">Documents</Trans>,
       content: (
-        <Box p="6">
+        <Box>
           <Documents documents={documents} />
         </Box>
       ),

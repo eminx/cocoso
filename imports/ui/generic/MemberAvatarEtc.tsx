@@ -8,11 +8,6 @@ import { Avatar, Box, Center, Flex, Tag, Text } from '/imports/ui/core';
 import { getImageUrl } from '/imports/ui/utils/imageHelper';
 import { getFullName } from '/imports/api/_utils/shared';
 
-const tagProps = {
-  bg: 'white',
-  border: '1px solid',
-};
-
 interface UserKeyword {
   keywordId: string;
   keywordLabel: string;
@@ -95,7 +90,7 @@ export default function MemberAvatarEtc({
           <Flex justify="center" py="2" wrap="wrap">
             {user.keywords?.map((k) => (
               <Box key={k.keywordId}>
-                <Tag {...tagProps}>{k.keywordLabel}</Tag>
+                <Tag>{k.keywordLabel}</Tag>
               </Box>
             ))}
           </Flex>
