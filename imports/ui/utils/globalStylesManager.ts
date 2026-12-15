@@ -119,6 +119,11 @@ const getFontDefinition = (fontFamily?: string) =>
 const SYSTEM_FONT_DEFINITION =
   "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
+// Generic heading font for headings that aren't using the host's selected
+// heading font: Arial/Helvetica-like look with portable fallbacks.
+const UI_HEADING_FONT_DEFINITION =
+  "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif";
+
 // The gray variant reuses the same ramp with a tiny warm tint, so it needs no
 // separate hardcoded palette. GRAY_HUE is an HSL hue like `theme.hue`.
 const GRAY_HUE = 30;
@@ -181,12 +186,13 @@ export const getGlobalStyles = (theme: any): string => {
       --cocoso-border-width: ${theme?.body?.borderWidth || '0px'};
       --cocoso-box-shadow: 1px 1px 0px rgba(205, 205, 205, 0.5), 1px 1px 3px rgba(55, 55, 55, 0.5);
       --cocoso-system-font-family: ${SYSTEM_FONT_DEFINITION};
+      --cocoso-ui-heading-font-family: ${UI_HEADING_FONT_DEFINITION};
       --cocoso-theme-body-font-family: ${bodyFontDefinition};
       --cocoso-theme-menu-font-family: ${menuFontDefinition};
       --cocoso-theme-heading-font-family: ${headingFontDefinition};
       --cocoso-body-font-family: var(--cocoso-theme-body-font-family);
       --cocoso-menu-font-family: var(--cocoso-theme-menu-font-family);
-      --cocoso-heading-font-family: var(--cocoso-system-font-family);
+      --cocoso-heading-font-family: var(--cocoso-ui-heading-font-family);
     }
 
     /* General UI defaults to the system stack; user-generated body content
@@ -215,7 +221,7 @@ export const getGlobalStyles = (theme: any): string => {
     /* App chrome: admin panel, UserPopup, app modals, etc. */
     .cocoso-system-font {
       --cocoso-menu-font-family: var(--cocoso-system-font-family);
-      --cocoso-heading-font-family: var(--cocoso-system-font-family);
+      --cocoso-heading-font-family: var(--cocoso-ui-heading-font-family);
       font-family: var(--cocoso-system-font-family);
     }
 
