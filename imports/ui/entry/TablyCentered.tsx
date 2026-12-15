@@ -116,7 +116,7 @@ const Header: React.FC<HeaderProps> = ({
           </Heading>
           {subTitle && (
             <Heading
-              className="cocoso-heading-font"
+              className="cocoso-body-font"
               size="sm"
               css={{
                 lineHeight: 1,

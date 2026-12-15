@@ -225,6 +225,12 @@ export const getGlobalStyles = (theme: any): string => {
       font-family: var(--cocoso-heading-font-family);
     }
 
+    /* Opt into the host's body font (e.g. entry subtitles). */
+    .cocoso-body-font {
+      --cocoso-heading-font-family: var(--cocoso-theme-body-font-family);
+      font-family: var(--cocoso-body-font-family);
+    }
+
     /* Opt back into the host's themed fonts (e.g. admin design previews). */
     .cocoso-theme-font {
       --cocoso-body-font-family: var(--cocoso-theme-body-font-family);
