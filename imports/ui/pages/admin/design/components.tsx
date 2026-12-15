@@ -54,12 +54,15 @@ const tabs = [
   { title: 'Tab 3', path: 'tab3' },
 ];
 
+const demoBorderContainerStyles = {
+  border: '2px dashed #ff74bb',
+  transform: 'translateY(-1.5rem)',
+};
+
 const demoContainerStyles = {
-  border: '2px dashed purple',
-  // pointerEvents: 'none',
+  pointerEvents: 'none',
   position: 'sticky',
   top: 0,
-  transform: 'translateY(-1.5rem)',
   zIndex: 1000,
 };
 
@@ -76,18 +79,20 @@ export function HeaderDemo() {
   const body = currentHost?.theme?.body;
 
   return (
-    <Center
-      className="cocoso-theme-font"
-      w="100%"
-      css={{
-        ...demoContainerStyles,
-        backgroundColor: body?.backgroundColor,
-        backgroundImage: body?.backgroundImage,
-      }}
-    >
-      <LiveDemoText />
-      <Header currentHost={currentHost} pageTitles={pageTitles} />
-    </Center>
+    <Box p="1" css={demoBorderContainerStyles}>
+      <Center
+        className="cocoso-theme-font"
+        w="100%"
+        css={{
+          ...demoContainerStyles,
+          backgroundColor: body?.backgroundColor,
+          backgroundImage: body?.backgroundImage,
+        }}
+      >
+        <LiveDemoText />
+        <Header currentHost={currentHost} pageTitles={pageTitles} />
+      </Center>
+    </Box>
   );
 }
 
@@ -96,27 +101,29 @@ export function FontsDemo() {
   const body = currentHost?.theme?.body;
 
   return (
-    <Box
-      className="cocoso-theme-font"
-      p="4"
-      css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
-    >
-      <LiveDemoText />
-      <Box maxH="40vh" css={{ overflowY: 'auto' }}>
-        <Center color="#000" pt="6" pb="4">
-          <Heading>About Fernando Pêssoa</Heading>
-        </Center>
-        <Center>
-          <Box
-            bg="white"
-            className="text-content"
-            color="#000"
-            maxW="540px"
-            p="6"
-          >
-            <DemoText />
-          </Box>
-        </Center>
+    <Box p="1" css={demoBorderContainerStyles}>
+      <Box
+        className="cocoso-theme-font"
+        p="4"
+        css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
+      >
+        <LiveDemoText />
+        <Box maxH="40vh" css={{ overflowY: 'auto' }}>
+          <Center color="#000" pt="6" pb="4">
+            <Heading>About Fernando Pêssoa</Heading>
+          </Center>
+          <Center>
+            <Box
+              bg="white"
+              className="text-content"
+              color="#000"
+              maxW="540px"
+              p="6"
+            >
+              <DemoText />
+            </Box>
+          </Center>
+        </Box>
       </Box>
     </Box>
   );
@@ -127,36 +134,38 @@ export function MixDemo() {
   const body = currentHost?.theme?.body;
 
   return (
-    <Box
-      className="cocoso-theme-font"
-      p="12"
-      css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
-    >
-      <LiveDemoText />
-      <Flex align="center" justify="center" gap="8" wrap="wrap">
-        <Flex wrap="wrap">
-          <Tag>keywords</Tag>
-          <Tag>color</Tag>
-          <Tag>lightly</Tag>
+    <Box p="1" css={demoBorderContainerStyles}>
+      <Box
+        className="cocoso-theme-font"
+        p="12"
+        css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
+      >
+        <LiveDemoText />
+        <Flex align="center" justify="center" gap="8" wrap="wrap">
+          <Flex wrap="wrap">
+            <Tag>keywords</Tag>
+            <Tag>color</Tag>
+            <Tag>lightly</Tag>
+          </Flex>
+          <Flex align="center" justify="center">
+            <Button size="lg">
+              <Trans i18nKey="admin:design.theme.button" />
+            </Button>
+            <Button variant="outline">
+              <Trans i18nKey="admin:design.theme.button" />
+            </Button>
+            <Button variant="ghost">
+              <Trans i18nKey="admin:design.theme.button" />
+            </Button>
+          </Flex>
+          <IconButton
+            aria-label="Chat button"
+            icon={<MessagesSquare />}
+            variant="outline"
+          />
+          <Tabs index={0} tabs={tabs} />
         </Flex>
-        <Flex align="center" justify="center">
-          <Button size="lg">
-            <Trans i18nKey="admin:design.theme.button" />
-          </Button>
-          <Button variant="outline">
-            <Trans i18nKey="admin:design.theme.button" />
-          </Button>
-          <Button variant="ghost">
-            <Trans i18nKey="admin:design.theme.button" />
-          </Button>
-        </Flex>
-        <IconButton
-          aria-label="Chat button"
-          icon={<MessagesSquare />}
-          variant="outline"
-        />
-        <Tabs index={0} tabs={tabs} />
-      </Flex>
+      </Box>
     </Box>
   );
 }
@@ -166,34 +175,36 @@ export function BorderRadiusDemo() {
   const body = currentHost?.theme?.body;
 
   return (
-    <Box
-      className="cocoso-theme-font"
-      p="12"
-      css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
-    >
-      <LiveDemoText />
-      <Flex align="center" justify="center" gap="8" wrap="wrap">
-        <NewGridThumb title="Sample Content" />
-        <UserThumb />
-        <Flex wrap="wrap">
-          <Tag>keywords</Tag>
-          <Tag>color</Tag>
-          <Tag>lightly</Tag>
+    <Box p="1" css={demoBorderContainerStyles}>
+      <Box
+        className="cocoso-theme-font"
+        p="12"
+        css={{ ...demoContainerStyles, backgroundColor: body?.backgroundColor }}
+      >
+        <LiveDemoText />
+        <Flex align="center" justify="center" gap="8" wrap="wrap">
+          <NewGridThumb title="Sample Content" />
+          <UserThumb />
+          <Flex wrap="wrap">
+            <Tag>keywords</Tag>
+            <Tag>color</Tag>
+            <Tag>lightly</Tag>
+          </Flex>
+          <Flex align="center" justify="center">
+            <Button size="lg">
+              <Trans i18nKey="admin:design.theme.button" />
+            </Button>
+            <Button variant="outline">
+              <Trans i18nKey="admin:design.theme.button" />
+            </Button>
+          </Flex>
+          <IconButton
+            aria-label="Chat button"
+            icon={<MessagesSquare />}
+            variant="outline"
+          />
         </Flex>
-        <Flex align="center" justify="center">
-          <Button size="lg">
-            <Trans i18nKey="admin:design.theme.button" />
-          </Button>
-          <Button variant="outline">
-            <Trans i18nKey="admin:design.theme.button" />
-          </Button>
-        </Flex>
-        <IconButton
-          aria-label="Chat button"
-          icon={<MessagesSquare />}
-          variant="outline"
-        />
-      </Flex>
+      </Box>
     </Box>
   );
 }

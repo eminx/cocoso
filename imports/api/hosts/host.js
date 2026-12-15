@@ -40,8 +40,6 @@ Hosts.schema = new SimpleSchema({
   createdAt: { type: Date },
   host: Schemas.Hostname,
   logo: { type: String, optional: true },
-  headline: { type: String, optional: true, min: 3, max: 100 },
-  headlineActive: { type: Boolean, optional: true, defaultValue: false },
   logoLegacy: { type: String, optional: true },
   logoPng: { type: String, optional: true },
   emails: { type: Array },
@@ -80,6 +78,9 @@ Hosts.schema = new SimpleSchema({
     optional: true,
     defaultValue: 'all',
   },
+
+  tagline: { type: String, optional: true, min: 3, max: 100 },
+  taglineActive: { type: Boolean, optional: true, defaultValue: false },
 
   theme: { type: Object, optional: true },
   'theme.hue': { type: String, optional: true },
