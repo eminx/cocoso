@@ -293,6 +293,12 @@ composable:
 design:
   title: Tasarım
   description: Web sitenin görünümünü istediğin şekilde özelleştirmek için tema ve menüyü tercihlerine göre ayarla
+  context:
+    logo: Logo
+    menuDetails: Menü ayrıntıları
+    menuTypography: Menü tipografisi
+    bodyDetails: İçerik ayrıntıları
+    bodyTypography: İçerik tipografisi
   tabs:
     theme: 'Tema'
     menu: 'Menü'

@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Trans } from 'react-i18next';
+import React, { Fragment, useMemo, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { useAtom } from 'jotai';
 
 import { currentHostAtom } from '/imports/state';
@@ -30,7 +30,21 @@ import HuePicker from './HuePicker';
 import { BorderRadiusSelector, FontSelector } from './Selectors';
 import { themeOptions, getCustomTheme, getGrayTheme } from './styleOptions';
 
+function StyleCell({ title, value }: { title: string; value: string }) {
+  return (
+    <Flex css={{ fontFamily: 'monospace' }}>
+      <Box w="192px">
+        <Text color="var(--cocoso-colors-gray-600)">{title}:</Text>
+      </Box>
+      <Box>
+        <Text color="var(--cocoso-colors-gray-700)">{value}</Text>
+      </Box>
+    </Flex>
+  );
+}
+
 export default function AdminDesign() {
+  const [t] = useTranslation('admin');
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
 
   const [state, setState] = useState({
@@ -41,6 +55,107 @@ export default function AdminDesign() {
   });
 
   const currentTheme = currentHost?.theme;
+
+  const styleData = useMemo(
+    () => [
+      {
+        title: 'Placement',
+        value: currentTheme?.logo?.placement ?? 'center',
+        context: 'logo',
+      },
+      {
+        title: 'Size',
+        value: currentTheme?.logo?.size ?? '96px',
+        context: 'logo',
+      },
+      {
+        title: 'Background Color',
+        value: currentTheme?.menu?.backgroundColor ?? 'white',
+        context: 'menuDetails',
+      },
+      {
+        title: 'Text Color',
+        value: currentTheme?.menu?.color ?? 'default',
+        context: 'menuDetails',
+      },
+      {
+        title: 'Border Color',
+        value: currentTheme?.menu?.borderColor ?? 'default',
+        context: 'menuDetails',
+      },
+      {
+        title: 'Border Radius',
+        value: currentTheme?.menu?.borderRadius ?? 'default',
+        context: 'menuDetails',
+      },
+      {
+        title: 'Border Style',
+        value: currentTheme?.menu?.borderStyle ?? 'default',
+        context: 'menuDetails',
+      },
+      {
+        title: 'Border Width',
+        value: currentTheme?.menu?.borderWidth ?? 'default',
+        context: 'menuDetails',
+      },
+      {
+        title: 'Font Family',
+        value: currentTheme?.menu?.fontFamily ?? 'default',
+        context: 'menuTypography',
+      },
+      {
+        title: 'Menu Font Size',
+        value: currentTheme?.menu?.fontSize ?? 'default',
+        context: 'menuTypography',
+      },
+      {
+        title: 'Menu Font Style',
+        value: currentTheme?.menu?.fontStyle ?? 'default',
+        context: 'menuTypography',
+      },
+      {
+        title: 'Menu Font Transform',
+        value: currentTheme?.menu?.textTransform ?? 'default',
+        context: 'menuTypography',
+      },
+      {
+        title: 'Main Color',
+        value: currentTheme?.hue ?? 'default',
+        context: 'bodyDetails',
+      },
+      {
+        title: 'Border Rounding',
+        value: currentTheme?.body?.borderRadius ?? 'default',
+        context: 'bodyDetails',
+      },
+      {
+        title: 'Background Color',
+        value: currentTheme?.body?.backgroundColor ?? 'default',
+        context: 'bodyDetails',
+      },
+      {
+        title: 'Background Image',
+        value: currentTheme?.body?.backgroundImage ?? 'none',
+        context: 'bodyDetails',
+      },
+      {
+        title: 'Background Image',
+        value: currentTheme?.body?.backgroundRepeat ?? 'none',
+        context: 'bodyDetails',
+      },
+      {
+        title: 'Titles Font',
+        value: currentTheme?.heading?.fontFamily ?? 'default',
+        context: 'bodyTypography',
+      },
+      {
+        title: 'Body Font',
+        value: currentTheme?.body?.fontFamily ?? 'default',
+        context: 'bodyTypography',
+      },
+    ],
+    [currentTheme]
+  );
 
   const handleThemeChange = (selectedValue: string) => {
     const newTheme =
@@ -112,36 +227,39 @@ export default function AdminDesign() {
   const wizardSteps = useMemo(
     () => [
       {
-        title: 'Design: Header Layout',
+        title: 'Design: ',
         content: <HeaderLayout onChange={handleStyleChange} />,
+        context: 'logo',
       },
       {
         title: 'Design: Logo Size',
         content: <LogoSize onChange={handleStyleChange} />,
+        context: 'logo',
       },
       {
         title: 'Design: Menu Colors',
         content: <MenuColors onChange={handleStyleChange} />,
+        context: 'menuDetails',
       },
       {
         title: 'Design: Menu Border',
         content: <MenuBorder onChange={handleStyleChange} />,
+        context: 'menuDetails',
       },
       {
         title: 'Design: Menu Typography',
         content: <MenuTypography onChange={handleStyleChange} />,
-      },
-      {
-        title: 'Design: Typography',
-        content: <FontSelector onChange={handleStyleChange} />,
+        context: 'menuTypography',
       },
       {
         title: 'Design: Main Color',
         content: <HuePicker />,
+        context: 'bodyDetails',
       },
       {
         title: 'Design: Border Radius',
         content: <BorderRadiusSelector onChange={handleStyleChange} />,
+        context: 'bodyDetails',
       },
       {
         title: 'Design: Background',
@@ -161,8 +279,13 @@ export default function AdminDesign() {
             }
           />
         ),
+        context: 'bodyDetails',
       },
-      // Footer bg
+      {
+        title: 'Design: Typography',
+        content: <FontSelector onChange={handleStyleChange} />,
+        context: 'bodyTypography',
+      },
     ],
     []
   );
@@ -179,11 +302,37 @@ export default function AdminDesign() {
           Start the Wizard
         </Button>
       </Center>
-      <Flex directin="column" mt="4">
+      <Flex direction="column" mt="4">
         <Boxling mb="8">
-          <Heading size="sm">Header</Heading>
-          <Flex>
-            <Box w="128px">Layout:</Box>
+          <Heading size="sm">Theme Details</Heading>
+          <Flex direction="column">
+            {styleData.map((style, index) => {
+              const isFirstOfContext =
+                index === 0 || styleData[index - 1].context !== style.context;
+
+              return (
+                <Fragment key={`${style.context}-${style.title}-${index}`}>
+                  {isFirstOfContext && (
+                    <Box mb="1" mt={index === 0 ? '0' : '4'}>
+                      <Text
+                        color="gray.500"
+                        fontSize="sm"
+                        fontWeight="bold"
+                        css={{
+                          letterSpacing: '0.05em',
+                          textTransform: 'uppercase',
+                        }}
+                      >
+                        {t(`design.context.${style.context}`, {
+                          defaultValue: style.context,
+                        })}
+                      </Text>
+                    </Box>
+                  )}
+                  <StyleCell title={style.title} value={style.value} />
+                </Fragment>
+              );
+            })}
           </Flex>
         </Boxling>
       </Flex>
@@ -196,7 +345,7 @@ export default function AdminDesign() {
         }
         onFinish={updateHostTheme}
       />
-
+      {/*
       <Box py="4">
         <Text size="lg" css={{ fontWeight: '300' }}>
           <Trans i18nKey="admin:design.color.description" />
@@ -210,16 +359,16 @@ export default function AdminDesign() {
           value={currentTheme?.variant}
           onChange={handleThemeChange}
         />
-      </Boxling>
+      </Boxling>*/}
 
-      <Box bg="red.100" p="4" my="8">
+      {/*<Box bg="red.100" p="4" my="8">
         <Text>
           <Trans i18nKey="admin:design.color.alert1" />
         </Text>{' '}
         <Text>
           <Trans i18nKey="admin:design.color.alert2" />
         </Text>
-      </Box>
+      </Box>*/}
     </>
   );
 }

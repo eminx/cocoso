@@ -303,6 +303,12 @@ composable:
 design:
   title: Design
   description: Customize your website's visual appearance by adjusting the theme and menu to match your preferences
+  context:
+    logo: Logo
+    menuDetails: Menu Details
+    menuTypography: Menu Typography
+    bodyDetails: Body Details
+    bodyTypography: Body Typography
   tabs:
     theme: Theme
     menu: Menu

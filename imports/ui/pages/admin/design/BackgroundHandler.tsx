@@ -17,7 +17,7 @@ import { BoxWiz, HeaderDemo } from './components';
 interface BackgroundHandlerProps {
   uploadPing: boolean;
   onStyleChange: (key: string, value: string) => void;
-  onUploadFinish: () => void;
+  onUploadFinish: (bgImage: string) => void;
   onUploadError: () => void;
 }
 
