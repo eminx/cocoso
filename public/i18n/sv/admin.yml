@@ -34,6 +34,15 @@ logo:
   message:
     success: Din logotyp har laddats upp
     fileDropper: Släpp en bild åt gången
+  tagline:
+    title: Tagline
+    label: Tagline-text
+    placeholder: Kort text som visas under logotypen
+    helper: Högst 100 tecken. Visas under logotypen när den är aktiverad.
+    active: Visa tagline under logotypen
+    message:
+      success: Tagline sparad
+      tooShort: Tagline måste innehålla minst 3 tecken
 
 info:
   label: Organisation
@@ -346,6 +355,12 @@ design:
   text:
     title: Text
     fontStyle: Typsnitt
+    fontSizeOptions:
+      smallest: Minsta
+      small: Liten
+      medium: Medel
+      large: Stor
+      largest: Största
     textTransform: Texttransform
     fontStyleOptions:
       normal: Normal

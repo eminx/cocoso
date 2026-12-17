@@ -24,7 +24,7 @@ const baseTextStyles = {
   borderBottomStyle: 'solid',
   borderBottomColor: 'transparent',
   fontFamily: 'var(--cocoso-menu-font-family)',
-  fontSize: 16,
+  fontSize: 'var(--cocoso-menu-font-size)',
   fontWeight: '500',
 };
 
@@ -285,6 +285,9 @@ function Logo({ Host }: { Host: any }) {
             {Host?.settings?.name}
           </Heading>
         )}
+        {Host?.taglineActive && Host?.tagline && (
+          <div className="logo-tagline">{Host.tagline}</div>
+        )}
       </Box>
     </Link>
   );
@@ -295,6 +298,15 @@ export interface HeaderProps {
   pageTitles: any[];
 }
 
+const logoProps = {
+  align: 'center',
+  gap: '12',
+  id: 'header',
+  justify: 'space-between',
+  p: '6',
+  w: '100%',
+};
+
 export default function Header({ currentHost, pageTitles }: HeaderProps) {
   if (!currentHost) {
     return null;
@@ -302,18 +314,9 @@ export default function Header({ currentHost, pageTitles }: HeaderProps) {
 
   const logoPlacement = currentHost?.theme?.logo?.placement ?? 'center';
 
-  const props = {
-    align: 'center',
-    gap: '36',
-    id: 'header',
-    justify: 'space-between',
-    p: '6',
-    w: '100%',
-  };
-
   if (logoPlacement === 'left') {
     return (
-      <Flex {...props}>
+      <Flex {...logoProps}>
         <Logo Host={currentHost} />
         <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
       </Flex>
@@ -322,7 +325,7 @@ export default function Header({ currentHost, pageTitles }: HeaderProps) {
 
   if (logoPlacement === 'right') {
     return (
-      <Flex {...props}>
+      <Flex {...logoProps}>
         <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
         <Logo Host={currentHost} />
       </Flex>

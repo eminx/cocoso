@@ -87,6 +87,7 @@ function MenuContent({
               <Text
                 css={{
                   color: styles.color,
+                  fontSize: 'var(--cocoso-menu-font-size)',
                   fontStyle: styles.fontStyle,
                   fontWeight: isCurrentPageLabel ? 'bold' : 'normal',
                   textTransform: styles.textTransform,

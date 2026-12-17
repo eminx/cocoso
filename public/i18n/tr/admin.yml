@@ -34,6 +34,15 @@ logo:
   message:
     success: Logo başarılı şekilde kaydedildi
     fileDropper: Lütfen yalnızca tek bir dosya seçiniz
+  tagline:
+    title: Slogan
+    label: Slogan metni
+    placeholder: Logo altında gösterilecek kısa metin
+    helper: En fazla 100 karakter. Etkinleştirildiğinde logo altında gösterilir.
+    active: Sloganı logo altında göster
+    message:
+      success: Slogan kaydedildi
+      tooShort: Slogan en az 3 karakter olmalıdır
 
 info:
   label: Organizasyon
@@ -346,6 +355,12 @@ design:
   text:
     title: Metin
     fontStyle: Yazı tipi
+    fontSizeOptions:
+      smallest: En küçük
+      small: Küçük
+      medium: Orta
+      large: Büyük
+      largest: En büyük
     textTransform: 'Metin dönüşümü'
     fontStyleOptions:
       normal: Normal

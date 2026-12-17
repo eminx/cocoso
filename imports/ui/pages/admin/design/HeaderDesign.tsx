@@ -22,6 +22,7 @@ import {
   borderWidthOptions,
   defaultMenuStyle,
   fontOptions,
+  fontSizeOptions,
   fontStyleOptions,
   layoutOptions,
   textTransformOptions,
@@ -335,7 +336,11 @@ export function MenuTypography({ onChange }: GenericMenuProps) {
     menu: defaultMenuStyle,
   };
 
-  const { fontFamily, fontStyle, textTransform } = theme?.menu || {};
+  const { fontFamily, fontSize, fontStyle, textTransform } = theme?.menu || {};
+
+  const fontSizeLabel =
+    fontSizeOptions.find((option) => option.value === fontSize)?.label ||
+    'medium';
 
   const handleChange = (property: string, value: string) => {
     onChange(property, value, 'menu');
@@ -379,6 +384,27 @@ export function MenuTypography({ onChange }: GenericMenuProps) {
               {(item) => (
                 <Trans
                   i18nKey={`admin:design.text.fontStyleOptions.${item.value}`}
+                />
+              )}
+            </Menu>
+          </Flex>
+
+          <Flex align="center" direction="column">
+            <Text>Font Size:</Text>
+            <Menu
+              buttonLabel={
+                <Trans
+                  i18nKey={`admin:design.text.fontSizeOptions.${fontSizeLabel}`}
+                />
+              }
+              options={fontSizeOptions}
+              onSelect={(selectedOption: { value: string }) =>
+                handleChange('fontSize', selectedOption.value)
+              }
+            >
+              {(item) => (
+                <Trans
+                  i18nKey={`admin:design.text.fontSizeOptions.${item.label}`}
                 />
               )}
             </Menu>

@@ -83,7 +83,7 @@ interface Activity {
 export interface SexyThumbProps {
   activity: Activity;
   host?: string;
-  index?: number;
+  index?: number | undefined;
   showPast?: boolean;
   tags?: string[];
 }
@@ -136,15 +136,15 @@ function SexyThumb({
           effect="black-and-white"
           src={imageUrl}
           style={imageStyle}
-          visibleByDefault={index < 6}
+          visibleByDefault={index < 6 || true}
         />
       </div>
 
       <div className="thumb-text-container">
         <Flex direction="column" h="100%" justify="space-between">
           <Box mt="2">
-            <h3 className="thumb-title">{title}</h3>
-            <h4 className="thumb-subtitle">{subTitle || readingMaterial}</h4>
+            <h2 className="thumb-title">{title}</h2>
+            <h3 className="thumb-subtitle">{subTitle || readingMaterial}</h3>
             {tags && (
               <Flex my="2">
                 {tags.map((t) => (

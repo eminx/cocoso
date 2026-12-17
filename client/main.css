@@ -118,6 +118,34 @@ img {
   }
 }*/
 
+.logo-container {
+  flex: 0 0 auto;
+}
+
+.logo-tagline {
+  color: var(--cocoso-colors-theme-700);
+  font-family: var(--cocoso-system-font-family);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.35;
+  margin-top: 0.4rem;
+  max-width: 480px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+#main-menu {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .logo-container {
+    flex-shrink: 1;
+    max-width: 45vw;
+  }
+}
+
 .logo {
   max-width: 360px;
   max-height: 120px;
@@ -279,7 +307,7 @@ input::placeholder {
   margin-bottom: 6px;
   line-height: 32px;
   overflow-wrap: anywhere;
-  font-family: 'Raleway', sans-serif;
+  font-family: var(--cocoso-heading-font-family);
   font-weight: bold;
 }
 

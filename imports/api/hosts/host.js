@@ -107,8 +107,8 @@ Hosts.schema = new SimpleSchema({
   'theme.menu.borderWidth': { type: String, optional: true },
   'theme.menu.color': { type: String, optional: true },
   'theme.menu.fontFamily': { type: String, optional: true },
-  'theme.menu.fontStyle': { type: String, optional: true },
   'theme.menu.fontSize': { type: String, optional: true },
+  'theme.menu.fontStyle': { type: String, optional: true },
   'theme.menu.textTransform': { type: String, optional: true },
   'theme.variant': {
     type: String,

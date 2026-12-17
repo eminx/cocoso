@@ -34,6 +34,15 @@ logo:
   message:
     success: Your logo is successfully set
     fileDropper: Please drop only one file at a time
+  tagline:
+    title: Tagline
+    label: Tagline text
+    placeholder: Short text shown under the logo
+    helper: Maximum 100 characters. Shown under the logo when activated.
+    active: Show tagline under logo
+    message:
+      success: Tagline saved
+      tooShort: Tagline must be at least 3 characters
 
 info:
   label: Organization
@@ -356,6 +365,12 @@ design:
   text:
     title: Text
     fontStyle: Font Style
+    fontSizeOptions:
+      smallest: Smallest
+      small: Small
+      medium: Medium
+      large: Large
+      largest: Largest
     textTransform: Text Transform
     fontStyleOptions:
       normal: Normal

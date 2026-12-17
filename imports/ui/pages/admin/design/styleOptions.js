@@ -87,6 +87,14 @@ export const fontOptions = [
   },
 ];
 
+export const fontSizeOptions = [
+  { label: 'smallest', value: '12px' },
+  { label: 'small', value: '14px' },
+  { label: 'medium', value: '16px' },
+  { label: 'large', value: '18px' },
+  { label: 'largest', value: '20px' },
+];
+
 export const fontStyleOptions = [
   { label: 'Normal', value: 'normal' },
   { label: 'Italic', value: 'italic' },

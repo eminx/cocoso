@@ -90,6 +90,8 @@ export interface Host {
   listingPeopleShow?: string;
   logo?: string;
   name?: string;
+  tagline?: string;
+  taglineActive?: boolean;
   settings?: {
     name?: string;
     menu?: MenuItem[];

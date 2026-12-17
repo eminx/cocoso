@@ -192,6 +192,7 @@ export const getGlobalStyles = (theme: any): string => {
       --cocoso-theme-heading-font-family: ${headingFontDefinition};
       --cocoso-body-font-family: var(--cocoso-theme-body-font-family);
       --cocoso-menu-font-family: var(--cocoso-theme-menu-font-family);
+      --cocoso-menu-font-size: ${theme?.menu?.fontSize || '16px'};
       --cocoso-heading-font-family: var(--cocoso-ui-heading-font-family);
     }
 
