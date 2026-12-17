@@ -112,53 +112,40 @@ img {
   padding-top: 48px;
 }
 
-/*@media (min-width: 960px) {
-  .logo-container {
-    z-index: 1001;
-  }
-}*/
-
 .logo-container {
   flex: 0 0 auto;
+
+  @media (max-width: 600px) {
+    flex-shrink: 1;
+  }
+}
+
+.logo {
+  @media (max-width: 960px) {
+    width: 60vw;
+    height: auto;
+  }
 }
 
 .logo-tagline {
-  color: var(--cocoso-colors-theme-700);
+  color: var(--cocoso-colors-gray-700);
   font-family: var(--cocoso-system-font-family);
-  font-size: 0.875rem;
+  font-size: 1.2rem;
   font-style: italic;
   line-height: 1.35;
   margin-top: 0.4rem;
   max-width: 480px;
   overflow-wrap: anywhere;
-  text-align: center;
+  /*text-align: center;*/
+
+  @media (max-width: 600px) {
+    font-size: 1rem;
+  }
 }
 
 #main-menu {
   flex: 1 1 auto;
   min-width: 0;
-}
-
-@media (max-width: 600px) {
-  .logo-container {
-    flex-shrink: 1;
-    max-width: 45vw;
-  }
-}
-
-.logo {
-  max-width: 360px;
-  max-height: 120px;
-}
-
-.smaller-logo.logo {
-  max-height: 48px;
-}
-
-@media (max-width: 460px) {
-  .logo {
-    max-width: 180px;
-  }
 }
 
 @media (max-width: 960px) {

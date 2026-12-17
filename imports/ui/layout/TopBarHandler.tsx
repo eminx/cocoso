@@ -4,7 +4,7 @@ import { Box, Fade, Flex, Slide } from '/imports/ui/core';
 
 import UserPopup from './UserPopup';
 import FederationIconMenu from './FederationIconMenu';
-import MenuDrawer from './MenuDrawer';
+// import MenuDrawer from './MenuDrawer';
 
 export interface TopBarHandlerProps {
   slideStart?: boolean;
@@ -39,7 +39,6 @@ export default function TopBarHandler({
           </Box>
           <Flex p="1" pointerEvents="all">
             <UserPopup isOpen={isOpen} setIsOpen={setIsOpen} />
-            <MenuDrawer />
           </Flex>
         </Flex>
       </Fade>

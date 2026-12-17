@@ -11,6 +11,7 @@ import { Host } from '/imports/ui/types';
 import Menu, { MenuItem } from '/imports/ui/generic/Menu';
 import { getMenuItemsVisible } from '/imports/ui/listing/helpers';
 import { parseTitle } from '/imports/api/_utils/shared';
+import MenuDrawer from './MenuDrawer';
 
 const isClient = Meteor?.isClient;
 
@@ -142,11 +143,11 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
   const { isBurgerMenuOnDesktop, isBurgerMenuOnMobile } = settings || {};
 
   if (isDesktop && isBurgerMenuOnDesktop) {
-    return null;
+    return <MenuDrawer />;
   }
 
   if (!isDesktop && isBurgerMenuOnMobile) {
-    return null;
+    return <MenuDrawer />;
   }
 
   const menuItems = getMenuItemsVisible(settings?.menu, role);
@@ -262,12 +263,15 @@ function Logo({ Host }: { Host: any }) {
   const logo = Host.logo;
   const logoHeight = Host?.theme?.logo?.height ?? '96';
 
+  const logoPlacement = Host?.theme?.logo?.placement ?? 'center';
+
   return (
     <Link className="logo-container" to="/">
       <Box>
         {logo ? (
           <Image
             alt={`${Host?.settings?.name} logo`}
+            className="logo"
             src={logo}
             css={{
               height: `${logoHeight}px`,
@@ -286,7 +290,14 @@ function Logo({ Host }: { Host: any }) {
           </Heading>
         )}
         {Host?.taglineActive && Host?.tagline && (
-          <div className="logo-tagline">{Host.tagline}</div>
+          <div
+            className="logo-tagline"
+            style={{
+              textAlign: logoPlacement,
+            }}
+          >
+            {Host.tagline}
+          </div>
         )}
       </Box>
     </Link>
