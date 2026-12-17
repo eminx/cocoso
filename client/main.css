@@ -114,14 +114,15 @@ img {
 
 .logo-container {
   flex: 0 0 auto;
+  position: relative;
 
   @media (max-width: 600px) {
     flex-shrink: 1;
   }
 }
 
-.logo {
-  @media (max-width: 960px) {
+@media (max-width: 960px) {
+  img.logo {
     width: 60vw;
     height: auto;
   }
@@ -134,9 +135,11 @@ img {
   font-style: italic;
   line-height: 1.35;
   margin-top: 0.4rem;
-  max-width: 480px;
+  max-width: min(480px, 90vw);
   overflow-wrap: anywhere;
-  /*text-align: center;*/
+  position: absolute;
+  top: 100%;
+  width: max-content;
 
   @media (max-width: 600px) {
     font-size: 1rem;

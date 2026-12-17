@@ -294,6 +294,11 @@ function Logo({ Host }: { Host: any }) {
             className="logo-tagline"
             style={{
               textAlign: logoPlacement,
+              ...(logoPlacement === 'center'
+                ? { left: '50%', transform: 'translateX(-50%)' }
+                : logoPlacement === 'left'
+                ? { left: '0' }
+                : { right: '0' }),
             }}
           >
             {Host.tagline}
@@ -324,10 +329,16 @@ export default function Header({ currentHost, pageTitles }: HeaderProps) {
   }
 
   const logoPlacement = currentHost?.theme?.logo?.placement ?? 'center';
+  const hasTagline = Boolean(
+    currentHost?.taglineActive && currentHost?.tagline
+  );
+  const taglineSpaceStyles = hasTagline
+    ? { paddingBottom: '3.5rem' }
+    : undefined;
 
   if (logoPlacement === 'left') {
     return (
-      <Flex {...logoProps}>
+      <Flex {...logoProps} css={taglineSpaceStyles}>
         <Logo Host={currentHost} />
         <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
       </Flex>
@@ -336,7 +347,7 @@ export default function Header({ currentHost, pageTitles }: HeaderProps) {
 
   if (logoPlacement === 'right') {
     return (
-      <Flex {...logoProps}>
+      <Flex {...logoProps} css={taglineSpaceStyles}>
         <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
         <Logo Host={currentHost} />
       </Flex>
@@ -345,7 +356,7 @@ export default function Header({ currentHost, pageTitles }: HeaderProps) {
 
   return (
     <Box id="header" mb="6" w="100%">
-      <Center p="6">
+      <Center p="6" css={taglineSpaceStyles}>
         <Logo Host={currentHost} />
       </Center>
       <Center>
