@@ -12,7 +12,6 @@ export default function HelmetHybrid({ Host }: HelmetHybridProps) {
   if (!Host) {
     return null;
   }
-  const lang = Host.settings?.lang;
   const fontFamilies = Array.from(
     new Set(
       [
@@ -29,7 +28,7 @@ export default function HelmetHybrid({ Host }: HelmetHybridProps) {
   );
 
   return (
-    <Helmet htmlAttributes={{ lang }}>
+    <Helmet>
       <title>{Host.settings?.name}</title>
       <link rel="canonical" href={`https://${Host.host}`} />
 

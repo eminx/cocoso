@@ -94,6 +94,18 @@ const initPromise = i18n
   .use(LanguageDetector)
   .init(options);
 
+if (!isServer) {
+  const syncDocumentLanguage = (lng) => {
+    if (typeof document === 'undefined' || !lng) return;
+    document.documentElement.lang = lng;
+  };
+
+  i18n.on('languageChanged', syncDocumentLanguage);
+  initPromise.then(() =>
+    syncDocumentLanguage(i18n.resolvedLanguage || i18n.language)
+  );
+}
+
 // Server-only: block Meteor.startup (i.e. run before real traffic is
 // served) until every namespace is actually loaded for all three
 // languages, not just the 'en' preload above. Without this,
@@ -115,16 +127,25 @@ if (isServer) {
   Meteor.startup(async () => {
     await initPromise;
 
-    for (let attempt = 1; attempt <= MAX_ATTEMPTS && !isFullyLoaded(); attempt += 1) {
+    for (
+      let attempt = 1;
+      attempt <= MAX_ATTEMPTS && !isFullyLoaded();
+      attempt += 1
+    ) {
       if (attempt > 1) {
-        console.warn(`[i18n] retrying server-side namespace load (attempt ${attempt})`);
+        console.warn(
+          `[i18n] retrying server-side namespace load (attempt ${attempt})`
+        );
         await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
       }
       try {
         await i18n.loadLanguages(ALL_LANGS);
         await i18n.loadNamespaces(REQUIRED_NS);
       } catch (error) {
-        console.error('[i18n] server-side namespace load attempt failed', error);
+        console.error(
+          '[i18n] server-side namespace load attempt failed',
+          error
+        );
       }
     }
 
