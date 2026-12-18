@@ -3,6 +3,7 @@ import React from 'react';
 import { useLocation } from 'react-router';
 
 import { Box } from '/imports/ui/core';
+import { getCssBackgroundImage } from '/imports/ui/utils/imageHelper';
 
 const isClient = Meteor.isClient;
 
@@ -39,7 +40,7 @@ export default function DummyWrapper({
       className={wrapperClass}
       css={{
         backgroundColor: theme?.body?.backgroundColor,
-        backgroundImage: `url("${theme?.body?.backgroundImage}")`,
+        backgroundImage: getCssBackgroundImage(theme?.body?.backgroundImage),
         backgroundRepeat: theme?.body?.backgroundRepeat,
       }}
       {...rest}

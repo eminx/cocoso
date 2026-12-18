@@ -333,6 +333,7 @@ design:
     mainColor: Hue
     borderRounding: Radius
     bodyBackgroundColor: Color
+    uploadedImage: Uploaded image
     backgroundImage: Image
     backgroundRepeat: Repeat
     titlesFont: Titles Font Family

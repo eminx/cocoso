@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Trans } from 'react-i18next';
 import { useAtom } from 'jotai';
 
@@ -12,124 +12,78 @@ import {
 import { message } from '/imports/ui/generic/message';
 import GenericColorPicker from '/imports/ui/generic/GenericColorPicker';
 
+import { getBackgroundImageUrl } from '/imports/ui/utils/imageHelper';
+
 import { BoxWiz, FontsDemo } from './components';
 import { backgroundColorPresets } from './styleOptions';
 
 interface BackgroundHandlerProps {
-  uploadPing: boolean;
   onStyleChange: (key: string, value: string) => void;
-  onUploadFinish: (bgImage: string) => void;
-  onUploadError: () => void;
   initialValues?: {
     backgroundColor?: string;
   };
 }
 
 export default function BackgroundHandler({
-  uploadPing,
   onStyleChange,
-  onUploadFinish,
-  onUploadError,
   initialValues,
 }: BackgroundHandlerProps) {
-  const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
-  const [state, setState] = useState({
-    uploadingBgImage: false,
-    uploadableBgImage: null,
-    uploadableBgImageLocal: null,
-  });
+  const [currentHost] = useAtom(currentHostAtom);
+  const [uploadingBgImage, setUploadingBgImage] = useState(false);
+  const [uploadableBgImageLocal, setUploadableBgImageLocal] = useState<
+    string | null
+  >(null);
 
   const backgroundColor = currentHost?.theme?.body?.backgroundColor;
   const backgroundImage = currentHost?.theme?.body?.backgroundImage;
-  const existingBackgroundImage =
-    (backgroundImage !== 'none' && backgroundImage) || null;
+  const existingBackgroundImage = getBackgroundImageUrl(backgroundImage);
   const backgroundRepeat =
     currentHost?.theme?.body?.backgroundRepeat === 'repeat';
 
-  useEffect(() => {
-    if (!uploadPing) {
+  const uploadBgImage = async (file: File) => {
+    setUploadingBgImage(true);
+    try {
+      const resizedImage = await resizeBeforeUpload(file, 800);
+      if (!resizedImage) {
+        throw new Error('Image could not be processed');
+      }
+      const result = await uploadImage(resizedImage, 'entry');
+      onStyleChange('backgroundImage', result.variants.full);
+    } catch (error: any) {
+      console.error('Error uploading background image:', error);
+      message.error(error?.reason || error?.message);
+    } finally {
+      setUploadingBgImage(false);
+      setUploadableBgImageLocal(null);
+    }
+  };
+
+  const setUploadableImage = (files: File[]) => {
+    if (!files?.length) {
       return;
     }
-    if (state.uploadingBgImage) {
-      return;
-    }
-
-    setState((prevState) => ({
-      ...prevState,
-      uploadingBgImage: true,
-    }));
-    uploadBgImage();
-  }, [uploadPing]);
-
-  const setUploadableImage = (files) => {
     if (files.length > 1) {
       message.error(<Trans i18nKey="admin:logo.message.fileDropper" />);
       return;
     }
+
     const uploadableImage = files[0];
+    if (uploadableImage.size > 400000) {
+      message.error(<Trans i18nKey="admin:messages.upload.imageTooLarge" />);
+      return;
+    }
+
     const reader = new FileReader();
     reader.readAsDataURL(uploadableImage);
     reader.addEventListener(
       'load',
       () => {
-        setState((prevState) => ({
-          ...prevState,
-          uploadableBgImage: uploadableImage,
-          uploadableBgImageLocal: reader.result,
-        }));
-
-        setCurrentHost((prevState) => ({
-          ...prevState,
-          theme: {
-            ...prevState.theme,
-            body: {
-              ...prevState.theme.body,
-              backgroundImage: reader.result,
-            },
-          },
-        }));
+        setUploadableBgImageLocal(reader.result as string);
       },
       false
     );
-  };
 
-  const uploadBgImage = async () => {
-    if (
-      !backgroundImage ||
-      backgroundImage === 'none' ||
-      backgroundImage.substring(0, 4) === 'http' ||
-      backgroundImage.substring(0, 5) !== 'data:'
-    ) {
-      setState((prevState) => ({
-        ...prevState,
-        uploadingBgImage: false,
-      }));
-      onUploadFinish(backgroundImage);
-      return;
-    }
-
-    if (state.uploadableBgImage.size > 400000) {
-      message.error(<Trans i18nKey="admin:messages.upload.imageTooLarge" />);
-      onUploadError();
-      setState((prevState) => ({
-        ...prevState,
-        uploadingBgImage: false,
-      }));
-      return;
-    }
-
-    try {
-      const resizedImage = await resizeBeforeUpload(
-        state.uploadableBgImage,
-        800
-      );
-      const result = await uploadImage(resizedImage!, 'entry');
-      onStyleChange('backgroundImage', result.variants.full);
-      onUploadFinish(result.variants.full);
-    } catch (error) {
-      console.error('Error uploading:', error);
-      message.error(error.reason);
-    }
+    uploadBgImage(uploadableImage);
   };
 
   return (
@@ -171,9 +125,17 @@ export default function BackgroundHandler({
               imageUrl={existingBackgroundImage}
               height="180px"
               setUploadableImage={setUploadableImage}
-              uploadableImageLocal={state.uploadableBgImageLocal}
+              uploadableImageLocal={uploadableBgImageLocal}
             />
           </Center>
+
+          {uploadingBgImage && (
+            <Center pt="2">
+              <Text size="sm">
+                <Trans i18nKey="common:message.loading.uploading" />
+              </Text>
+            </Center>
+          )}
 
           <Center>
             <Button

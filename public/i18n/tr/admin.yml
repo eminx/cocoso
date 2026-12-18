@@ -323,6 +323,7 @@ design:
     mainColor: Ton
     borderRounding: Yuvarlaklık
     bodyBackgroundColor: Renk
+    uploadedImage: Yüklenen görsel
     backgroundImage: Görsel
     backgroundRepeat: Tekrar
     titlesFont: Başlık yazı tipi ailesi

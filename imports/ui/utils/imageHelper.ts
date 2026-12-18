@@ -137,3 +137,24 @@ export function getImageUrlBest(image: ImageRef): string | null {
 export function getImageUrlThumb(image: ImageRef): string | null {
   return getImageUrl(image, 'thumb');
 }
+
+/**
+ * Extract the URL from a stored background image value. Handles raw URLs,
+ * data URLs, and legacy CSS `url(...)` values.
+ */
+export function getBackgroundImageUrl(image?: string | null): string | null {
+  if (!image || image === 'none') return null;
+  const wrapped = image.match(/^url\((['"]?)(.*)\1\)$/i);
+  return wrapped ? wrapped[2] : image;
+}
+
+/**
+ * Convert a stored background image value to a CSS background-image value.
+ * Returns undefined for unset/'none' values so we never emit url("none").
+ */
+export function getCssBackgroundImage(
+  image?: string | null
+): string | undefined {
+  const url = getBackgroundImageUrl(image);
+  return url ? `url("${url}")` : undefined;
+}

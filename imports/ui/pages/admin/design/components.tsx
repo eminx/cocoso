@@ -18,6 +18,7 @@ import {
 import Header from '/imports/ui/layout/Header';
 import { UserThumb } from '/imports/ui/layout/UserPopup';
 import NewGridThumb from '/imports/ui/listing/NewGridThumb';
+import { getCssBackgroundImage } from '/imports/ui/utils/imageHelper';
 
 import Boxling from '../Boxling';
 
@@ -86,7 +87,8 @@ export function HeaderDemo() {
         css={{
           ...demoContainerStyles,
           backgroundColor: body?.backgroundColor,
-          backgroundImage: body?.backgroundImage,
+          backgroundImage: getCssBackgroundImage(body?.backgroundImage),
+          backgroundRepeat: body?.backgroundRepeat,
         }}
       >
         <LiveDemoText />

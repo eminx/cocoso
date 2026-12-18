@@ -323,6 +323,7 @@ design:
     mainColor: Nyans
     borderRounding: Radie
     bodyBackgroundColor: Färg
+    uploadedImage: Uppladdad bild
     backgroundImage: Bild
     backgroundRepeat: Upprepning
     titlesFont: Rubrikers typsnittsfamilj

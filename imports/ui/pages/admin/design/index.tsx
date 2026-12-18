@@ -245,7 +245,13 @@ export default function AdminDesign({ Host }: { Host?: Host }) {
       {
         title: 'Image',
         titleKey: 'backgroundImage',
-        value: currentTheme?.body?.backgroundImage ?? 'none',
+        value:
+          currentTheme?.body?.backgroundImage &&
+          currentTheme.body.backgroundImage !== 'none'
+            ? t('design.styleFields.uploadedImage', {
+                defaultValue: 'Uploaded image',
+              })
+            : 'none',
         context: 'background',
       },
       {
@@ -406,18 +412,7 @@ export default function AdminDesign({ Host }: { Host?: Host }) {
             initialValues={{
               backgroundColor: baselineTheme?.body?.backgroundColor,
             }}
-            uploadPing={state.uploadingBackgroundImage}
             onStyleChange={handleStyleChange}
-            onUploadError={() => {
-              setState((prevState) => ({
-                ...prevState,
-                updating: false,
-                uploadingBackgroundImage: false,
-              }));
-            }}
-            onUploadFinish={(bgImage: string) =>
-              handleStyleChange('backgroundImage', bgImage)
-            }
           />
         ),
         context: 'background',
