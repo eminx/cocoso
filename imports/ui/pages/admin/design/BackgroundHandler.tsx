@@ -19,6 +19,9 @@ interface BackgroundHandlerProps {
   onStyleChange: (key: string, value: string) => void;
   onUploadFinish: (bgImage: string) => void;
   onUploadError: () => void;
+  initialValues?: {
+    backgroundColor?: string;
+  };
 }
 
 export default function BackgroundHandler({
@@ -26,6 +29,7 @@ export default function BackgroundHandler({
   onStyleChange,
   onUploadFinish,
   onUploadError,
+  initialValues,
 }: BackgroundHandlerProps) {
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
   const [state, setState] = useState({
@@ -143,7 +147,12 @@ export default function BackgroundHandler({
               colorScheme="red"
               size="xs"
               variant="ghost"
-              onClick={() => onStyleChange('backgroundColor', '#f0ebe6')}
+              onClick={() =>
+                onStyleChange(
+                  'backgroundColor',
+                  initialValues?.backgroundColor ?? '#f0ebe6'
+                )
+              }
             >
               <Trans i18nKey="admin:design.color.revert" />
             </Button>

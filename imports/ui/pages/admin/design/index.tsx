@@ -1,9 +1,10 @@
-import React, { Fragment, useMemo, useState } from 'react';
+import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useAtom } from 'jotai';
 import { useSearchParams } from 'react-router';
 
 import { currentHostAtom } from '/imports/state';
+import type { Host } from '/imports/ui/types';
 import {
   Box,
   Button,
@@ -55,10 +56,20 @@ function StyleCell({ title, value }: { title: string; value: string }) {
   );
 }
 
-export default function AdminDesign() {
+export default function AdminDesign({ Host }: { Host?: Host }) {
   const [t] = useTranslation('admin');
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const [baselineTheme, setBaselineTheme] = useState<any>(Host?.theme ?? null);
+  const baselineInitialized = useRef(Boolean(Host?.theme));
+
+  useEffect(() => {
+    if (!baselineInitialized.current && currentHost?.theme) {
+      baselineInitialized.current = true;
+      setBaselineTheme(currentHost.theme);
+    }
+  }, [currentHost?.theme]);
 
   const [state, setState] = useState({
     updating: false,
@@ -300,7 +311,10 @@ export default function AdminDesign() {
   };
 
   const discardHostThemeChanges = async () => {
-    setCurrentHost(await call('getCurrentHost'));
+    const refreshedHost = await call('getCurrentHost');
+    setCurrentHost(refreshedHost);
+    setBaselineTheme(refreshedHost?.theme ?? null);
+    baselineInitialized.current = true;
   };
 
   const updateHostTheme = async () => {
@@ -313,7 +327,10 @@ export default function AdminDesign() {
     };
     try {
       await call('updateHostTheme', newTheme);
-      setCurrentHost(await call('getCurrentHost'));
+      const refreshedHost = await call('getCurrentHost');
+      setCurrentHost(refreshedHost);
+      setBaselineTheme(refreshedHost?.theme ?? null);
+      baselineInitialized.current = true;
       message.success(<Trans i18nKey="admin:design.message.success" />);
     } catch (error) {
       message.error(error.error || error.reason);
@@ -345,12 +362,27 @@ export default function AdminDesign() {
       },
       {
         title: stepTitle('menuColors'),
-        content: <MenuColors onChange={handleStyleChange} />,
+        content: (
+          <MenuColors
+            initialValues={{
+              backgroundColor: baselineTheme?.menu?.backgroundColor,
+              color: baselineTheme?.menu?.color,
+            }}
+            onChange={handleStyleChange}
+          />
+        ),
         context: 'menuColors',
       },
       {
         title: stepTitle('menuBorder'),
-        content: <MenuBorder onChange={handleStyleChange} />,
+        content: (
+          <MenuBorder
+            initialValues={{
+              borderColor: baselineTheme?.menu?.borderColor,
+            }}
+            onChange={handleStyleChange}
+          />
+        ),
         context: 'menuBorder',
       },
       {
@@ -372,6 +404,9 @@ export default function AdminDesign() {
         title: stepTitle('background'),
         content: (
           <BackgroundHandler
+            initialValues={{
+              backgroundColor: baselineTheme?.body?.backgroundColor,
+            }}
             uploadPing={state.uploadingBackgroundImage}
             onStyleChange={handleStyleChange}
             onUploadError={() => {
@@ -394,7 +429,7 @@ export default function AdminDesign() {
         context: 'bodyTypography',
       },
     ],
-    [t]
+    [t, baselineTheme]
   );
 
   if (!currentHost) {

@@ -101,7 +101,14 @@ interface GenericMenuProps {
   onChange: (property: string, value: string, context: string) => void;
 }
 
-export function MenuColors({ onChange }: GenericMenuProps) {
+interface MenuColorsProps extends GenericMenuProps {
+  initialValues?: {
+    backgroundColor?: string;
+    color?: string;
+  };
+}
+
+export function MenuColors({ onChange, initialValues }: MenuColorsProps) {
   const [transparentBg, toggleBg] = useState<boolean>(false);
 
   const currentHost = useAtomValue(currentHostAtom);
@@ -164,7 +171,9 @@ export function MenuColors({ onChange }: GenericMenuProps) {
                   onClick={() =>
                     handleChange(
                       'backgroundColor',
-                      bodyBg ?? defaultMenuStyle?.backgroundColor
+                      initialValues?.backgroundColor ??
+                        bodyBg ??
+                        defaultMenuStyle?.backgroundColor
                     )
                   }
                 />
@@ -186,7 +195,12 @@ export function MenuColors({ onChange }: GenericMenuProps) {
               }
             />
             <ResetButton
-              onClick={() => handleChange('color', defaultMenuStyle?.color)}
+              onClick={() =>
+                handleChange(
+                  'color',
+                  initialValues?.color ?? defaultMenuStyle?.color
+                )
+              }
             />
           </Flex>
         </Flex>
@@ -195,7 +209,13 @@ export function MenuColors({ onChange }: GenericMenuProps) {
   );
 }
 
-export function MenuBorder({ onChange }: GenericMenuProps) {
+interface MenuBorderProps extends GenericMenuProps {
+  initialValues?: {
+    borderColor?: string;
+  };
+}
+
+export function MenuBorder({ onChange, initialValues }: MenuBorderProps) {
   const currentHost = useAtomValue(currentHostAtom);
   const [noBorder, toggleNoBorder] = useState<boolean>(false);
   const theme = currentHost?.theme || {
@@ -298,7 +318,10 @@ export function MenuBorder({ onChange }: GenericMenuProps) {
               />
               <ResetButton
                 onClick={() =>
-                  handleChange('borderColor', defaultMenuStyle.borderColor)
+                  handleChange(
+                    'borderColor',
+                    initialValues?.borderColor ?? defaultMenuStyle.borderColor
+                  )
                 }
               />
             </Flex>
