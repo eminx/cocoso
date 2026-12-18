@@ -2,6 +2,7 @@ import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useAtom } from 'jotai';
 import { useSearchParams } from 'react-router';
+import WandIcon from 'lucide-react/dist/esm/icons/wand';
 
 import { currentHostAtom } from '/imports/state';
 import type { Host } from '/imports/ui/types';
@@ -12,7 +13,6 @@ import {
   Flex,
   Heading,
   Loader,
-  RadioGroup,
   Text,
 } from '/imports/ui/core';
 import Wizard from '/imports/ui/generic/Wizard';
@@ -40,7 +40,6 @@ import {
   getCustomTheme,
   getGrayTheme,
   textTransformOptions,
-  themeOptions,
 } from './styleOptions';
 
 function StyleCell({ title, value }: { title: string; value: string }) {
@@ -438,8 +437,9 @@ export default function AdminDesign({ Host }: { Host?: Host }) {
 
   return (
     <>
-      <Center py="8">
+      <Center bg="theme.100" py="6">
         <Button
+          rightIcon={<WandIcon />}
           size="lg"
           onClick={() => setQueryParams({ wizard: true, step: 0 })}
         >
@@ -482,6 +482,7 @@ export default function AdminDesign({ Host }: { Host?: Host }) {
                       <Button
                         size="sm"
                         variant="ghost"
+                        css={{ transform: 'translateY(-0.2rem)' }}
                         onClick={() => {
                           const stepIndex = wizardSteps.findIndex(
                             (wizardStep) => wizardStep.context === style.context
