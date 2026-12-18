@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router';
 import ChevronLeftIcon from 'lucide-react/dist/esm/icons/chevron-left';
 import ChevronRightIcon from 'lucide-react/dist/esm/icons/chevron-right';
 
-import { Box, Button, IconButton, Modal } from '/imports/ui/core';
+import { Box, Button, Modal } from '/imports/ui/core';
 
 const darkOutlineButtonCss = {
   backgroundColor: 'var(--cocoso-colors-gray-700)',
@@ -101,14 +101,15 @@ export default function Wizard({
       }}
     >
       <Box css={{ justifySelf: 'start' }}>
-        <IconButton
-          aria-label="Previous"
+        <Button
           disabled={firstStep}
-          icon={<ChevronLeftIcon height="24" width="24" />}
+          leftIcon={<ChevronLeftIcon height="18" width="18" />}
           variant="outline"
           css={darkOutlineButtonCss}
           onClick={handleBack}
-        />
+        >
+          <Trans i18nKey="common:actions.previous">Previous</Trans>
+        </Button>
       </Box>
 
       <Box
@@ -145,13 +146,14 @@ export default function Wizard({
       </Box>
 
       <Box css={{ justifySelf: 'end' }}>
-        <IconButton
-          aria-label="Next"
+        <Button
           disabled={lastStep}
-          icon={<ChevronRightIcon height="24" width="24" />}
+          rightIcon={<ChevronRightIcon height="18" width="18" />}
           variant="solid"
           onClick={handleNext}
-        />
+        >
+          <Trans i18nKey="common:actions.next">Next</Trans>
+        </Button>
       </Box>
     </Box>
   );
