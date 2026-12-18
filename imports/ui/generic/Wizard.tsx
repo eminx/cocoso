@@ -4,7 +4,19 @@ import { useSearchParams } from 'react-router';
 import ChevronLeftIcon from 'lucide-react/dist/esm/icons/chevron-left';
 import ChevronRightIcon from 'lucide-react/dist/esm/icons/chevron-right';
 
-import { Box, IconButton, Modal } from '/imports/ui/core';
+import { Box, Button, IconButton, Modal } from '/imports/ui/core';
+
+const darkOutlineButtonCss = {
+  backgroundColor: 'var(--cocoso-colors-gray-700)',
+  borderColor: 'var(--cocoso-colors-gray-600)',
+  color: 'var(--cocoso-colors-gray-100)',
+  '&:hover': {
+    backgroundColor: 'var(--cocoso-colors-gray-600)',
+  },
+  '&:focus': {
+    backgroundColor: 'var(--cocoso-colors-gray-600)',
+  },
+};
 
 interface WizardProps {
   activeStep?: number;
@@ -79,10 +91,49 @@ export default function Wizard({
   const firstStep = step === 0;
   const lastStep = step === lastStepIndex;
 
-  return (
-    <>
-      <Modal
-        confirmText={
+  const wizardFooter = (
+    <Box
+      css={{
+        alignItems: 'center',
+        display: 'grid',
+        gridTemplateColumns: '1fr auto 1fr',
+        width: '100%',
+      }}
+    >
+      <Box css={{ justifySelf: 'start' }}>
+        <IconButton
+          aria-label="Previous"
+          disabled={firstStep}
+          icon={<ChevronLeftIcon height="24" width="24" />}
+          variant="outline"
+          css={darkOutlineButtonCss}
+          onClick={handleBack}
+        />
+      </Box>
+
+      <Box
+        css={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '0.75rem',
+          justifyContent: 'center',
+          justifySelf: 'center',
+        }}
+      >
+        <Button
+          variant="outline"
+          css={darkOutlineButtonCss}
+          onClick={handleRequestClose}
+        >
+          <Trans i18nKey="common:actions.closeWithoutSaving">
+            Close without Saving
+          </Trans>
+        </Button>
+        <Button
+          variant={lastStep ? 'solid' : 'outline'}
+          css={lastStep ? undefined : darkOutlineButtonCss}
+          onClick={handleFinish}
+        >
           <Trans
             i18nKey={`common:actions.${
               lastStep ? 'saveAndFinish' : 'saveAndClose'
@@ -90,59 +141,34 @@ export default function Wizard({
           >
             {lastStep ? 'Save & Finish' : 'Save & Close'}
           </Trans>
-        }
-        cancelText={
-          <Trans i18nKey="common:actions.closeWithoutSaving">
-            Close without Saving
-          </Trans>
-        }
+        </Button>
+      </Box>
+
+      <Box css={{ justifySelf: 'end' }}>
+        <IconButton
+          aria-label="Next"
+          disabled={lastStep}
+          icon={<ChevronRightIcon height="24" width="24" />}
+          variant="solid"
+          onClick={handleNext}
+        />
+      </Box>
+    </Box>
+  );
+
+  return (
+    <>
+      <Modal
         dark
+        footer={wizardFooter}
         id="wizard"
         open={open}
         size="full"
         title={steps[step]?.title}
         onClose={handleRequestClose}
-        onCancel={handleRequestClose}
-        onConfirm={handleFinish}
       >
         <Box bg="gray.800" w="100%">
-          <Box
-            css={{
-              left: '1rem',
-              position: 'fixed',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              zIndex: 10,
-            }}
-          >
-            <IconButton
-              aria-label="Previous"
-              disabled={firstStep}
-              icon={<ChevronLeftIcon height="24" width="24" />}
-              variant="outline"
-              onClick={handleBack}
-            />
-          </Box>
-          <Box css={{ paddingLeft: '4rem', paddingRight: '4rem' }}>
-            {steps[step]?.content}
-          </Box>
-          <Box
-            css={{
-              position: 'fixed',
-              right: '1rem',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              zIndex: 10,
-            }}
-          >
-            <IconButton
-              aria-label="Next"
-              disabled={lastStep}
-              icon={<ChevronRightIcon height="24" width="24" />}
-              variant="outline"
-              onClick={handleNext}
-            />
-          </Box>
+          {steps[step]?.content}
         </Box>
       </Modal>
 

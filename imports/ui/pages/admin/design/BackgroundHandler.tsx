@@ -13,6 +13,7 @@ import { message } from '/imports/ui/generic/message';
 import GenericColorPicker from '/imports/ui/generic/GenericColorPicker';
 
 import { BoxWiz, FontsDemo } from './components';
+import { backgroundColorPresets } from './styleOptions';
 
 interface BackgroundHandlerProps {
   uploadPing: boolean;
@@ -139,6 +140,8 @@ export default function BackgroundHandler({
           <Flex align="center" direction="column" gap="2">
             <GenericColorPicker
               color={backgroundColor}
+              minLightness={80}
+              presetColors={backgroundColorPresets}
               onChange={(selectedOption) => {
                 onStyleChange('backgroundColor', selectedOption);
               }}

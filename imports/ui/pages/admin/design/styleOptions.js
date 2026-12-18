@@ -244,6 +244,21 @@ export const textTransformOptions = [
   { label: 'Capitalize', value: 'capitalize' },
 ];
 
+export const backgroundColorPresets = [
+  '#FAF7F2', // Warm Ivory
+  '#EEF4EA', // Soft Sage
+  '#EAF2F7', // Mist Blue
+  '#F9EEF0', // Blush Rose
+  '#F2EEF9', // Pale Lavender
+  '#F5EFE4', // Warm Sand
+  '#E6D8BF', // Golden Sand
+  '#D2E2C9', // Sage Green
+  '#CCE1F0', // Sky Blue
+  '#EFD2D9', // Dusty Rose
+  '#DDD2F0', // Soft Lilac
+  '#DED8CE', // Warm Stone
+];
+
 export const themeOptions = [
   {
     label: <Trans i18nKey="admin:design.theme.options.gray" />,

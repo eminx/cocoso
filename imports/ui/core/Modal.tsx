@@ -15,6 +15,7 @@ interface BaseProps {
   closeOnOverlayClick?: boolean;
   confirmButtonProps?: object;
   confirmText?: string | React.ReactNode;
+  footer?: React.ReactNode;
   hideFooter?: boolean;
   hideHeader?: boolean;
   id: string;
@@ -403,6 +404,7 @@ const Content: React.FC<{
   confirmButtonProps?: object;
   confirmText?: string;
   dark?: boolean;
+  footer?: React.ReactNode;
   hideFooter?: boolean;
   hideHeader?: boolean;
   noPadding?: boolean;
@@ -418,6 +420,7 @@ const Content: React.FC<{
   confirmButtonProps,
   confirmText,
   dark = false,
+  footer,
   hideFooter = false,
   hideHeader = false,
   noPadding = false,
@@ -533,32 +536,36 @@ const Content: React.FC<{
               : undefined
           }
         >
-          <Button
-            variant="outline"
-            onClick={handleCancel}
-            css={
-              dark
-                ? {
-                    backgroundColor: 'var(--cocoso-colors-gray-700)',
-                    borderColor: 'var(--cocoso-colors-gray-600)',
-                    color: 'var(--cocoso-colors-gray-100)',
-                    '&:hover': {
-                      backgroundColor: 'var(--cocoso-colors-gray-600)',
-                    },
-                  }
-                : undefined
-            }
-            {...cancelButtonProps}
-          >
-            {cancelText || (
-              <Trans i18nKey="common:actions.cancel">Cancel</Trans>
-            )}
-          </Button>
-          <Button onClick={handleConfirm} {...confirmButtonProps}>
-            {confirmText || (
-              <Trans i18nKey="common:actions.submit">Confirm</Trans>
-            )}
-          </Button>
+          {footer ?? (
+            <>
+              <Button
+                variant="outline"
+                onClick={handleCancel}
+                css={
+                  dark
+                    ? {
+                        backgroundColor: 'var(--cocoso-colors-gray-700)',
+                        borderColor: 'var(--cocoso-colors-gray-600)',
+                        color: 'var(--cocoso-colors-gray-100)',
+                        '&:hover': {
+                          backgroundColor: 'var(--cocoso-colors-gray-600)',
+                        },
+                      }
+                    : undefined
+                }
+                {...cancelButtonProps}
+              >
+                {cancelText || (
+                  <Trans i18nKey="common:actions.cancel">Cancel</Trans>
+                )}
+              </Button>
+              <Button onClick={handleConfirm} {...confirmButtonProps}>
+                {confirmText || (
+                  <Trans i18nKey="common:actions.submit">Confirm</Trans>
+                )}
+              </Button>
+            </>
+          )}
         </Footer>
       )}
     </>
@@ -574,6 +581,7 @@ const Modal: React.FC<ModalProps> = ({
   confirmButtonProps,
   confirmText,
   dark = false,
+  footer,
   hideFooter = false,
   hideHeader = false,
   id = 'modal-portal',
@@ -616,6 +624,7 @@ const Modal: React.FC<ModalProps> = ({
           confirmButtonProps={confirmButtonProps}
           confirmText={confirmText}
           dark={dark}
+          footer={footer}
           hideFooter={hideFooter}
           hideHeader={hideHeader}
           noPadding={noPadding}
