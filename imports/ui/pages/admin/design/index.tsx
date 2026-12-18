@@ -262,10 +262,6 @@ export default function AdminDesign() {
     }
   };
 
-  if (!currentHost) {
-    return <Loader />;
-  }
-
   const stepTitle = (context: string) =>
     `${t('design.title')}: ${t(`design.context.${context}`, {
       defaultValue: context,
@@ -336,6 +332,10 @@ export default function AdminDesign() {
     ],
     [t]
   );
+
+  if (!currentHost) {
+    return <Loader />;
+  }
 
   return (
     <>
