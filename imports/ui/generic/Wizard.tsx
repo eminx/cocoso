@@ -96,11 +96,17 @@ export default function Wizard({
       css={{
         alignItems: 'center',
         display: 'grid',
+        gridTemplateAreas: '"prev save next"',
         gridTemplateColumns: '1fr auto 1fr',
+        rowGap: '0.75rem',
         width: '100%',
+        '@media (max-width: 640px)': {
+          gridTemplateAreas: '"prev next" "save save"',
+          gridTemplateColumns: '1fr 1fr',
+        },
       }}
     >
-      <Box css={{ justifySelf: 'start' }}>
+      <Box css={{ gridArea: 'prev', justifySelf: 'start' }}>
         <Button
           disabled={firstStep}
           leftIcon={<ChevronLeftIcon height="18" width="18" />}
@@ -117,8 +123,13 @@ export default function Wizard({
           display: 'flex',
           flexWrap: 'wrap',
           gap: '0.75rem',
+          gridArea: 'save',
           justifyContent: 'center',
           justifySelf: 'center',
+          '@media (max-width: 640px)': {
+            justifySelf: 'stretch',
+            width: '100%',
+          },
         }}
       >
         <Button
@@ -145,7 +156,7 @@ export default function Wizard({
         </Button>
       </Box>
 
-      <Box css={{ justifySelf: 'end' }}>
+      <Box css={{ gridArea: 'next', justifySelf: 'end' }}>
         <Button
           disabled={lastStep}
           rightIcon={<ChevronRightIcon height="18" width="18" />}
