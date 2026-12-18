@@ -1,6 +1,7 @@
 import React, { Fragment, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useAtom } from 'jotai';
+import { useSearchParams } from 'react-router';
 
 import { currentHostAtom } from '/imports/state';
 import {
@@ -46,13 +47,31 @@ function StyleCell({ title, value }: { title: string; value: string }) {
 export default function AdminDesign() {
   const [t] = useTranslation('admin');
   const [currentHost, setCurrentHost] = useAtom(currentHostAtom);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [state, setState] = useState({
     updating: false,
     uploadingBackgroundImage: false,
     hasChanges: false,
-    wizardOpen: false,
   });
+
+  const wizardOpen = searchParams.get('wizard') === 'true';
+
+  const setQueryParams = (
+    updates: Record<string, string | number | boolean | null | undefined>
+  ) => {
+    setSearchParams((params) => {
+      const next = new URLSearchParams(params);
+      Object.entries(updates).forEach(([key, value]) => {
+        if (value === null || value === undefined || value === false) {
+          next.delete(key);
+        } else {
+          next.set(key, String(value));
+        }
+      });
+      return next;
+    });
+  };
 
   const currentTheme = currentHost?.theme;
 
@@ -197,6 +216,10 @@ export default function AdminDesign() {
     });
   };
 
+  const discardHostThemeChanges = async () => {
+    setCurrentHost(await call('getCurrentHost'));
+  };
+
   const updateHostTheme = async () => {
     if (!currentHost?.theme) {
       return;
@@ -295,9 +318,7 @@ export default function AdminDesign() {
       <Center py="8">
         <Button
           size="lg"
-          onClick={() =>
-            setState((prevState) => ({ ...prevState, wizardOpen: true }))
-          }
+          onClick={() => setQueryParams({ wizard: true, step: 0 })}
         >
           Start the Wizard
         </Button>
@@ -313,7 +334,12 @@ export default function AdminDesign() {
               return (
                 <Fragment key={`${style.context}-${style.title}-${index}`}>
                   {isFirstOfContext && (
-                    <Box mb="1" mt={index === 0 ? '0' : '4'}>
+                    <Flex
+                      justify="space-between"
+                      mb="1"
+                      mt={index === 0 ? '0' : '8'}
+                      w="100%"
+                    >
                       <Text
                         color="gray.500"
                         fontSize="sm"
@@ -327,7 +353,23 @@ export default function AdminDesign() {
                           defaultValue: style.context,
                         })}
                       </Text>
-                    </Box>
+
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => {
+                          const stepIndex = wizardSteps.findIndex(
+                            (wizardStep) => wizardStep.context === style.context
+                          );
+                          setQueryParams({
+                            wizard: true,
+                            step: stepIndex >= 0 ? stepIndex : 0,
+                          });
+                        }}
+                      >
+                        Edit
+                      </Button>
+                    </Flex>
                   )}
                   <StyleCell title={style.title} value={style.value} />
                 </Fragment>
@@ -338,11 +380,11 @@ export default function AdminDesign() {
       </Flex>
       <Wizard
         activeStep={0}
+        currentStep={Number(searchParams.get('step')) || 0}
         steps={wizardSteps}
-        open={state?.wizardOpen}
-        onClose={() =>
-          setState((prevState) => ({ ...prevState, wizardOpen: false }))
-        }
+        open={wizardOpen}
+        onClose={() => setQueryParams({ wizard: null, step: null })}
+        onDiscard={discardHostThemeChanges}
         onFinish={updateHostTheme}
       />
       {/*

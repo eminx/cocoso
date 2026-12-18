@@ -34,6 +34,8 @@ actions:
   skip: Skip
   start: Start using
   finish: Finish
+  saveAndClose: Save & Close
+  closeWithoutSaving: Close without Saving
 
 # ACTION PAGE TITLES
 labels:
@@ -168,6 +170,11 @@ modals:
       body: Are you sure you want to cancel? Your changes will be lost.
       cancel: Go back
       yes: Yes, it's OK
+    discard:
+      title: Discard Changes
+      body: Are you sure you want to discard all the current changes?
+      yes: Yes, discard
+      no: Go back
 
   # FEEDBACK FORM
   feedback:

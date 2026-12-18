@@ -304,11 +304,14 @@ design:
   title: Design
   description: Customize your website's visual appearance by adjusting the theme and menu to match your preferences
   context:
-    logo: Logo
+    logoPlacement: Logo Placement
+    logoSize: Logo Size
     menuColors: Menu Colors
     menuBorder: Menu Border
     menuTypography: Menu Typography
-    bodyDetails: Body Details
+    mainColor: Main Color
+    borderRounding: Border Rounding
+    background: Background
     bodyTypography: Body Typography
   tabs:
     theme: Theme

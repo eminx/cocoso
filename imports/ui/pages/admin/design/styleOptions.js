@@ -38,20 +38,112 @@ export const defaultMenuStyle = {
 
 export const fontOptions = [
   {
+    label: 'Amarna',
+    value: 'Amarna',
+  },
+  {
+    label: 'Apfel Grotezk',
+    value: 'Apfel+Grotezk',
+  },
+  {
+    label: 'Aspekta',
+    value: 'Aspekta',
+  },
+  {
+    label: 'Basically A Mono',
+    value: 'Basically+A+Mono',
+  },
+  {
     label: 'Cascadia Mono', // mono
     value: 'Cascadia+Mono',
+  },
+  {
+    label: 'Clarity City',
+    value: 'Clarity+City',
+  },
+  {
+    label: 'Figtree',
+    value: 'Figtree',
+  },
+  {
+    label: 'Geist',
+    value: 'Geist',
+  },
+  {
+    label: 'Geist Mono', // mono
+    value: 'Geist+Mono',
+  },
+  {
+    label: 'Geist Pixel Circle',
+    value: 'Geist+Pixel+Circle',
+  },
+  {
+    label: 'Geist Pixel Grid',
+    value: 'Geist+Pixel+Grid',
+  },
+  {
+    label: 'Geist Pixel Line',
+    value: 'Geist+Pixel+Line',
+  },
+  {
+    label: 'Geist Pixel Square',
+    value: 'Geist+Pixel+Square',
+  },
+  {
+    label: 'Geist Pixel Triangle',
+    value: 'Geist+Pixel+Triangle',
+  },
+  {
+    label: 'Geist Serif',
+    value: 'Geist+Serif',
+  },
+  {
+    label: 'Geist Serif Heart',
+    value: 'Geist+Serif+Heart',
+  },
+  {
+    label: 'Geist Serif Square',
+    value: 'Geist+Serif+Square',
+  },
+  {
+    label: 'Geist Serif Triangle',
+    value: 'Geist+Serif+Triangle',
+  },
+  {
+    label: 'Giphurs',
+    value: 'Giphurs',
+  },
+  {
+    label: 'Host Grotesk',
+    value: 'Host+Grotesk',
+  },
+  {
+    label: 'Inclusive Sans',
+    value: 'Inclusive+Sans',
   },
   {
     label: 'Inconsolata', // mono
     value: 'Inconsolata',
   },
   {
+    label: 'Instrument Sans',
+    value: 'Instrument+Sans',
+  },
+  {
     label: 'Inter',
     value: 'Inter',
   },
   {
+    label: 'League Spartan',
+    value: 'League+Spartan',
+  },
+  {
     label: 'Literata',
     value: 'Literata',
+  },
+  {
+    label: 'Necto Mono', // mono
+    value: 'Necto+Mono',
   },
   {
     label: 'Noto Sans',
@@ -62,12 +154,28 @@ export const fontOptions = [
     value: 'Open+Sans',
   },
   {
+    label: 'Opening Hours Sans',
+    value: 'Opening+Hours+Sans',
+  },
+  {
+    label: 'Overused Grotesk',
+    value: 'Overused+Grotesk',
+  },
+  {
+    label: 'Radio Canada',
+    value: 'Radio+Canada',
+  },
+  {
     label: 'Raleway',
     value: 'Raleway',
   },
   {
     label: 'Roboto',
     value: 'Roboto',
+  },
+  {
+    label: 'Ronzino',
+    value: 'Ronzino',
   },
   {
     label: 'Sarabun',
@@ -80,6 +188,10 @@ export const fontOptions = [
   {
     label: 'Ubuntu Sans Mono', // mono
     value: 'Ubuntu+Sans+Mono',
+  },
+  {
+    label: 'Uncut Sans',
+    value: 'Uncut+Sans',
   },
   {
     label: 'Work Sans',

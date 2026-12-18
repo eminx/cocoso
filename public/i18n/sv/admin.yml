@@ -294,11 +294,14 @@ design:
   title: Design
   description: Anpassa din webbplats utseende genom att justera temat och menyn för att passa dina behov
   context:
-    logo: Logotyp
+    logoPlacement: Logotypplacering
+    logoSize: Logotypstorlek
     menuColors: Menyfärger
     menuBorder: Menykanter
     menuTypography: Menytypografi
-    bodyDetails: Innehållsdetaljer
+    mainColor: Huvudfärg
+    borderRounding: Kantrundning
+    background: Bakgrund
     bodyTypography: Innehållstypografi
   tabs:
     theme: Tema

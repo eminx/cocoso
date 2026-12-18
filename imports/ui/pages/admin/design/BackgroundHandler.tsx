@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { useAtom } from 'jotai';
 
-import { Box, Button, Center, Flex, Checkbox, Text } from '/imports/ui/core';
+import { Button, Center, Flex, Checkbox, Text } from '/imports/ui/core';
 import FileDropper from '/imports/ui/forms/FileDropper';
 import { currentHostAtom } from '/imports/state';
 import {
@@ -12,7 +12,7 @@ import {
 import { message } from '/imports/ui/generic/message';
 import GenericColorPicker from '/imports/ui/generic/GenericColorPicker';
 
-import { BoxWiz, HeaderDemo } from './components';
+import { BoxWiz, FontsDemo } from './components';
 
 interface BackgroundHandlerProps {
   uploadPing: boolean;
@@ -129,7 +129,7 @@ export default function BackgroundHandler({
 
   return (
     <>
-      <HeaderDemo />
+      <FontsDemo />
       <Flex>
         <BoxWiz title={<Trans i18nKey="admin:design.background.color" />}>
           <Flex align="center" direction="column" gap="2">

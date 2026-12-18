@@ -294,11 +294,14 @@ design:
   title: Tasarım
   description: Web sitenin görünümünü istediğin şekilde özelleştirmek için tema ve menüyü tercihlerine göre ayarla
   context:
-    logo: Logo
+    logoPlacement: Logo yerleşimi
+    logoSize: Logo boyutu
     menuColors: Menü renkleri
     menuBorder: Menü kenarlığı
     menuTypography: Menü tipografisi
-    bodyDetails: İçerik ayrıntıları
+    mainColor: Ana renk
+    borderRounding: Kenarlık yuvarlaklığı
+    background: Arka plan
     bodyTypography: İçerik tipografisi
   tabs:
     theme: 'Tema'

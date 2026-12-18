@@ -34,6 +34,8 @@ actions:
   skip: Hoppa
   start: Börja användning
   finish: Avsluta
+  saveAndClose: Spara och stäng
+  closeWithoutSaving: Stäng utan att spara
 
 # ACTION PAGE TITLES
 labels:
@@ -166,6 +168,11 @@ modals:
       body: Är du säker på att du vill avbryta? Dina ändringar kommer att raderas.
       cancel: Gå tillbaka
       yes: Ja, det är okej
+    discard:
+      title: Släng ändringar
+      body: Är du säker på att du vill slänga alla aktuella ändringar?
+      yes: Ja, släng
+      no: Gå tillbaka
 
   # FEEDBACK FORM
   feedback:

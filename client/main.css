@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700&display=swap');
 /* @import 'react-slideshow-image/dist/styles.css';
 @import 'react-lazy-load-image-component/src/effects/black-and-white.css'; */
 
@@ -297,7 +296,7 @@ input::placeholder {
   margin-bottom: 6px;
   line-height: 32px;
   overflow-wrap: anywhere;
-  font-family: var(--cocoso-heading-font-family);
+  font-family: var(--cocoso-theme-heading-font-family);
   font-weight: bold;
 }
 
@@ -826,6 +825,8 @@ body {
 }
 .szh-menu {
   border-radius: var(--cocoso-border-radius);
+  max-height: 420px;
+  overflow-y: auto;
 }
 
 @keyframes rainbow-slide {

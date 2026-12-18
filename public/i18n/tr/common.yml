@@ -34,6 +34,8 @@ actions:
   skip: Atla
   start: Kullanıma başla
   finish: Bitir
+  saveAndClose: Kaydet ve kapat
+  closeWithoutSaving: Kaydetmeden kapat
 
 # ACTION PAGE TITLES
 labels:
@@ -166,6 +168,11 @@ modals:
       body: İptal etmek istediğinden emin misin? Değişiklikler silinecektir.
       cancel: Geri dön
       yes: Evet, sıkıntı yok
+    discard:
+      title: Değişiklikleri at
+      body: Mevcut tüm değişiklikleri silmek istediğinden emin misin?
+      yes: Evet, at
+      no: Geri dön
 
   # FEEDBACK FORM
   feedback:
