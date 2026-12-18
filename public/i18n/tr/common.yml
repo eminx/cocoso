@@ -172,7 +172,7 @@ modals:
     discard:
       title: Değişiklikleri at
       body: Mevcut tüm değişiklikleri silmek istediğinden emin misin?
-      yes: Evet, at
+      yes: Evet, iptal et
       no: Geri dön
 
   # FEEDBACK FORM

@@ -11,6 +11,7 @@ import { Host } from '/imports/ui/types';
 import Menu, { MenuItem } from '/imports/ui/generic/Menu';
 import { getMenuItemsVisible } from '/imports/ui/listing/helpers';
 import { parseTitle } from '/imports/api/_utils/shared';
+
 import MenuDrawer from './MenuDrawer';
 
 const isClient = Meteor?.isClient;
@@ -324,6 +325,8 @@ const logoProps = {
 };
 
 export default function Header({ currentHost, pageTitles }: HeaderProps) {
+  const isDesktop = useAtomValue(isDesktopAtom);
+
   if (!currentHost) {
     return null;
   }
@@ -335,6 +338,8 @@ export default function Header({ currentHost, pageTitles }: HeaderProps) {
   const taglineSpaceStyles = hasTagline
     ? { paddingBottom: '3.5rem' }
     : undefined;
+  const { isBurgerMenuOnDesktop, isBurgerMenuOnMobile } =
+    currentHost?.settings ?? {};
 
   if (logoPlacement === 'left') {
     return (
@@ -354,14 +359,20 @@ export default function Header({ currentHost, pageTitles }: HeaderProps) {
     );
   }
 
+  const isBurgerMenuOn = isDesktop
+    ? isBurgerMenuOnDesktop
+    : isBurgerMenuOnMobile;
+
   return (
     <Box id="header" mb="6" w="100%">
       <Center p="6" css={taglineSpaceStyles}>
         <Logo Host={currentHost} />
       </Center>
-      <Center>
-        <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
-      </Center>
+      {!isBurgerMenuOn && (
+        <Center>
+          <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+        </Center>
+      )}
     </Box>
   );
 }
