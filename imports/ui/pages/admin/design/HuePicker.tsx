@@ -50,7 +50,7 @@ export default function HuePicker() {
     <>
       <MixDemo />
 
-      <BoxWiz title="Select Main Color">
+      <BoxWiz title={<Trans i18nKey="admin:design.wizard.mainColor" />}>
         <Flex gap="12" wrap="wrap">
           <Box flex="2">
             <Box pb="6">
@@ -93,7 +93,7 @@ export default function HuePicker() {
                   size="sm"
                   css={{ backgroundColor: 'transparent', fontWeight: 'bold' }}
                 >
-                  hue: {safeHue}
+                  <Trans i18nKey="admin:design.color.hue" />: {safeHue}
                 </Code>
               </Flex>
             </Center>

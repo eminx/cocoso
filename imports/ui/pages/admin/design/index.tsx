@@ -79,96 +79,115 @@ export default function AdminDesign() {
     () => [
       {
         title: 'Placement',
+        titleKey: 'placement',
         value: currentTheme?.logo?.placement ?? 'center',
         context: 'logoPlacement',
       },
       {
         title: 'Size',
+        titleKey: 'size',
         value: currentTheme?.logo?.size ?? '96px',
         context: 'logoSize',
       },
       {
         title: 'Background Color',
+        titleKey: 'backgroundColor',
         value: currentTheme?.menu?.backgroundColor ?? 'white',
         context: 'menuColors',
       },
       {
         title: 'Text Color',
+        titleKey: 'textColor',
         value: currentTheme?.menu?.color ?? 'default',
         context: 'menuColors',
       },
       {
         title: 'Border Color',
+        titleKey: 'borderColor',
         value: currentTheme?.menu?.borderColor ?? 'default',
         context: 'menuBorder',
       },
       {
         title: 'Border Radius',
+        titleKey: 'borderRadius',
         value: currentTheme?.menu?.borderRadius ?? 'default',
         context: 'menuBorder',
       },
       {
         title: 'Border Style',
+        titleKey: 'borderStyle',
         value: currentTheme?.menu?.borderStyle ?? 'default',
         context: 'menuBorder',
       },
       {
         title: 'Border Width',
+        titleKey: 'borderWidth',
         value: currentTheme?.menu?.borderWidth ?? 'default',
         context: 'menuBorder',
       },
       {
         title: 'Font Family',
+        titleKey: 'fontFamily',
         value: currentTheme?.menu?.fontFamily ?? 'default',
         context: 'menuTypography',
       },
       {
         title: 'Menu Font Size',
+        titleKey: 'menuFontSize',
         value: currentTheme?.menu?.fontSize ?? 'default',
         context: 'menuTypography',
       },
       {
         title: 'Menu Font Style',
+        titleKey: 'menuFontStyle',
         value: currentTheme?.menu?.fontStyle ?? 'default',
         context: 'menuTypography',
       },
       {
         title: 'Menu Font Transform',
+        titleKey: 'menuFontTransform',
         value: currentTheme?.menu?.textTransform ?? 'default',
         context: 'menuTypography',
       },
       {
         title: 'Main Color',
+        titleKey: 'mainColor',
         value: currentTheme?.hue ?? 'default',
         context: 'mainColor',
       },
       {
         title: 'Border Rounding',
+        titleKey: 'borderRounding',
         value: currentTheme?.body?.borderRadius ?? 'default',
         context: 'borderRounding',
       },
       {
         title: 'Background Color',
+        titleKey: 'backgroundColor',
         value: currentTheme?.body?.backgroundColor ?? 'default',
         context: 'background',
       },
       {
         title: 'Background Image',
+        titleKey: 'backgroundImage',
         value: currentTheme?.body?.backgroundImage ?? 'none',
         context: 'background',
       },
       {
         title: 'Background Repeat',
+        titleKey: 'backgroundRepeat',
         value: currentTheme?.body?.backgroundRepeat ?? 'none',
         context: 'background',
       },
       {
         title: 'Titles Font',
+        titleKey: 'titlesFont',
         value: currentTheme?.heading?.fontFamily ?? 'default',
         context: 'bodyTypography',
       },
       {
         title: 'Body Font',
+        titleKey: 'bodyFont',
         value: currentTheme?.body?.fontFamily ?? 'default',
         context: 'bodyTypography',
       },
@@ -247,45 +266,50 @@ export default function AdminDesign() {
     return <Loader />;
   }
 
+  const stepTitle = (context: string) =>
+    `${t('design.title')}: ${t(`design.context.${context}`, {
+      defaultValue: context,
+    })}`;
+
   const wizardSteps = useMemo(
     () => [
       {
-        title: 'Design: ',
+        title: stepTitle('logoPlacement'),
         content: <HeaderLayout onChange={handleStyleChange} />,
         context: 'logoPlacement',
       },
       {
-        title: 'Design: Logo Size',
+        title: stepTitle('logoSize'),
         content: <LogoSize onChange={handleStyleChange} />,
         context: 'logoSize',
       },
       {
-        title: 'Design: Menu Colors',
+        title: stepTitle('menuColors'),
         content: <MenuColors onChange={handleStyleChange} />,
         context: 'menuColors',
       },
       {
-        title: 'Design: Menu Border',
+        title: stepTitle('menuBorder'),
         content: <MenuBorder onChange={handleStyleChange} />,
         context: 'menuBorder',
       },
       {
-        title: 'Design: Menu Typography',
+        title: stepTitle('menuTypography'),
         content: <MenuTypography onChange={handleStyleChange} />,
         context: 'menuTypography',
       },
       {
-        title: 'Design: Main Color',
+        title: stepTitle('mainColor'),
         content: <HuePicker />,
         context: 'mainColor',
       },
       {
-        title: 'Design: Border Radius',
+        title: stepTitle('borderRounding'),
         content: <BorderRadiusSelector onChange={handleStyleChange} />,
         context: 'borderRounding',
       },
       {
-        title: 'Design: Background',
+        title: stepTitle('background'),
         content: (
           <BackgroundHandler
             uploadPing={state.uploadingBackgroundImage}
@@ -305,12 +329,12 @@ export default function AdminDesign() {
         context: 'background',
       },
       {
-        title: 'Design: Typography',
+        title: stepTitle('bodyTypography'),
         content: <FontSelector onChange={handleStyleChange} />,
         context: 'bodyTypography',
       },
     ],
-    []
+    [t]
   );
 
   return (
@@ -320,12 +344,14 @@ export default function AdminDesign() {
           size="lg"
           onClick={() => setQueryParams({ wizard: true, step: 0 })}
         >
-          Start the Wizard
+          <Trans i18nKey="admin:design.startWizard" />
         </Button>
       </Center>
       <Flex direction="column" mt="4">
         <Boxling mb="8">
-          <Heading size="sm">Theme Details</Heading>
+          <Heading size="sm">
+            <Trans i18nKey="admin:design.themeDetails" />
+          </Heading>
           <Flex direction="column">
             {styleData.map((style, index) => {
               const isFirstOfContext =
@@ -367,11 +393,18 @@ export default function AdminDesign() {
                           });
                         }}
                       >
-                        Edit
+                        <Trans i18nKey="common:actions.update" />
                       </Button>
                     </Flex>
                   )}
-                  <StyleCell title={style.title} value={style.value} />
+                  <StyleCell
+                    title={
+                      t(`design.styleFields.${style.titleKey}`, {
+                        defaultValue: style.title,
+                      }) as string
+                    }
+                    value={style.value}
+                  />
                 </Fragment>
               );
             })}

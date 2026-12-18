@@ -27,10 +27,12 @@ export function FontSelector({ onChange }: SelectorProps) {
   return (
     <>
       <FontsDemo />
-      <BoxWiz title="Compose General Typography">
+      <BoxWiz title={<Trans i18nKey="admin:design.wizard.generalTypography" />}>
         <Flex wrap="wrap" gap="12">
           <Flex align="center" direction="column">
-            <Text>Title Font:</Text>
+            <Text>
+              <Trans i18nKey="admin:design.fonts.heading.title" />:
+            </Text>
             <Menu
               buttonLabel={
                 fontOptions.find((option) => headingFont === option.value)
@@ -46,7 +48,9 @@ export function FontSelector({ onChange }: SelectorProps) {
           </Flex>
 
           <Flex align="center" direction="column">
-            <Text>Body Font:</Text>
+            <Text>
+              <Trans i18nKey="admin:design.fonts.body.title" />:
+            </Text>
 
             <Menu
               buttonLabel={
@@ -77,9 +81,11 @@ export function BorderRadiusSelector({ onChange }: SelectorProps) {
   return (
     <>
       <BorderRadiusDemo />
-      <BoxWiz title="Rounding of Borders">
+      <BoxWiz title={<Trans i18nKey="admin:design.wizard.borderRounding" />}>
         <Flex align="center" direction="column">
-          <Text>Border Radius:</Text>
+          <Text>
+            <Trans i18nKey="admin:design.border.radius" />:
+          </Text>
           <Menu
             buttonLabel={
               <Trans

@@ -25,7 +25,7 @@ function LiveDemoText() {
   return (
     <Box css={demoTextStyles} px="1.5" py="0.5">
       <Text color="purple" fontWeight="bold" size="sm">
-        LIVE DEMO
+        <Trans i18nKey="admin:design.liveDemo" />
       </Text>
     </Box>
   );

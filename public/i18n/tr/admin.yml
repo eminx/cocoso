@@ -293,6 +293,10 @@ composable:
 design:
   title: Tasarım
   description: Web sitenin görünümünü istediğin şekilde özelleştirmek için tema ve menüyü tercihlerine göre ayarla
+  logoHeight: Yükseklik
+  startWizard: Sihirbazı başlat
+  themeDetails: Tema ayrıntıları
+  liveDemo: CANLI DEMO
   context:
     logoPlacement: Logo yerleşimi
     logoSize: Logo boyutu
@@ -303,6 +307,37 @@ design:
     borderRounding: Kenarlık yuvarlaklığı
     background: Arka plan
     bodyTypography: İçerik tipografisi
+  styleFields:
+    placement: Yerleşim
+    size: Boyut
+    backgroundColor: Arka plan rengi
+    textColor: Metin rengi
+    borderColor: Kenarlık rengi
+    borderRadius: Kenarlık yuvarlaklığı
+    borderStyle: Kenarlık stili
+    borderWidth: Kenarlık kalınlığı
+    fontFamily: Yazı tipi ailesi
+    menuFontSize: Menü yazı boyutu
+    menuFontStyle: Menü yazı stili
+    menuFontTransform: Menü metin dönüşümü
+    mainColor: Ana renk
+    borderRounding: Kenarlık yuvarlaklığı
+    backgroundImage: Arka plan görseli
+    backgroundRepeat: Arka plan tekrarı
+    titlesFont: Başlık yazı tipi
+    bodyFont: Gövde yazı tipi
+  header:
+    logoMenuPosition: Logo-menü konumu
+    center: İkisi ortalanmış, logo üstte
+    left: Logo solda, menü sağda
+    right: Logo sağda, menü solda
+  wizard:
+    menuColors: Menü renklerini seç
+    menuBorder: Menü kenarlık stilini oluştur
+    menuTypography: Menü tipografisini oluştur
+    generalTypography: Genel tipografiyi oluştur
+    mainColor: Ana rengi seç
+    borderRounding: Kenarlık yuvarlaklığı
   tabs:
     theme: 'Tema'
     menu: 'Menü'
@@ -352,6 +387,8 @@ design:
     border: Kenarlık
     background: Arka plan rengi
     demo: 'Önizleme'
+    transparent: Şeffaf
+    noBorder: Kenarlık yok
   color:
     colors: Renkler
     text: Metin rengi
@@ -359,11 +396,16 @@ design:
     pick: 'Renk seç'
     select: 'Paletten istediğin rengi seç'
     revert: Varsayılana Dön
+    hue: Ton
     info: Topluluk web siteniz için istediğiniz rengi seçmek üzere kaydırıcıyı ayarla. Seçilen renk tonunun açık ve koyu varyasyonları, tüm kullanıcı arayüzünün farklı bölümlerinde kullanılacaktır.
     alert1: Artık sitede dolaşabilir ve bu rengi test edebilir, ardından buraya geri dönüp beğenirseniz onaylayabilirsiniz.
     alert2: Sayfayı yenilerseniz veya pencereyi/sekmeyi kapatırsanız, orijinal renge geri döner.
   text:
     title: Metin
+    font: Yazı tipi
+    style: Stil
+    size: Yazı boyutu
+    transform: Dönüşüm
     fontStyle: Yazı tipi
     fontSizeOptions:
       smallest: En küçük
@@ -386,13 +428,16 @@ design:
     success: Tema başarıyla kaydedildi!
     error: Tema kaydedilemedi
   fonts:
+    heading:
+      title: Başlık yazı tipi
     body:
       title: 'Fontlar'
       select: 'Font seç'
 
 messages:
-  upload: Lütfen görünmesini istediğin boyutta bir imaj seç ve boyutunun 400kb'tan küçük olduğundan emin ol
-  imageTooLarge: 'İmaj çok büyük. Lütfen 400 KB tan küçük bir imaj seçin'
+  upload:
+    helper: Lütfen görünmesini istediğin boyutta bir imaj seç ve boyutunun 400kb'tan küçük olduğundan emin ol
+    imageTooLarge: 'İmaj çok büyük. Lütfen 400 KB tan küçük bir imaj seçin'
 
 platform:
   main:

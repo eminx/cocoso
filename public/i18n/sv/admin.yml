@@ -293,6 +293,10 @@ composable:
 design:
   title: Design
   description: Anpassa din webbplats utseende genom att justera temat och menyn för att passa dina behov
+  logoHeight: Höjd
+  startWizard: Starta guiden
+  themeDetails: Temadetaljer
+  liveDemo: LIVE DEMO
   context:
     logoPlacement: Logotypplacering
     logoSize: Logotypstorlek
@@ -303,6 +307,37 @@ design:
     borderRounding: Kantrundning
     background: Bakgrund
     bodyTypography: Innehållstypografi
+  styleFields:
+    placement: Placering
+    size: Storlek
+    backgroundColor: Bakgrundsfärg
+    textColor: Textfärg
+    borderColor: Kantlinjefärg
+    borderRadius: Kantlinjeradius
+    borderStyle: Kantlinjestil
+    borderWidth: Kantlinjebredd
+    fontFamily: Typsnittsfamilj
+    menuFontSize: Menyns textstorlek
+    menuFontStyle: Menyns textstil
+    menuFontTransform: Menyns texttransform
+    mainColor: Huvudfärg
+    borderRounding: Kantrundning
+    backgroundImage: Bakgrundsbild
+    backgroundRepeat: Upprepa bakgrund
+    titlesFont: Rubriktypsnitt
+    bodyFont: Brödtexttypsnitt
+  header:
+    logoMenuPosition: Logotyp-menyp position
+    center: Båda centrerade, logotyp ovan
+    left: Logotyp vänster, meny höger
+    right: Logotyp höger, meny vänster
+  wizard:
+    menuColors: Välj menyfärger
+    menuBorder: Anpassa menyns kantlinjestil
+    menuTypography: Anpassa menyns typografi
+    generalTypography: Anpassa allmän typografi
+    mainColor: Välj huvudfärg
+    borderRounding: Rundning av kantlinjer
   tabs:
     theme: Tema
     menu: Meny
@@ -352,6 +387,8 @@ design:
     border: Kantlinje
     background: Bakgrundsfärg
     demo: Demo
+    transparent: Transparent
+    noBorder: Ingen kantlinje
   color:
     colors: Färger
     text: Textfärg
@@ -359,11 +396,16 @@ design:
     pick: Välj färg
     select: Välj önskad färg från paletten
     revert: Återställ
+    hue: Nyans
     info: Justera reglaget för att välja önskad färg för din communitys webbplats. De ljusa och mörka variationerna av den valda färgnyansen kommer att användas i olika delar av hela användargränssnittet.
     alert1: Nu kan du surfa runt på sidan och testa den här färgen, och sedan komma tillbaka hit och bekräfta om du gillar den.
     alert2: Om du uppdaterar sidan eller stänger fönstret/fliken kommer den att återgå till den ursprungliga färgen.
   text:
     title: Text
+    font: Typsnitt
+    style: Stil
+    size: Textstorlek
+    transform: Transformering
     fontStyle: Typsnitt
     fontSizeOptions:
       smallest: Minsta
@@ -386,6 +428,8 @@ design:
     success: Tema har sparats!
     error: Tema kunde inte sparas
   fonts:
+    heading:
+      title: Rubriktypsnitt
     body:
       title: Typsnitt
       select: Välj typsnitt

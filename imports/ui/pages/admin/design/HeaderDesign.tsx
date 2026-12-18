@@ -45,7 +45,7 @@ export function HeaderLayout({ onChange }: HeaderDesignProps) {
   return (
     <>
       <HeaderDemo />
-      <BoxWiz title="Logo-Menu Position">
+      <BoxWiz title={<Trans i18nKey="admin:design.header.logoMenuPosition" />}>
         <RadioGroup
           options={layoutOptions}
           value={theme?.logo?.placement ?? 'center'}
@@ -75,7 +75,16 @@ export function LogoSize({ onChange }: LogoSizeProps) {
   return (
     <>
       <HeaderDemo />
-      <BoxWiz title="Logo Size">
+      <BoxWiz title={<Trans i18nKey="admin:design.context.logoSize" />}>
+        <Text
+          css={{
+            display: 'block',
+            fontFamily: 'monospace',
+            marginBottom: '0.5rem',
+          }}
+        >
+          <Trans i18nKey="admin:design.logoHeight" />: {value || '96'}px
+        </Text>
         <Input
           type="range"
           min="80"
@@ -128,17 +137,19 @@ export function MenuColors({ onChange }: GenericMenuProps) {
     <>
       <HeaderDemo />
 
-      <BoxWiz title="Choose Menu Colors">
+      <BoxWiz title={<Trans i18nKey="admin:design.wizard.menuColors" />}>
         <Flex gap="8">
           <Flex align="center" direction="column">
-            <Text>Background Color</Text>
+            <Text>
+              <Trans i18nKey="admin:design.menu.background" />
+            </Text>
             <Checkbox
               id="menu-bg-color-check"
               checked={transparentBg}
               onChange={handleBgChange}
             >
               <Text color="gray.600" size="sm">
-                Transparent
+                <Trans i18nKey="admin:design.menu.transparent" />
               </Text>
             </Checkbox>
             {!transparentBg && (
@@ -162,7 +173,9 @@ export function MenuColors({ onChange }: GenericMenuProps) {
           </Flex>
 
           <Flex align="center" direction="column">
-            <Text>Text Color</Text>
+            <Text>
+              <Trans i18nKey="admin:design.menu.color" />
+            </Text>
             <Box style={{ visibility: 'hidden' }}>
               <Checkbox id="menu-bg-color-check-hide" />
             </Box>
@@ -231,21 +244,25 @@ export function MenuBorder({ onChange }: GenericMenuProps) {
     <>
       <HeaderDemo />
 
-      <BoxWiz title="Compose the Menu Border Style">
+      <BoxWiz title={<Trans i18nKey="admin:design.wizard.menuBorder" />}>
         <Center mb="6">
           <Checkbox
             id="menu-border-check"
             checked={noBorder}
             onChange={handleBorderChange}
           >
-            <Text>No Border</Text>
+            <Text>
+              <Trans i18nKey="admin:design.menu.noBorder" />
+            </Text>
           </Checkbox>
         </Center>
 
         {(!noBorder || !bgTransparent) && (
           <Center mb="6">
             <Flex align="center">
-              <Text>Border Radius:</Text>
+              <Text>
+                <Trans i18nKey="admin:design.border.radius" />:
+              </Text>
               <Menu
                 buttonLabel={
                   <Trans
@@ -270,7 +287,9 @@ export function MenuBorder({ onChange }: GenericMenuProps) {
         {!noBorder && (
           <Flex justify="center" gap="10" wrap="wrap">
             <Flex align="center" direction="column">
-              <Text>Border Color:</Text>
+              <Text>
+                <Trans i18nKey="admin:design.border.color" />:
+              </Text>
               <GenericColorPicker
                 color={borderColor}
                 onChange={(selectedOption) =>
@@ -284,7 +303,9 @@ export function MenuBorder({ onChange }: GenericMenuProps) {
               />
             </Flex>
             <Flex align="center" direction="column">
-              <Text>Border Style:</Text>
+              <Text>
+                <Trans i18nKey="admin:design.border.style" />:
+              </Text>
               <Menu
                 buttonLabel={
                   <Trans
@@ -304,7 +325,9 @@ export function MenuBorder({ onChange }: GenericMenuProps) {
               </Menu>
             </Flex>
             <Flex align="center" direction="column">
-              <Text>Border Width:</Text>
+              <Text>
+                <Trans i18nKey="admin:design.border.width" />:
+              </Text>
               <Menu
                 buttonLabel={
                   <Trans
@@ -350,10 +373,12 @@ export function MenuTypography({ onChange }: GenericMenuProps) {
     <>
       <HeaderDemo />
 
-      <BoxWiz title="Compose the Menu Typography">
+      <BoxWiz title={<Trans i18nKey="admin:design.wizard.menuTypography" />}>
         <Flex justify="center" gap="10" wrap="wrap">
           <Flex align="center" direction="column">
-            <Text>Font:</Text>
+            <Text>
+              <Trans i18nKey="admin:design.text.font" />:
+            </Text>
             <Menu
               buttonLabel={
                 fontOptions.find((option) => fontFamily === option.value)
@@ -369,7 +394,9 @@ export function MenuTypography({ onChange }: GenericMenuProps) {
           </Flex>
 
           <Flex align="center" direction="column">
-            <Text>Style:</Text>
+            <Text>
+              <Trans i18nKey="admin:design.text.style" />:
+            </Text>
             <Menu
               buttonLabel={
                 <Trans
@@ -390,7 +417,9 @@ export function MenuTypography({ onChange }: GenericMenuProps) {
           </Flex>
 
           <Flex align="center" direction="column">
-            <Text>Font Size:</Text>
+            <Text>
+              <Trans i18nKey="admin:design.text.size" />:
+            </Text>
             <Menu
               buttonLabel={
                 <Trans
@@ -411,7 +440,9 @@ export function MenuTypography({ onChange }: GenericMenuProps) {
           </Flex>
 
           <Flex align="center" direction="column">
-            <Text>Transform:</Text>
+            <Text>
+              <Trans i18nKey="admin:design.text.transform" />:
+            </Text>
             <Menu
               buttonLabel={
                 <Trans
