@@ -35,6 +35,7 @@ actions:
   start: Start using
   finish: Finish
   saveAndClose: Save & Close
+  saveAndFinish: Save & Finish
   closeWithoutSaving: Close without Saving
 
 # ACTION PAGE TITLES

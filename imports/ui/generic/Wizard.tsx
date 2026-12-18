@@ -83,7 +83,13 @@ export default function Wizard({
     <>
       <Modal
         confirmText={
-          <Trans i18nKey="common:actions.saveAndClose">Save &amp; Close</Trans>
+          <Trans
+            i18nKey={`common:actions.${
+              lastStep ? 'saveAndFinish' : 'saveAndClose'
+            }`}
+          >
+            {lastStep ? 'Save & Finish' : 'Save & Close'}
+          </Trans>
         }
         cancelText={
           <Trans i18nKey="common:actions.closeWithoutSaving">

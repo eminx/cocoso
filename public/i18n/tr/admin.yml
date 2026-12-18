@@ -425,7 +425,7 @@ design:
       lowercase: Hepsi küçük harf
       capitalize: 'İlk harf büyük'
   message:
-    success: Tema başarıyla kaydedildi!
+    success: Tasarım ayarları başarıyla kaydedildi
     error: Tema kaydedilemedi
   fonts:
     heading:

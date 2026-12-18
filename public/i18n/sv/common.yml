@@ -35,6 +35,7 @@ actions:
   start: Börja användning
   finish: Avsluta
   saveAndClose: Spara och stäng
+  saveAndFinish: Spara och slutför
   closeWithoutSaving: Stäng utan att spara
 
 # ACTION PAGE TITLES

@@ -425,7 +425,7 @@ design:
       lowercase: Nedslagning
       capitalize: Kapitalisering
   message:
-    success: Tema har sparats!
+    success: Designinställningarna har sparats
     error: Tema kunde inte sparas
   fonts:
     heading:

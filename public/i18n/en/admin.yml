@@ -435,7 +435,7 @@ design:
       lowercase: Lowercase
       capitalize: Capitalize
   message:
-    success: Theme successfully saved!
+    success: Design settings are successfully saved
     error: Failed to save theme
   fonts:
     heading:

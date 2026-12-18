@@ -250,7 +250,7 @@ export default function AdminDesign() {
     try {
       await call('updateHostTheme', newTheme);
       setCurrentHost(await call('getCurrentHost'));
-      message.success(<Trans i18nKey="common:message.success.update" />);
+      message.success(<Trans i18nKey="admin:design.message.success" />);
     } catch (error) {
       message.error(error.error || error.reason);
     } finally {

@@ -35,6 +35,7 @@ actions:
   start: Kullanıma başla
   finish: Bitir
   saveAndClose: Kaydet ve kapat
+  saveAndFinish: Kaydet ve bitir
   closeWithoutSaving: Kaydetmeden kapat
 
 # ACTION PAGE TITLES
