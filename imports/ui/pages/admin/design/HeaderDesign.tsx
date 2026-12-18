@@ -87,8 +87,8 @@ export function LogoSize({ onChange }: LogoSizeProps) {
         </Text>
         <Input
           type="range"
-          min="80"
-          max="150"
+          min="72"
+          max="180"
           value={value || '96'}
           onChange={(e) => handleSizeChange(e.target.value)}
         />

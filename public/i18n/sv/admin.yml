@@ -309,22 +309,23 @@ design:
     bodyTypography: Innehållstypografi
   styleFields:
     placement: Placering
-    size: Storlek
+    size: Höjd
     backgroundColor: Bakgrundsfärg
     textColor: Textfärg
-    borderColor: Kantlinjefärg
-    borderRadius: Kantlinjeradius
-    borderStyle: Kantlinjestil
-    borderWidth: Kantlinjebredd
+    borderColor: Färg
+    borderRadius: Radie
+    borderStyle: Stil
+    borderWidth: Bredd
     fontFamily: Typsnittsfamilj
-    menuFontSize: Menyns textstorlek
-    menuFontStyle: Menyns textstil
-    menuFontTransform: Menyns texttransform
-    mainColor: Huvudfärg
-    borderRounding: Kantrundning
-    backgroundImage: Bakgrundsbild
-    backgroundRepeat: Upprepa bakgrund
-    titlesFont: Rubriktypsnitt
+    menuFontSize: Textstorlek
+    menuFontStyle: Textstil
+    menuFontTransform: Texttransform
+    mainColor: Nyans
+    borderRounding: Radie
+    bodyBackgroundColor: Färg
+    backgroundImage: Bild
+    backgroundRepeat: Upprepning
+    titlesFont: Rubrikers typsnittsfamilj
     bodyFont: Brödtexttypsnitt
   header:
     logoMenuPosition: Logotyp-menyp position

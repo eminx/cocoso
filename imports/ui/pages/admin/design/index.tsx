@@ -29,7 +29,18 @@ import {
 } from './HeaderDesign';
 import HuePicker from './HuePicker';
 import { BorderRadiusSelector, FontSelector } from './Selectors';
-import { themeOptions, getCustomTheme, getGrayTheme } from './styleOptions';
+import {
+  borderRadiusOptions,
+  borderStyleOptions,
+  borderWidthOptions,
+  fontOptions,
+  fontSizeOptions,
+  fontStyleOptions,
+  getCustomTheme,
+  getGrayTheme,
+  textTransformOptions,
+  themeOptions,
+} from './styleOptions';
 
 function StyleCell({ title, value }: { title: string; value: string }) {
   return (
@@ -75,18 +86,41 @@ export default function AdminDesign() {
 
   const currentTheme = currentHost?.theme;
 
-  const styleData = useMemo(
-    () => [
+  const getTranslatedOptionLabel = (
+    options: { label: string; value: string }[],
+    value: string | undefined,
+    translationKey: string,
+    keyField: 'label' | 'value' = 'label'
+  ) => {
+    const option = options.find((item) => item.value === value);
+    if (!option) {
+      return value ?? 'default';
+    }
+    const key = keyField === 'value' ? option.value : option.label;
+    return t(`design.${translationKey}.${key}`, {
+      defaultValue: option.label,
+    });
+  };
+
+  const getFontLabel = (fontFamily: string | undefined) =>
+    fontOptions.find((option) => option.value === fontFamily)?.label ||
+    fontFamily ||
+    'Raleway';
+
+  const styleData = useMemo(() => {
+    const placement = currentTheme?.logo?.placement ?? 'center';
+
+    return [
       {
         title: 'Placement',
         titleKey: 'placement',
-        value: currentTheme?.logo?.placement ?? 'center',
+        value: t(`design.header.${placement}`, { defaultValue: placement }),
         context: 'logoPlacement',
       },
       {
-        title: 'Size',
+        title: 'Height',
         titleKey: 'size',
-        value: currentTheme?.logo?.size ?? '96px',
+        value: `${currentTheme?.logo?.height ?? '96'}px`,
         context: 'logoSize',
       },
       {
@@ -102,98 +136,128 @@ export default function AdminDesign() {
         context: 'menuColors',
       },
       {
-        title: 'Border Color',
+        title: 'Color',
         titleKey: 'borderColor',
         value: currentTheme?.menu?.borderColor ?? 'default',
         context: 'menuBorder',
       },
       {
-        title: 'Border Radius',
+        title: 'Radius',
         titleKey: 'borderRadius',
-        value: currentTheme?.menu?.borderRadius ?? 'default',
+        value: getTranslatedOptionLabel(
+          borderRadiusOptions,
+          currentTheme?.menu?.borderRadius,
+          'border.radiusOptions'
+        ),
         context: 'menuBorder',
       },
       {
-        title: 'Border Style',
+        title: 'Style',
         titleKey: 'borderStyle',
-        value: currentTheme?.menu?.borderStyle ?? 'default',
+        value: getTranslatedOptionLabel(
+          borderStyleOptions,
+          currentTheme?.menu?.borderStyle,
+          'border.styleOptions',
+          'value'
+        ),
         context: 'menuBorder',
       },
       {
-        title: 'Border Width',
+        title: 'Width',
         titleKey: 'borderWidth',
-        value: currentTheme?.menu?.borderWidth ?? 'default',
+        value: getTranslatedOptionLabel(
+          borderWidthOptions,
+          currentTheme?.menu?.borderWidth,
+          'border.widthOptions'
+        ),
         context: 'menuBorder',
       },
       {
         title: 'Font Family',
         titleKey: 'fontFamily',
-        value: currentTheme?.menu?.fontFamily ?? 'default',
+        value: getFontLabel(currentTheme?.menu?.fontFamily),
         context: 'menuTypography',
       },
       {
-        title: 'Menu Font Size',
+        title: 'Font Size',
         titleKey: 'menuFontSize',
-        value: currentTheme?.menu?.fontSize ?? 'default',
+        value: getTranslatedOptionLabel(
+          fontSizeOptions,
+          currentTheme?.menu?.fontSize,
+          'text.fontSizeOptions'
+        ),
         context: 'menuTypography',
       },
       {
-        title: 'Menu Font Style',
+        title: 'Font Style',
         titleKey: 'menuFontStyle',
-        value: currentTheme?.menu?.fontStyle ?? 'default',
+        value: getTranslatedOptionLabel(
+          fontStyleOptions,
+          currentTheme?.menu?.fontStyle,
+          'text.fontStyleOptions',
+          'value'
+        ),
         context: 'menuTypography',
       },
       {
-        title: 'Menu Font Transform',
+        title: 'Font Transform',
         titleKey: 'menuFontTransform',
-        value: currentTheme?.menu?.textTransform ?? 'default',
+        value: getTranslatedOptionLabel(
+          textTransformOptions,
+          currentTheme?.menu?.textTransform,
+          'text.textTransformOptions',
+          'value'
+        ),
         context: 'menuTypography',
       },
       {
-        title: 'Main Color',
+        title: 'Hue',
         titleKey: 'mainColor',
         value: currentTheme?.hue ?? 'default',
         context: 'mainColor',
       },
       {
-        title: 'Border Rounding',
+        title: 'Radius',
         titleKey: 'borderRounding',
-        value: currentTheme?.body?.borderRadius ?? 'default',
+        value: getTranslatedOptionLabel(
+          borderRadiusOptions,
+          currentTheme?.body?.borderRadius,
+          'border.radiusOptions'
+        ),
         context: 'borderRounding',
       },
       {
-        title: 'Background Color',
-        titleKey: 'backgroundColor',
+        title: 'Color',
+        titleKey: 'bodyBackgroundColor',
         value: currentTheme?.body?.backgroundColor ?? 'default',
         context: 'background',
       },
       {
-        title: 'Background Image',
+        title: 'Image',
         titleKey: 'backgroundImage',
         value: currentTheme?.body?.backgroundImage ?? 'none',
         context: 'background',
       },
       {
-        title: 'Background Repeat',
+        title: 'Repeat',
         titleKey: 'backgroundRepeat',
         value: currentTheme?.body?.backgroundRepeat ?? 'none',
         context: 'background',
       },
       {
-        title: 'Titles Font',
+        title: 'Titles Font Family',
         titleKey: 'titlesFont',
-        value: currentTheme?.heading?.fontFamily ?? 'default',
+        value: getFontLabel(currentTheme?.heading?.fontFamily),
         context: 'bodyTypography',
       },
       {
         title: 'Body Font',
         titleKey: 'bodyFont',
-        value: currentTheme?.body?.fontFamily ?? 'default',
+        value: getFontLabel(currentTheme?.body?.fontFamily),
         context: 'bodyTypography',
       },
-    ],
-    [currentTheme]
-  );
+    ];
+  }, [currentTheme, t]);
 
   const handleThemeChange = (selectedValue: string) => {
     const newTheme =

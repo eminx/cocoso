@@ -309,22 +309,23 @@ design:
     bodyTypography: İçerik tipografisi
   styleFields:
     placement: Yerleşim
-    size: Boyut
+    size: Yükseklik
     backgroundColor: Arka plan rengi
     textColor: Metin rengi
-    borderColor: Kenarlık rengi
-    borderRadius: Kenarlık yuvarlaklığı
-    borderStyle: Kenarlık stili
-    borderWidth: Kenarlık kalınlığı
+    borderColor: Renk
+    borderRadius: Yuvarlaklık
+    borderStyle: Stil
+    borderWidth: Kalınlık
     fontFamily: Yazı tipi ailesi
-    menuFontSize: Menü yazı boyutu
-    menuFontStyle: Menü yazı stili
-    menuFontTransform: Menü metin dönüşümü
-    mainColor: Ana renk
-    borderRounding: Kenarlık yuvarlaklığı
-    backgroundImage: Arka plan görseli
-    backgroundRepeat: Arka plan tekrarı
-    titlesFont: Başlık yazı tipi
+    menuFontSize: Yazı boyutu
+    menuFontStyle: Yazı stili
+    menuFontTransform: Metin dönüşümü
+    mainColor: Ton
+    borderRounding: Yuvarlaklık
+    bodyBackgroundColor: Renk
+    backgroundImage: Görsel
+    backgroundRepeat: Tekrar
+    titlesFont: Başlık yazı tipi ailesi
     bodyFont: Gövde yazı tipi
   header:
     logoMenuPosition: Logo-menü konumu

@@ -79,7 +79,7 @@ Hosts.schema = new SimpleSchema({
     defaultValue: 'all',
   },
 
-  tagline: { type: String, optional: true, min: 3, max: 100 },
+  tagline: { type: String, optional: true, min: 3, max: 48 },
   taglineActive: { type: Boolean, optional: true, defaultValue: false },
 
   theme: { type: Object, optional: true },

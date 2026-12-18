@@ -319,22 +319,23 @@ design:
     bodyTypography: Body Typography
   styleFields:
     placement: Placement
-    size: Size
+    size: Height
     backgroundColor: Background Color
     textColor: Text Color
-    borderColor: Border Color
-    borderRadius: Border Radius
-    borderStyle: Border Style
-    borderWidth: Border Width
+    borderColor: Color
+    borderRadius: Radius
+    borderStyle: Style
+    borderWidth: Width
     fontFamily: Font Family
-    menuFontSize: Menu Font Size
-    menuFontStyle: Menu Font Style
-    menuFontTransform: Menu Font Transform
-    mainColor: Main Color
-    borderRounding: Border Rounding
-    backgroundImage: Background Image
-    backgroundRepeat: Background Repeat
-    titlesFont: Titles Font
+    menuFontSize: Font Size
+    menuFontStyle: Font Style
+    menuFontTransform: Font Transform
+    mainColor: Hue
+    borderRounding: Radius
+    bodyBackgroundColor: Color
+    backgroundImage: Image
+    backgroundRepeat: Repeat
+    titlesFont: Titles Font Family
     bodyFont: Body Font
   header:
     logoMenuPosition: Logo-Menu Position

@@ -166,7 +166,7 @@ export default function AdminSettingsLogo() {
             <Input
               id="tagline"
               disabled={!taglineActive}
-              maxLength={100}
+              maxLength={48}
               placeholder={t('logo.tagline.placeholder') as string}
               value={tagline}
               onChange={(event) => setTagline(event.target.value)}
