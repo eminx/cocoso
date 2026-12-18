@@ -35,6 +35,7 @@ export default function TopBarHandler({
   const { isBurgerMenuOnDesktop, isBurgerMenuOnMobile } =
     currentHost?.settings ?? {};
 
+  const logoCentered = currentHost?.theme?.logo?.placement === 'center';
   const isBurgerMenuOn = isDesktop
     ? isBurgerMenuOnDesktop
     : isBurgerMenuOnMobile;
@@ -50,7 +51,7 @@ export default function TopBarHandler({
           </Box>
           <Flex p="1" pointerEvents="all">
             <UserPopup isOpen={isOpen} setIsOpen={setIsOpen} />
-            {isBurgerMenuOn && <MenuDrawer />}
+            {logoCentered && isBurgerMenuOn && <MenuDrawer />}
           </Flex>
         </Flex>
       </Fade>
