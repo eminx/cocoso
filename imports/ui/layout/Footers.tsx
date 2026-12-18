@@ -88,53 +88,52 @@ export function Footer({ currentHost }: FooterProps) {
         </Flex>
       </Center>
 
-      {!currentHost.isPortalHost && (
-        <Center pt="2">
-          <Flex
-            direction="column"
-            justify="center"
-            css={{
-              textAlign: 'center',
-            }}
-          >
-            <Center>
-              <Heading size="md">{settings.name}</Heading>
-            </Center>
-            <Center>
-              {settings.footer ? (
-                <Box
-                  className="text-content dark"
-                  mt="4"
-                  w="100%"
-                  css={{
-                    fontSize: '85%',
-                    textAlign: 'center',
-                    maxWidth: '480px',
-                  }}
-                >
-                  {HTMLReactParser(DOMPurify.sanitize(settings.footer))}
-                </Box>
-              ) : (
-                <OldFooter host={currentHost.host} settings={settings} />
-              )}
-            </Center>
-            {!isFederationFooter && (
-              <>
-                <Center>
-                  <Link to="/terms-&-privacy-policy">
-                    <Text color="blue.100" fontSize="xs">
-                      <Trans i18nKey="common:terms.title">
-                        Terms of Service & Privacy Policy
-                      </Trans>
-                    </Text>
-                  </Link>
-                </Center>
-                <FeedbackForm />
-              </>
+      <Center pt="2">
+        <Flex
+          direction="column"
+          justify="center"
+          css={{
+            textAlign: 'center',
+          }}
+        >
+          <Center>
+            <Heading size="md">{settings.name}</Heading>
+          </Center>
+          <Center>
+            {settings.footer ? (
+              <Box
+                className="text-content dark"
+                mt="4"
+                w="100%"
+                css={{
+                  fontSize: '85%',
+                  textAlign: 'center',
+                  maxWidth: '480px',
+                }}
+              >
+                {HTMLReactParser(DOMPurify.sanitize(settings.footer))}
+              </Box>
+            ) : (
+              <OldFooter host={currentHost.host} settings={settings} />
             )}
-          </Flex>
-        </Center>
-      )}
+          </Center>
+          {!isFederationFooter && (
+            <>
+              <Center>
+                <Link to="/terms-&-privacy-policy">
+                  <Text color="blue.100" fontSize="xs">
+                    <Trans i18nKey="common:terms.title">
+                      Terms of Service & Privacy Policy
+                    </Trans>
+                  </Text>
+                </Link>
+              </Center>
+              <FeedbackForm />
+            </>
+          )}
+        </Flex>
+      </Center>
+
       <Center p="4">
         <ChangeLanguageMenu centered />
       </Center>
