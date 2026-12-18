@@ -88,11 +88,13 @@ export const fontOptions = [
 ];
 
 export const fontSizeOptions = [
-  { label: 'smallest', value: '12px' },
+  { label: 'smallest', value: '10px' },
+  { label: 'smaller', value: '12px' },
   { label: 'small', value: '14px' },
   { label: 'medium', value: '16px' },
   { label: 'large', value: '18px' },
-  { label: 'largest', value: '20px' },
+  { label: 'larger', value: '20px' },
+  { label: 'largest', value: '24px' },
 ];
 
 export const fontStyleOptions = [

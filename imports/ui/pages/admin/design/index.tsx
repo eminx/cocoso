@@ -61,42 +61,42 @@ export default function AdminDesign() {
       {
         title: 'Placement',
         value: currentTheme?.logo?.placement ?? 'center',
-        context: 'logo',
+        context: 'logoPlacement',
       },
       {
         title: 'Size',
         value: currentTheme?.logo?.size ?? '96px',
-        context: 'logo',
+        context: 'logoSize',
       },
       {
         title: 'Background Color',
         value: currentTheme?.menu?.backgroundColor ?? 'white',
-        context: 'menuDetails',
+        context: 'menuColors',
       },
       {
         title: 'Text Color',
         value: currentTheme?.menu?.color ?? 'default',
-        context: 'menuDetails',
+        context: 'menuColors',
       },
       {
         title: 'Border Color',
         value: currentTheme?.menu?.borderColor ?? 'default',
-        context: 'menuDetails',
+        context: 'menuBorder',
       },
       {
         title: 'Border Radius',
         value: currentTheme?.menu?.borderRadius ?? 'default',
-        context: 'menuDetails',
+        context: 'menuBorder',
       },
       {
         title: 'Border Style',
         value: currentTheme?.menu?.borderStyle ?? 'default',
-        context: 'menuDetails',
+        context: 'menuBorder',
       },
       {
         title: 'Border Width',
         value: currentTheme?.menu?.borderWidth ?? 'default',
-        context: 'menuDetails',
+        context: 'menuBorder',
       },
       {
         title: 'Font Family',
@@ -121,27 +121,27 @@ export default function AdminDesign() {
       {
         title: 'Main Color',
         value: currentTheme?.hue ?? 'default',
-        context: 'bodyDetails',
+        context: 'mainColor',
       },
       {
         title: 'Border Rounding',
         value: currentTheme?.body?.borderRadius ?? 'default',
-        context: 'bodyDetails',
+        context: 'borderRounding',
       },
       {
         title: 'Background Color',
         value: currentTheme?.body?.backgroundColor ?? 'default',
-        context: 'bodyDetails',
+        context: 'background',
       },
       {
         title: 'Background Image',
         value: currentTheme?.body?.backgroundImage ?? 'none',
-        context: 'bodyDetails',
+        context: 'background',
       },
       {
-        title: 'Background Image',
+        title: 'Background Repeat',
         value: currentTheme?.body?.backgroundRepeat ?? 'none',
-        context: 'bodyDetails',
+        context: 'background',
       },
       {
         title: 'Titles Font',
@@ -229,22 +229,22 @@ export default function AdminDesign() {
       {
         title: 'Design: ',
         content: <HeaderLayout onChange={handleStyleChange} />,
-        context: 'logo',
+        context: 'logoPlacement',
       },
       {
         title: 'Design: Logo Size',
         content: <LogoSize onChange={handleStyleChange} />,
-        context: 'logo',
+        context: 'logoSize',
       },
       {
         title: 'Design: Menu Colors',
         content: <MenuColors onChange={handleStyleChange} />,
-        context: 'menuDetails',
+        context: 'menuColors',
       },
       {
         title: 'Design: Menu Border',
         content: <MenuBorder onChange={handleStyleChange} />,
-        context: 'menuDetails',
+        context: 'menuBorder',
       },
       {
         title: 'Design: Menu Typography',
@@ -254,12 +254,12 @@ export default function AdminDesign() {
       {
         title: 'Design: Main Color',
         content: <HuePicker />,
-        context: 'bodyDetails',
+        context: 'mainColor',
       },
       {
         title: 'Design: Border Radius',
         content: <BorderRadiusSelector onChange={handleStyleChange} />,
-        context: 'bodyDetails',
+        context: 'borderRounding',
       },
       {
         title: 'Design: Background',
@@ -279,7 +279,7 @@ export default function AdminDesign() {
             }
           />
         ),
-        context: 'bodyDetails',
+        context: 'background',
       },
       {
         title: 'Design: Typography',

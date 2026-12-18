@@ -305,7 +305,8 @@ design:
   description: Customize your website's visual appearance by adjusting the theme and menu to match your preferences
   context:
     logo: Logo
-    menuDetails: Menu Details
+    menuColors: Menu Colors
+    menuBorder: Menu Border
     menuTypography: Menu Typography
     bodyDetails: Body Details
     bodyTypography: Body Typography
@@ -373,9 +374,11 @@ design:
     fontStyle: Font Style
     fontSizeOptions:
       smallest: Smallest
+      smaller: Smaller
       small: Small
       medium: Medium
       large: Large
+      larger: Larger
       largest: Largest
     textTransform: Text Transform
     fontStyleOptions:

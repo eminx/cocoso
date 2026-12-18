@@ -295,7 +295,8 @@ design:
   description: Web sitenin görünümünü istediğin şekilde özelleştirmek için tema ve menüyü tercihlerine göre ayarla
   context:
     logo: Logo
-    menuDetails: Menü ayrıntıları
+    menuColors: Menü renkleri
+    menuBorder: Menü kenarlığı
     menuTypography: Menü tipografisi
     bodyDetails: İçerik ayrıntıları
     bodyTypography: İçerik tipografisi
@@ -363,9 +364,11 @@ design:
     fontStyle: Yazı tipi
     fontSizeOptions:
       smallest: En küçük
+      smaller: Daha küçük
       small: Küçük
       medium: Orta
       large: Büyük
+      larger: Daha büyük
       largest: En büyük
     textTransform: 'Metin dönüşümü'
     fontStyleOptions:

@@ -295,7 +295,8 @@ design:
   description: Anpassa din webbplats utseende genom att justera temat och menyn för att passa dina behov
   context:
     logo: Logotyp
-    menuDetails: Menydetaljer
+    menuColors: Menyfärger
+    menuBorder: Menykanter
     menuTypography: Menytypografi
     bodyDetails: Innehållsdetaljer
     bodyTypography: Innehållstypografi
@@ -363,9 +364,11 @@ design:
     fontStyle: Typsnitt
     fontSizeOptions:
       smallest: Minsta
+      smaller: Mindre
       small: Liten
       medium: Medel
       large: Stor
+      larger: Större
       largest: Största
     textTransform: Texttransform
     fontStyleOptions:
