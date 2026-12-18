@@ -81,6 +81,9 @@ const defaultTheme = {
     borderRadius: '0.25rem',
     fontFamily: 'sans-serif',
   },
+  heading: {
+    fontFamily: 'Raleway',
+  },
   menu: {
     backgroundColor: 'var(--cocoso-colors-theme-50)',
     borderColor: 'var(--cocoso-colors-theme-200)',

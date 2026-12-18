@@ -7,7 +7,7 @@ const fancyDateStyle: React.CSSProperties = {
   alignItems: 'flex-end',
   display: 'flex',
   flexDirection: 'column',
-  fontFamily: `'Raleway', sans-serif`,
+  fontFamily: 'var(--cocoso-heading-font-family)',
   flexGrow: '1',
   fontWeight: 'bold',
   justifyContent: 'space-between',

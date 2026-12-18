@@ -189,6 +189,40 @@ Meteor.methods({
     }
   },
 
+  async updateHostTagline({ tagline, taglineActive }) {
+    const user = await Meteor.userAsync();
+    const host = getHost(this);
+    const isAdminUser = await isAdmin(user._id, host);
+
+    if (!user.isSuperAdmin && !isAdminUser) {
+      throw new Meteor.Error('You are not allowed');
+    }
+
+    const trimmedTagline = typeof tagline === 'string' ? tagline.trim() : '';
+    const active = Boolean(taglineActive);
+
+    if ((active || trimmedTagline) && trimmedTagline.length < 3) {
+      throw new Meteor.Error('Tagline must be at least 3 characters');
+    }
+
+    try {
+      const modifier = {
+        $set: {
+          taglineActive: active,
+        },
+      };
+      if (trimmedTagline) {
+        modifier.$set.tagline = trimmedTagline;
+      } else {
+        modifier.$unset = { tagline: '' };
+      }
+
+      await Hosts.updateAsync({ host }, modifier);
+    } catch (error) {
+      throw new Meteor.Error(error);
+    }
+  },
+
   async assignHostLogo(image, imagePng) {
     const host = getHost(this);
     const user = await Meteor.userAsync();
@@ -205,36 +239,6 @@ Meteor.methods({
           $set: {
             logo: image,
             ...(imagePng ? { logoPng: imagePng } : {}),
-          },
-        }
-      );
-    } catch (error) {
-      throw new Meteor.Error(error);
-    }
-  },
-
-  async setMainColor(colorHSL) {
-    const user = await Meteor.userAsync();
-    const host = getHost(this);
-    const currentHost = await Hosts.findOneAsync({ host });
-    const isAdminUser = await isAdmin(user._id, host);
-
-    if (!user.isSuperAdmin && !isAdminUser) {
-      throw new Meteor.Error('You are not allowed');
-    }
-
-    const settings = currentHost.settings;
-    const newSettings = {
-      ...settings,
-      mainColor: colorHSL,
-    };
-
-    try {
-      await Hosts.updateAsync(
-        { host },
-        {
-          $set: {
-            settings: newSettings,
           },
         }
       );

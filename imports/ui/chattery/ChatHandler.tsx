@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { ReactNode, useState } from 'react';
 import { useSubscribe, useTracker } from 'meteor/react-meteor-data';
 import { useTranslation } from 'react-i18next';
 import MessagesSquare from 'lucide-react/dist/esm/icons/messages-square';
@@ -128,7 +128,7 @@ interface ChatButtonProps {
   currentUser: CurrentUser | null;
   item: Item | null;
   notificationCount?: number;
-  title?: string;
+  title?: string | ReactNode;
   withInput: boolean;
 }
 

@@ -49,7 +49,11 @@ function MenuContent({
       align="flex-start"
       direction="column"
       p="2"
-      css={{ ...styles, width: '100%' }}
+      css={{
+        ...styles,
+        fontFamily: 'var(--cocoso-menu-font-family)',
+        width: '100%',
+      }}
     >
       {menuItems.map((item) => {
         const isCurrentPageLabel = isCurrentPage(item);
@@ -71,6 +75,7 @@ function MenuContent({
             key={item.name}
             style={{
               color: styles?.color || 'gray.600',
+              fontFamily: 'var(--cocoso-menu-font-family)',
               fontStyle: styles?.fontStyle || 'normal',
               textShadow: 'none',
               textTransform: styles?.textTransform || 'none',
@@ -82,6 +87,7 @@ function MenuContent({
               <Text
                 css={{
                   color: styles.color,
+                  fontSize: 'var(--cocoso-menu-font-size)',
                   fontStyle: styles.fontStyle,
                   fontWeight: isCurrentPageLabel ? 'bold' : 'normal',
                   textTransform: styles.textTransform,
@@ -181,7 +187,10 @@ export default function MenuDrawer() {
       <Drawer
         id="menu-drawer"
         open={isOpen}
-        styles={{ backgroundColor: 'var(--cocoso-colors-theme-100)' }}
+        styles={{
+          backgroundColor: 'var(--cocoso-colors-theme-100)',
+          fontFamily: 'var(--cocoso-menu-font-family)',
+        }}
         title={tc('menu.label')}
         onClose={onToggle}
       >

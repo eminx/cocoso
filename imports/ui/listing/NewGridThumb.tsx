@@ -172,7 +172,7 @@ function NewGridThumb({
               mb="1"
               mt="2"
               css={{
-                fontFamily: "'Raleway', sans-serif",
+                fontFamily: 'var(--cocoso-theme-heading-font-family)',
                 fontSize: '1.2rem',
                 fontWeight: 'bold',
                 overflowWrap: 'anywhere',

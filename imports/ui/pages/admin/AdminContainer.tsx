@@ -14,6 +14,8 @@ import {
   Flex,
   Heading,
   Grid,
+  SYSTEM_FONT_CLASS,
+  SystemFontProvider,
   Text,
 } from '/imports/ui/core';
 import {
@@ -146,90 +148,104 @@ export default function AdminContainer({ Host }) {
     pathname.split('/')[2] !== 'messages'
   ) {
     return (
-      <Center p="4" h="100vh">
-        <Alert type="error">{tc('message.access.deny')}</Alert>
-      </Center>
+      <SystemFontProvider>
+        <Center className={SYSTEM_FONT_CLASS} p="4" h="100vh">
+          <Alert type="error">{tc('message.access.deny')}</Alert>
+        </Center>
+      </SystemFontProvider>
     );
   }
 
   if (!isDesktop) {
     return (
-      <Box bg="bluegray.100" css={{ minHeight: '100vh' }}>
-        <Drawer
-          id="admin-menu-drawer"
-          open={drawerMenuOpen}
-          noPadding
-          position="left"
-          size="sm"
-          title={t('menulabel')}
-          onClose={() => setDrawerMenuOpen(false)}
+      <SystemFontProvider>
+        <Box
+          className={SYSTEM_FONT_CLASS}
+          bg="bluegray.100"
+          css={{ minHeight: '100vh' }}
         >
-          <AdminMenu routes={routes} onItemClick={handleItemClick} />
-        </Drawer>
-
-        <Box>
-          <Flex
-            align="center"
-            bg="bluegray.50"
-            justify="space-between"
-            w="100%"
+          <Drawer
+            id="admin-menu-drawer"
+            open={drawerMenuOpen}
+            noPadding
+            position="left"
+            size="sm"
+            title={t('menulabel')}
+            onClose={() => setDrawerMenuOpen(false)}
           >
+            <AdminMenu routes={routes} onItemClick={handleItemClick} />
+          </Drawer>
+
+          <Box>
             <Flex
-              {...iconContainerProps}
-              onClick={() => setDrawerMenuOpen(true)}
+              align="center"
+              bg="bluegray.50"
+              justify="space-between"
+              w="100%"
             >
-              <Bolt />
-              <Text fontSize="xs">{t('menu.title')}</Text>
-            </Flex>
-            <Heading
-              color="bluegray.900"
-              size="md"
-              textAlign="center"
-              css={{
-                flexGrow: '1',
-              }}
-            >
-              {isAdmin ? t('panel') : ta('profile.settings')}
-            </Heading>
-
-            <Link to="/">
-              <Flex {...iconContainerProps}>
-                <ArrowLeft />
-                <Text fontSize="xs">{t('admin:site')}</Text>
+              <Flex
+                {...iconContainerProps}
+                onClick={() => setDrawerMenuOpen(true)}
+              >
+                <Bolt />
+                <Text fontSize="xs">{t('menu.title')}</Text>
               </Flex>
-            </Link>
-          </Flex>
+              <Heading
+                color="bluegray.900"
+                size="md"
+                textAlign="center"
+                css={{
+                  flexGrow: '1',
+                }}
+              >
+                {isAdmin ? t('panel') : ta('profile.settings')}
+              </Heading>
 
-          <Box p="6">
-            <AdminHeader currentRoute={currentRoute} />
+              <Link to="/">
+                <Flex {...iconContainerProps}>
+                  <ArrowLeft />
+                  <Text fontSize="xs">{t('admin:site')}</Text>
+                </Flex>
+              </Link>
+            </Flex>
 
-            <Outlet />
+            <Box p="6">
+              <AdminHeader currentRoute={currentRoute} />
+
+              <Outlet />
+            </Box>
           </Box>
         </Box>
-      </Box>
+      </SystemFontProvider>
     );
   }
 
   return (
-    <Box bg="bluegray.100" css={{ minHeight: '100vh' }}>
-      <Grid h="100%" templateColumns="320px 50% 1fr">
-        <Box>
-          <AdminMenu
-            currentHost={currentHost}
-            routes={routes}
-            onItemClick={handleItemClick}
-          />
-        </Box>
+    <SystemFontProvider>
+      <Box
+        className={SYSTEM_FONT_CLASS}
+        bg="bluegray.100"
+        css={{ minHeight: '100vh' }}
+      >
+        <Grid h="100%" templateColumns="320px 50% 1fr">
+          <Box>
+            <AdminMenu
+              currentHost={currentHost}
+              routes={routes}
+              onItemClick={handleItemClick}
+            />
+          </Box>
 
-        <Box p="6">
-          <AdminHeader currentRoute={currentRoute} />
-          <Outlet />
-        </Box>
+          <Box p="6">
+            <AdminHeader currentRoute={currentRoute} />
+            <Outlet />
+          </Box>
 
-        <Box>
-          <FeedbackForm />
-        </Box>
-      </Grid>
-    </Box>
+          <Box>
+            <FeedbackForm />
+          </Box>
+        </Grid>
+      </Box>
+    </SystemFontProvider>
   );
 }

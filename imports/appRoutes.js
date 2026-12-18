@@ -110,9 +110,6 @@ const MenuSettingsOptions = loadable(() =>
   import('/imports/ui/pages/admin/MenuSettingsOptions')
 );
 const AdminDesign = loadable(() => import('/imports/ui/pages/admin/design'));
-const ThemeHandler = loadable(() =>
-  import('/imports/ui/pages/admin/design/ThemeHandler')
-);
 const MenuDesign = loadable(() =>
   import('/imports/ui/pages/admin/design/MenuDesign')
 );
@@ -354,16 +351,6 @@ const getAdminRoutes = (props) => {
         {
           path: 'design',
           element: createRouteElement(AdminDesign, props),
-          children: [
-            {
-              path: 'theme',
-              element: createRouteElement(ThemeHandler, props),
-            },
-            {
-              path: 'navigation',
-              element: createRouteElement(MenuDesign, props),
-            },
-          ],
         },
         {
           path: 'menu',

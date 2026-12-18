@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { useAtomValue } from 'jotai';
 
+import { currentHostAtom, isDesktopAtom } from '/imports/state';
 import { Box, Fade, Flex, Slide } from '/imports/ui/core';
 
 import UserPopup from './UserPopup';
@@ -15,6 +17,8 @@ export default function TopBarHandler({
 }: TopBarHandlerProps) {
   const [scrollTop, setScrollTop] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+  const currentHost = useAtomValue(currentHostAtom);
+  const isDesktop = useAtomValue(isDesktopAtom);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,7 +32,14 @@ export default function TopBarHandler({
     };
   }, []);
 
-  const scrollPing = scrollTop < 100;
+  const { isBurgerMenuOnDesktop, isBurgerMenuOnMobile } =
+    currentHost?.settings ?? {};
+
+  const isBurgerMenuOn = isDesktop
+    ? isBurgerMenuOnDesktop
+    : isBurgerMenuOnMobile;
+
+  const scrollPing = scrollTop < 80;
 
   return (
     <Slide direction="top" ping={slideStart && scrollPing}>
@@ -39,7 +50,7 @@ export default function TopBarHandler({
           </Box>
           <Flex p="1" pointerEvents="all">
             <UserPopup isOpen={isOpen} setIsOpen={setIsOpen} />
-            <MenuDrawer />
+            {isBurgerMenuOn && <MenuDrawer />}
           </Flex>
         </Flex>
       </Fade>

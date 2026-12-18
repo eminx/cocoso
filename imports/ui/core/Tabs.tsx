@@ -1,8 +1,10 @@
 import React, { useId, ReactNode } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 
 import { styled } from '/stitches.config';
-import { Badge, Flex, Text } from '/imports/ui/core';
+import Badge from './Badge';
+import { Flex } from './Box';
+import { Text } from './Text';
 
 // Tab type definition
 export interface TabType {

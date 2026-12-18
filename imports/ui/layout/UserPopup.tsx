@@ -20,6 +20,7 @@ import {
   Flex,
   Link as CLink,
   NotificationBadge,
+  SYSTEM_FONT_CLASS,
   Text,
 } from '/imports/ui/core';
 import { getImageUrl } from '/imports/ui/utils/imageHelper';
@@ -93,6 +94,7 @@ export function UserThumb({ notificationsCounter = 0 }: UserThumbProps) {
 
   return (
     <Flex
+      className={SYSTEM_FONT_CLASS}
       gap="0"
       css={{
         background: 'rgba(255, 252, 250, 0.9)',
@@ -183,6 +185,7 @@ export default function UserPopup({ isOpen }: UserPopupProps) {
       return (
         <Button
           {...linkButtonProps}
+          className={SYSTEM_FONT_CLASS}
           style={{ marginRight: '12px' }}
           onClick={async () => {
             const { startSso } = await import(
@@ -198,7 +201,7 @@ export default function UserPopup({ isOpen }: UserPopupProps) {
 
     return (
       <Link to="/login" style={{ marginRight: '12px' }}>
-        <Button {...linkButtonProps}>
+        <Button {...linkButtonProps} className={SYSTEM_FONT_CLASS}>
           <Trans i18nKey="common:menu.guest.login">Login</Trans>
         </Button>
       </Link>
@@ -235,7 +238,7 @@ export default function UserPopup({ isOpen }: UserPopupProps) {
   const isSuperAdmin = currentUser?.isSuperAdmin;
 
   return (
-    <Box>
+    <Box className={SYSTEM_FONT_CLASS}>
       <Menu
         align="end"
         button={<UserThumb notificationsCounter={notificationsCounter} />}

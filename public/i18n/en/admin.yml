@@ -34,6 +34,15 @@ logo:
   message:
     success: Your logo is successfully set
     fileDropper: Please drop only one file at a time
+  tagline:
+    title: Tagline
+    label: Tagline text
+    placeholder: Short text shown under the logo
+    helper: Maximum 100 characters. Shown under the logo when activated.
+    active: Show tagline under logo
+    message:
+      success: Tagline saved
+      tooShort: Tagline must be at least 3 characters
 
 info:
   label: Organization
@@ -294,6 +303,52 @@ composable:
 design:
   title: Design
   description: Customize your website's visual appearance by adjusting the theme and menu to match your preferences
+  logoHeight: Height
+  startWizard: Start the Wizard
+  themeDetails: Theme Details
+  liveDemo: LIVE DEMO
+  context:
+    logoPlacement: Logo Placement
+    logoSize: Logo Size
+    menuColors: Menu Colors
+    menuBorder: Menu Border
+    menuTypography: Menu Typography
+    mainColor: Main Color
+    borderRounding: Border Rounding
+    background: Background
+    bodyTypography: Body Typography
+  styleFields:
+    placement: Placement
+    size: Height
+    backgroundColor: Background Color
+    textColor: Text Color
+    borderColor: Color
+    borderRadius: Radius
+    borderStyle: Style
+    borderWidth: Width
+    fontFamily: Font Family
+    menuFontSize: Font Size
+    menuFontStyle: Font Style
+    menuFontTransform: Font Transform
+    mainColor: Hue
+    borderRounding: Radius
+    bodyBackgroundColor: Color
+    backgroundImage: Image
+    backgroundRepeat: Repeat
+    titlesFont: Titles Font Family
+    bodyFont: Body Font
+  header:
+    logoMenuPosition: Logo-Menu Position
+    center: Both centered, Logo on top
+    left: Logo left, Menu right
+    right: Logo right, Menu left
+  wizard:
+    menuColors: Choose Menu Colors
+    menuBorder: Compose the Menu Border Style
+    menuTypography: Compose the Menu Typography
+    generalTypography: Compose General Typography
+    mainColor: Select Main Color
+    borderRounding: Rounding of Borders
   tabs:
     theme: Theme
     menu: Menu
@@ -343,6 +398,8 @@ design:
     border: Border
     background: Background Color
     demo: Demo
+    transparent: Transparent
+    noBorder: No Border
   color:
     colors: Colors
     text: Text Color
@@ -350,12 +407,25 @@ design:
     pick: Pick color
     select: Select desired color from palette
     revert: Revert
+    hue: Hue
     info: Adjust the slider to select your desired color for your community website. The light and dark variations of the hue color selected will be used in different parts of the entire user interface.
     alert1: Now you can surf around the site and test this color, and then come back here and confirm if you like it.
     alert2: If you refresh the page or close the window/tab, it will revert to the original color.
   text:
     title: Text
+    font: Font
+    style: Style
+    size: Font Size
+    transform: Transform
     fontStyle: Font Style
+    fontSizeOptions:
+      smallest: Smallest
+      smaller: Smaller
+      small: Small
+      medium: Medium
+      large: Large
+      larger: Larger
+      largest: Largest
     textTransform: Text Transform
     fontStyleOptions:
       normal: Normal
@@ -366,9 +436,11 @@ design:
       lowercase: Lowercase
       capitalize: Capitalize
   message:
-    success: Theme successfully saved!
+    success: Design settings are successfully saved
     error: Failed to save theme
   fonts:
+    heading:
+      title: Title Font
     body:
       title: Body Font
       select: Select Font

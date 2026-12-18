@@ -26,6 +26,11 @@ import NumberInput from './NumberInput';
 import { Radio, RadioGroup } from './RadioButtons';
 import Select from './Select';
 import Spinner from './Spinner';
+import {
+  SYSTEM_FONT_CLASS,
+  SystemFontProvider,
+  useSystemFont,
+} from './SystemFont';
 import Skeleton from './Skeleton';
 import Tabs from './Tabs';
 import Progress from './Progress';
@@ -69,6 +74,9 @@ export {
   Slide,
   Spinner,
   Skeleton,
+  SYSTEM_FONT_CLASS,
+  SystemFontProvider,
+  useSystemFont,
   Progress,
   Tabs,
   Tag,

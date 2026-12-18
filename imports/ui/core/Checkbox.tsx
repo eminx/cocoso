@@ -1,7 +1,7 @@
 import React from 'react';
 import { styled } from '/stitches.config';
 
-import { Flex } from '/imports/ui/core';
+import { Flex } from './Box';
 
 type CheckboxSize = 'sm' | 'md' | 'lg';
 

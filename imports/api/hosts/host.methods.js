@@ -90,6 +90,8 @@ Meteor.methods({
             logo: 1,
             logoLegacy: 1,
             logoPng: 1,
+            tagline: 1,
+            taglineActive: 1,
             settings: 1,
             theme: 1,
           },
@@ -113,6 +115,8 @@ Meteor.methods({
           logo: 1,
           logoLegacy: 1,
           logoPng: 1,
+          tagline: 1,
+          taglineActive: 1,
           settings: 1,
           theme: 1,
         },
@@ -239,27 +243,6 @@ Meteor.methods({
         title: 1,
       }
     );
-  },
-
-  async setHostHue(hue) {
-    check(hue, String);
-    const host = getHost(this);
-    const currentHost = Hosts.findOneAsync({ host });
-    const currentUser = await Meteor.userAsync();
-
-    if (!currentUser || !(await isAdmin(currentUser._id, host))) {
-      throw new Meteor.Error('You are not allowed!');
-    }
-
-    try {
-      await Hosts.updateAsync(currentHost._id, {
-        $set: {
-          'settings.hue': hue,
-        },
-      });
-    } catch (error) {
-      throw new Meteor.Error(error);
-    }
   },
 
   async updateHostTheme(theme) {

@@ -34,6 +34,15 @@ logo:
   message:
     success: Din logotyp har laddats upp
     fileDropper: Släpp en bild åt gången
+  tagline:
+    title: Tagline
+    label: Tagline-text
+    placeholder: Kort text som visas under logotypen
+    helper: Högst 100 tecken. Visas under logotypen när den är aktiverad.
+    active: Visa tagline under logotypen
+    message:
+      success: Tagline sparad
+      tooShort: Tagline måste innehålla minst 3 tecken
 
 info:
   label: Organisation
@@ -284,6 +293,52 @@ composable:
 design:
   title: Design
   description: Anpassa din webbplats utseende genom att justera temat och menyn för att passa dina behov
+  logoHeight: Höjd
+  startWizard: Starta assistenten
+  themeDetails: Temadetaljer
+  liveDemo: LIVE DEMO
+  context:
+    logoPlacement: Logotypplacering
+    logoSize: Logotypstorlek
+    menuColors: Menyfärger
+    menuBorder: Menykanter
+    menuTypography: Menytypografi
+    mainColor: Huvudfärg
+    borderRounding: Kantrundning
+    background: Bakgrund
+    bodyTypography: Innehållstypografi
+  styleFields:
+    placement: Placering
+    size: Höjd
+    backgroundColor: Bakgrundsfärg
+    textColor: Textfärg
+    borderColor: Färg
+    borderRadius: Radie
+    borderStyle: Stil
+    borderWidth: Bredd
+    fontFamily: Typsnittsfamilj
+    menuFontSize: Textstorlek
+    menuFontStyle: Textstil
+    menuFontTransform: Texttransform
+    mainColor: Nyans
+    borderRounding: Radie
+    bodyBackgroundColor: Färg
+    backgroundImage: Bild
+    backgroundRepeat: Upprepning
+    titlesFont: Rubrikers typsnittsfamilj
+    bodyFont: Brödtexttypsnitt
+  header:
+    logoMenuPosition: Logotyp-menyp position
+    center: Båda centrerade, logotyp ovan
+    left: Logotyp vänster, meny höger
+    right: Logotyp höger, meny vänster
+  wizard:
+    menuColors: Välj menyfärger
+    menuBorder: Anpassa menyns kantlinjestil
+    menuTypography: Anpassa menyns typografi
+    generalTypography: Anpassa allmän typografi
+    mainColor: Välj huvudfärg
+    borderRounding: Rundning av kantlinjer
   tabs:
     theme: Tema
     menu: Meny
@@ -333,6 +388,8 @@ design:
     border: Kantlinje
     background: Bakgrundsfärg
     demo: Demo
+    transparent: Transparent
+    noBorder: Ingen kantlinje
   color:
     colors: Färger
     text: Textfärg
@@ -340,12 +397,25 @@ design:
     pick: Välj färg
     select: Välj önskad färg från paletten
     revert: Återställ
+    hue: Nyans
     info: Justera reglaget för att välja önskad färg för din communitys webbplats. De ljusa och mörka variationerna av den valda färgnyansen kommer att användas i olika delar av hela användargränssnittet.
     alert1: Nu kan du surfa runt på sidan och testa den här färgen, och sedan komma tillbaka hit och bekräfta om du gillar den.
     alert2: Om du uppdaterar sidan eller stänger fönstret/fliken kommer den att återgå till den ursprungliga färgen.
   text:
     title: Text
+    font: Typsnitt
+    style: Stil
+    size: Textstorlek
+    transform: Transformering
     fontStyle: Typsnitt
+    fontSizeOptions:
+      smallest: Minsta
+      smaller: Mindre
+      small: Liten
+      medium: Medel
+      large: Stor
+      larger: Större
+      largest: Största
     textTransform: Texttransform
     fontStyleOptions:
       normal: Normal
@@ -356,9 +426,11 @@ design:
       lowercase: Nedslagning
       capitalize: Kapitalisering
   message:
-    success: Tema har sparats!
+    success: Designinställningarna har sparats
     error: Tema kunde inte sparas
   fonts:
+    heading:
+      title: Rubriktypsnitt
     body:
       title: Typsnitt
       select: Välj typsnitt

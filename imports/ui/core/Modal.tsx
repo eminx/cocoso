@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom';
 import { Trans } from 'react-i18next';
 import { styled } from '/stitches.config';
 
-import { Box, Button } from '/imports/ui/core';
+import { Box } from './Box';
+import { Button } from './Button';
+import { SYSTEM_FONT_CLASS, useSystemFont } from './SystemFont';
 
 // Common props interface
 interface BaseProps {
@@ -13,6 +15,7 @@ interface BaseProps {
   closeOnOverlayClick?: boolean;
   confirmButtonProps?: object;
   confirmText?: string | React.ReactNode;
+  footer?: React.ReactNode;
   hideFooter?: boolean;
   hideHeader?: boolean;
   id: string;
@@ -34,6 +37,7 @@ interface DrawerProps extends BaseProps {
 
 // Modal-specific props
 interface ModalProps extends BaseProps {
+  dark?: boolean;
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full';
 }
 
@@ -53,13 +57,20 @@ const BodyStyled = styled('div', {
 });
 
 const Body = (
-  props: React.HTMLAttributes<HTMLDivElement> & { noPadding?: boolean }
+  props: React.HTMLAttributes<HTMLDivElement> & {
+    dark?: boolean;
+    noPadding?: boolean;
+  }
 ) => {
-  const { noPadding, children, ...rest } = props;
+  const { dark, noPadding, children, ...rest } = props;
   return (
     <BodyStyled
       className="cocoso-modal-body"
       css={{
+        ...(dark && {
+          backgroundColor: 'var(--cocoso-colors-gray-800)',
+          color: 'var(--cocoso-colors-gray-300)',
+        }),
         padding: noPadding ? '0px' : '1.5rem',
       }}
       {...rest}
@@ -172,7 +183,7 @@ const ModalContent = styled('div', {
   boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
   display: 'flex',
   flexDirection: 'column',
-  maxHeight: '90vh',
+  maxHeight: '96vh',
   minHeight: '50vh',
   overflow: 'hidden',
   position: 'relative',
@@ -186,7 +197,7 @@ const ModalContent = styled('div', {
       xl: { maxWidth: '36rem' },
       '2xl': { maxWidth: '42rem' },
       '3xl': { maxWidth: '50rem' },
-      full: { maxWidth: '100vw' },
+      full: { maxWidth: '100vw', height: '100vh' },
     },
     visible: {
       true: {
@@ -198,8 +209,16 @@ const ModalContent = styled('div', {
         transform: 'scale(0.95) translateY(20px)',
       },
     },
+    dark: {
+      true: {
+        backgroundColor: 'var(--cocoso-colors-gray-800)',
+        color: 'var(--cocoso-colors-gray-300)',
+      },
+      false: {},
+    },
   },
   defaultVariants: {
+    dark: false,
     size: 'md',
     visible: false,
   },
@@ -384,6 +403,8 @@ const Content: React.FC<{
   children: React.ReactNode;
   confirmButtonProps?: object;
   confirmText?: string;
+  dark?: boolean;
+  footer?: React.ReactNode;
   hideFooter?: boolean;
   hideHeader?: boolean;
   noPadding?: boolean;
@@ -398,6 +419,8 @@ const Content: React.FC<{
   children,
   confirmButtonProps,
   confirmText,
+  dark = false,
+  footer,
   hideFooter = false,
   hideHeader = false,
   noPadding = false,
@@ -431,9 +454,43 @@ const Content: React.FC<{
     <>
       {/* Header */}
       {!hideHeader ? (
-        <Header>
-          {title ? <Title>{title}</Title> : <div></div>}
-          <CloseButton aria-label="Close" onClick={onClose}>
+        <Header
+          css={
+            dark
+              ? {
+                  backgroundColor: 'var(--cocoso-colors-gray-800)',
+                  borderBottomColor: 'var(--cocoso-colors-gray-700)',
+                  color: 'var(--cocoso-colors-gray-300)',
+                }
+              : undefined
+          }
+        >
+          {title ? (
+            <Title
+              css={
+                dark ? { color: 'var(--cocoso-colors-gray-100)' } : undefined
+              }
+            >
+              {title}
+            </Title>
+          ) : (
+            <div></div>
+          )}
+          <CloseButton
+            aria-label="Close"
+            css={
+              dark
+                ? {
+                    color: 'var(--cocoso-colors-gray-300)',
+                    '&:hover': {
+                      backgroundColor: 'var(--cocoso-colors-gray-700)',
+                      color: 'var(--cocoso-colors-gray-100)',
+                    },
+                  }
+                : undefined
+            }
+            onClick={onClose}
+          >
             <CloseIcon />
           </CloseButton>
         </Header>
@@ -446,6 +503,13 @@ const Content: React.FC<{
               right: '0.2rem',
               top: '0.2rem',
               zIndex: '1406',
+              ...(dark && {
+                color: 'var(--cocoso-colors-gray-300)',
+                '&:hover': {
+                  backgroundColor: 'var(--cocoso-colors-gray-700)',
+                  color: 'var(--cocoso-colors-gray-100)',
+                },
+              }),
             }}
             onClick={onClose}
           >
@@ -455,25 +519,53 @@ const Content: React.FC<{
       )}
 
       {/* Body */}
-      <Body noPadding={noPadding}>{children}</Body>
+      <Body dark={dark} noPadding={noPadding}>
+        {children}
+      </Body>
 
       {/* Footer */}
       {!hideFooter && (
-        <Footer>
-          <Button
-            variant="outline"
-            onClick={handleCancel}
-            {...cancelButtonProps}
-          >
-            {cancelText || (
-              <Trans i18nKey="common:actions.cancel">Cancel</Trans>
-            )}
-          </Button>
-          <Button onClick={handleConfirm} {...confirmButtonProps}>
-            {confirmText || (
-              <Trans i18nKey="common:actions.submit">Confirm</Trans>
-            )}
-          </Button>
+        <Footer
+          css={
+            dark
+              ? {
+                  backgroundColor: 'var(--cocoso-colors-gray-800)',
+                  borderTopColor: 'var(--cocoso-colors-gray-700)',
+                  color: 'var(--cocoso-colors-gray-300)',
+                }
+              : undefined
+          }
+        >
+          {footer ?? (
+            <>
+              <Button
+                variant="outline"
+                onClick={handleCancel}
+                css={
+                  dark
+                    ? {
+                        backgroundColor: 'var(--cocoso-colors-gray-700)',
+                        borderColor: 'var(--cocoso-colors-gray-600)',
+                        color: 'var(--cocoso-colors-gray-100)',
+                        '&:hover': {
+                          backgroundColor: 'var(--cocoso-colors-gray-600)',
+                        },
+                      }
+                    : undefined
+                }
+                {...cancelButtonProps}
+              >
+                {cancelText || (
+                  <Trans i18nKey="common:actions.cancel">Cancel</Trans>
+                )}
+              </Button>
+              <Button onClick={handleConfirm} {...confirmButtonProps}>
+                {confirmText || (
+                  <Trans i18nKey="common:actions.submit">Confirm</Trans>
+                )}
+              </Button>
+            </>
+          )}
         </Footer>
       )}
     </>
@@ -488,6 +580,8 @@ const Modal: React.FC<ModalProps> = ({
   closeOnOverlayClick = true,
   confirmButtonProps,
   confirmText,
+  dark = false,
+  footer,
   hideFooter = false,
   hideHeader = false,
   id = 'modal-portal',
@@ -501,6 +595,7 @@ const Modal: React.FC<ModalProps> = ({
   onSecondaryButtonClick,
 }) => {
   const portalContainer = usePortal(open, onClose, id);
+  const systemFont = useSystemFont();
 
   // Handle overlay click
   const handleOverlayClick = (event: React.MouseEvent) => {
@@ -517,6 +612,8 @@ const Modal: React.FC<ModalProps> = ({
   const modalContent = (
     <Overlay visible={open} onClick={handleOverlayClick} centered>
       <ModalContent
+        className={systemFont ? SYSTEM_FONT_CLASS : undefined}
+        dark={dark}
         size={size}
         visible={open}
         onClick={handleModalContentClick}
@@ -526,6 +623,8 @@ const Modal: React.FC<ModalProps> = ({
           cancelText={cancelText}
           confirmButtonProps={confirmButtonProps}
           confirmText={confirmText}
+          dark={dark}
+          footer={footer}
           hideFooter={hideFooter}
           hideHeader={hideHeader}
           noPadding={noPadding}
@@ -569,6 +668,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   styles,
 }) => {
   const portalContainer = usePortal(open, onClose, 'drawer-portal');
+  const systemFont = useSystemFont();
 
   // Handle overlay click
   const handleOverlayClick = (event: React.MouseEvent) => {
@@ -585,6 +685,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   const drawerContent = (
     <Overlay visible={open} onClick={handleOverlayClick}>
       <DrawerContent
+        className={systemFont ? SYSTEM_FONT_CLASS : undefined}
         position={position}
         size={size}
         css={styles}

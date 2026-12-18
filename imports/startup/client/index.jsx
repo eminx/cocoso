@@ -100,7 +100,17 @@ onPageLoad(async () => {
   };
 
   const router = createBrowserRouter(appRoutes(props));
-  reloadOnNextIdleAfterUpdate(router);
 
-  hydrateRoot(container, <RouterProvider router={router} />);
+  // Only needed for production hot-code pushes. In development this turns
+  // HMR updates into full page reloads after navigation.
+  if (Meteor.isProduction) {
+    reloadOnNextIdleAfterUpdate(router);
+  }
+
+  const app = <RouterProvider router={router} />;
+  if (container.firstElementChild) {
+    hydrateRoot(container, app);
+  } else {
+    createRoot(container).render(app);
+  }
 });

@@ -1,9 +1,9 @@
 import React, { ReactNode, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import LinkIcon from 'lucide-react/dist/esm/icons/link';
 import { Trans } from 'react-i18next';
 import { Helmet } from 'react-helmet';
 import { useAtomValue } from 'jotai';
+import LinkIcon from 'lucide-react/dist/esm/icons/link';
 
 import { isMobileAtom } from '/imports/state';
 import {
@@ -103,6 +103,7 @@ const Header: React.FC<HeaderProps> = ({
       >
         <Box px="2">
           <Heading
+            className="cocoso-heading-font"
             size="lg"
             css={{
               lineHeight: 1,
@@ -115,6 +116,7 @@ const Header: React.FC<HeaderProps> = ({
           </Heading>
           {subTitle && (
             <Heading
+              className="cocoso-body-font"
               size="sm"
               css={{
                 lineHeight: 1,

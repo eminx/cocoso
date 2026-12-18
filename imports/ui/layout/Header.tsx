@@ -12,6 +12,8 @@ import Menu, { MenuItem } from '/imports/ui/generic/Menu';
 import { getMenuItemsVisible } from '/imports/ui/listing/helpers';
 import { parseTitle } from '/imports/api/_utils/shared';
 
+import MenuDrawer from './MenuDrawer';
+
 const isClient = Meteor?.isClient;
 
 if (isClient) {
@@ -23,8 +25,8 @@ const baseTextStyles = {
   borderBottomWidth: '2px',
   borderBottomStyle: 'solid',
   borderBottomColor: 'transparent',
-  fontFamily: 'Raleway, sans-serif',
-  fontSize: 16,
+  fontFamily: 'var(--cocoso-menu-font-family)',
+  fontSize: 'var(--cocoso-menu-font-size)',
   fontWeight: '500',
 };
 
@@ -142,11 +144,11 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
   const { isBurgerMenuOnDesktop, isBurgerMenuOnMobile } = settings || {};
 
   if (isDesktop && isBurgerMenuOnDesktop) {
-    return null;
+    return <MenuDrawer />;
   }
 
   if (!isDesktop && isBurgerMenuOnMobile) {
-    return null;
+    return <MenuDrawer />;
   }
 
   const menuItems = getMenuItemsVisible(settings?.menu, role);
@@ -167,78 +169,57 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
     return `/${item.name}`;
   };
 
+  const logoPlacement = Host?.theme?.logo?.placement;
+  const justifyValue =
+    logoPlacement === 'left'
+      ? 'flex-end'
+      : logoPlacement === 'right'
+      ? 'flex-start'
+      : 'center';
+
   return (
-    <Center
+    <Flex
+      align="center"
       data-burger-mobile={isBurgerMenuOnMobile ? 'true' : 'false'}
       data-desktop-mobile={isBurgerMenuOnDesktop ? 'true' : 'false'}
       id="main-menu"
-      mb="4"
-      px="4"
+      justify={justifyValue}
+      p="2"
+      pb="3"
+      wrap="wrap"
+      css={{ ...menuStyles, fontFamily: 'var(--cocoso-menu-font-family)' }}
     >
-      <Flex
-        align="center"
-        justify="center"
-        mb="2"
-        p="2"
-        pb="3"
-        wrap="wrap"
-        style={menuStyles}
-      >
-        {menuItems?.map((item, index) =>
-          item.name === 'info' ? (
-            <Box
-              key="info"
-              css={{
-                display: 'flex',
-                alignItems: 'center',
-                transform: 'translateY(0.07rem)',
-                zIndex: 999,
-              }}
-            >
-              <InfoPagesMenu
-                label={item.label}
-                menuStyles={menuStyles}
-                pageTitles={pageTitles}
-                pathname={pathname}
-              />
-            </Box>
-          ) : (
-            <Link
-              key={item.name}
-              className="main-menu-item"
-              to={getMenuItemLink(item)}
-            >
-              <Box as="span" px="2">
-                <Text
-                  css={{
-                    ...baseTextStyles,
-                    borderBottomColor: isCurrentContext(item, index)
-                      ? menuStyles.color
-                      : 'transparent',
-                    color: menuStyles?.color,
-                    '&:hover': {
-                      borderBottomColor: menuStyles?.color,
-                      borderBottomWidth: '1px',
-                    },
-                  }}
-                >
-                  {item.label}
-                </Text>
-              </Box>
-            </Link>
-          )
-        )}
-
-        {Host?.isPortalHost && (
-          <Link key="communities" className="main-menu-item" to="/communities">
+      {menuItems?.map((item, index) =>
+        item.name === 'info' ? (
+          <Box
+            key="info"
+            css={{
+              display: 'flex',
+              alignItems: 'center',
+              transform: 'translateY(0.07rem)',
+              zIndex: 999,
+            }}
+          >
+            <InfoPagesMenu
+              label={item.label}
+              menuStyles={menuStyles}
+              pageTitles={pageTitles}
+              pathname={pathname}
+            />
+          </Box>
+        ) : (
+          <Link
+            key={item.name}
+            className="main-menu-item"
+            to={getMenuItemLink(item)}
+          >
             <Box as="span" px="2">
               <Text
                 css={{
                   ...baseTextStyles,
-                  borderBottomColor:
-                    pathname === '/communities'
-                      ? menuStyles.color
-                      : 'transparent',
+                  borderBottomColor: isCurrentContext(item, index)
+                    ? menuStyles.color
+                    : 'transparent',
                   color: menuStyles?.color,
                   '&:hover': {
                     borderBottomColor: menuStyles?.color,
@@ -246,61 +227,152 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
                   },
                 }}
               >
-                <Trans i18nKey="common:platform.communities">Communities</Trans>
+                {item.label}
               </Text>
             </Box>
           </Link>
+        )
+      )}
+
+      {Host?.isPortalHost && (
+        <Link key="communities" className="main-menu-item" to="/communities">
+          <Box as="span" px="2">
+            <Text
+              css={{
+                ...baseTextStyles,
+                borderBottomColor:
+                  pathname === '/communities'
+                    ? menuStyles.color
+                    : 'transparent',
+                color: menuStyles?.color,
+                '&:hover': {
+                  borderBottomColor: menuStyles?.color,
+                  borderBottomWidth: '1px',
+                },
+              }}
+            >
+              <Trans i18nKey="common:platform.communities">Communities</Trans>
+            </Text>
+          </Box>
+        </Link>
+      )}
+    </Flex>
+  );
+}
+
+function Logo({ Host }: { Host: any }) {
+  const logo = Host.logo;
+  const logoHeight = Host?.theme?.logo?.height ?? '96';
+
+  const logoPlacement = Host?.theme?.logo?.placement ?? 'center';
+
+  return (
+    <Link className="logo-container" to="/">
+      <Box>
+        {logo ? (
+          <Image
+            alt={`${Host?.settings?.name} logo`}
+            className="logo"
+            src={logo}
+            css={{
+              height: `${logoHeight}px`,
+              maxWidth: '480px',
+              objectFit: 'contain',
+              width: '100%',
+            }}
+          />
+        ) : (
+          <Heading
+            color="theme.800"
+            fontWeight="400"
+            css={{ fontFamily: 'Raleway, sans-serif' }}
+          >
+            {Host?.settings?.name}
+          </Heading>
         )}
-      </Flex>
-    </Center>
+        {Host?.taglineActive && Host?.tagline && (
+          <div
+            className="logo-tagline"
+            style={{
+              textAlign: logoPlacement,
+              ...(logoPlacement === 'center'
+                ? { left: '50%', transform: 'translateX(-50%)' }
+                : logoPlacement === 'left'
+                ? { left: '0' }
+                : { right: '0' }),
+            }}
+          >
+            {Host.tagline}
+          </div>
+        )}
+      </Box>
+    </Link>
   );
 }
 
 export interface HeaderProps {
   currentHost: any;
   pageTitles: any[];
-  isLogoSmall?: boolean;
 }
 
-export default function Header({
-  currentHost,
-  pageTitles,
-  isLogoSmall = false,
-}: HeaderProps) {
+const logoProps = {
+  align: 'center',
+  gap: '12',
+  id: 'header',
+  justify: 'space-between',
+  p: '6',
+  w: '100%',
+};
+
+export default function Header({ currentHost, pageTitles }: HeaderProps) {
+  const isDesktop = useAtomValue(isDesktopAtom);
+
   if (!currentHost) {
     return null;
   }
 
-  return (
-    <Box id="header" w="100%">
-      <Center p="6">
-        <Link className="logo-container" to="/">
-          <Box css={{ maxHeight: isLogoSmall ? '48px' : '96px' }}>
-            {currentHost.logo ? (
-              <Image
-                alt={`${currentHost?.settings?.name} logo`}
-                src={currentHost.logo}
-                css={{
-                  height: isLogoSmall ? '48px' : '96px',
-                  maxWidth: '360px',
-                  objectFit: 'contain',
-                  width: '100%',
-                }}
-              />
-            ) : (
-              <Heading
-                color="theme.800"
-                fontWeight="400"
-                fontFamily="Raleway, sans-serif"
-              >
-                {currentHost?.settings?.name}
-              </Heading>
-            )}
-          </Box>
-        </Link>
-      </Center>
+  const logoPlacement = currentHost?.theme?.logo?.placement ?? 'center';
+  const hasTagline = Boolean(
+    currentHost?.taglineActive && currentHost?.tagline
+  );
+  const taglineSpaceStyles = hasTagline
+    ? { paddingBottom: '3.5rem' }
+    : undefined;
+  const { isBurgerMenuOnDesktop, isBurgerMenuOnMobile } =
+    currentHost?.settings ?? {};
 
-      <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+  if (logoPlacement === 'left') {
+    return (
+      <Flex {...logoProps} css={taglineSpaceStyles}>
+        <Logo Host={currentHost} />
+        <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+      </Flex>
+    );
+  }
+
+  if (logoPlacement === 'right') {
+    return (
+      <Flex {...logoProps} css={taglineSpaceStyles}>
+        <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+        <Logo Host={currentHost} />
+      </Flex>
+    );
+  }
+
+  const isBurgerMenuOn = isDesktop
+    ? isBurgerMenuOnDesktop
+    : isBurgerMenuOnMobile;
+
+  return (
+    <Box id="header" mb="6" w="100%">
+      <Center p="6" css={taglineSpaceStyles}>
+        <Logo Host={currentHost} />
+      </Center>
+      {!isBurgerMenuOn && (
+        <Center>
+          <HeaderMenu Host={currentHost} pageTitles={pageTitles} />
+        </Center>
+      )}
     </Box>
   );
 }

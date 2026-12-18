@@ -37,9 +37,18 @@ Hosts.schema = new SimpleSchema({
   _id: Schemas.Id,
   host: Schemas.Hostname,
 
+  createdAt: { type: Date },
+  emails: { type: Array },
+  'emails.$': new SimpleSchema(SchemasHost.emailTemplate),
+  isPortalHost: { type: Boolean, optional: true },
+
   logo: { type: String, optional: true },
   logoLegacy: { type: String, optional: true },
   logoPng: { type: String, optional: true },
+  registeredBy: { type: Object, optional: true },
+  'registeredBy.username': { type: String },
+  'registeredBy.userId': { type: String },
+  'registeredBy.date': { type: Date },
 
   settings: { type: Object },
   'settings.name': { type: String },
@@ -50,7 +59,6 @@ Hosts.schema = new SimpleSchema({
   'settings.lang': { type: String, optional: true },
   'settings.menu': { type: Array },
   'settings.menu.$': new SimpleSchema(SchemasHost.menu),
-  'settings.mainColor': { type: Object, optional: true },
   'settings.backgroundColor': { type: String, optional: true },
   'settings.backgroundImage': { type: String, optional: true },
   'settings.footer': { type: String, optional: true },
@@ -70,6 +78,10 @@ Hosts.schema = new SimpleSchema({
     optional: true,
     defaultValue: 'all',
   },
+
+  tagline: { type: String, optional: true, min: 3, max: 48 },
+  taglineActive: { type: Boolean, optional: true, defaultValue: false },
+
   theme: { type: Object, optional: true },
   'theme.hue': { type: String, optional: true },
   'theme.body': { type: Object, optional: true },
@@ -78,6 +90,15 @@ Hosts.schema = new SimpleSchema({
   'theme.body.backgroundRepeat': { type: String, optional: true },
   'theme.body.borderRadius': { type: String, optional: true },
   'theme.body.fontFamily': { type: String, optional: true },
+  'theme.heading': { type: Object, optional: true },
+  'theme.heading.fontFamily': { type: String, optional: true },
+  'theme.logo': { type: Object, optional: true },
+  'theme.logo.height': { type: String, optional: true },
+  'theme.logo.placement': {
+    type: String,
+    optional: true,
+    allowedValues: ['left', 'center', 'right'],
+  },
   'theme.menu': { type: Object, optional: true },
   'theme.menu.backgroundColor': { type: String, optional: true },
   'theme.menu.borderColor': { type: String, optional: true },
@@ -85,21 +106,15 @@ Hosts.schema = new SimpleSchema({
   'theme.menu.borderStyle': { type: String, optional: true },
   'theme.menu.borderWidth': { type: String, optional: true },
   'theme.menu.color': { type: String, optional: true },
+  'theme.menu.fontFamily': { type: String, optional: true },
+  'theme.menu.fontSize': { type: String, optional: true },
   'theme.menu.fontStyle': { type: String, optional: true },
   'theme.menu.textTransform': { type: String, optional: true },
-  'theme.variant': { type: String, optional: true },
-
-  emails: { type: Array },
-  'emails.$': new SimpleSchema(SchemasHost.emailTemplate),
-
-  createdAt: { type: Date },
-
-  isPortalHost: { type: Boolean, optional: true },
-
-  registeredBy: { type: Object, optional: true },
-  'registeredBy.username': { type: String },
-  'registeredBy.userId': { type: String },
-  'registeredBy.date': { type: Date },
+  'theme.variant': {
+    type: String,
+    optional: true,
+    allowedValues: ['gray', 'custom'],
+  },
 
   verifiedBy: { type: Object, optional: true },
   'verifiedBy.username': { type: String },
