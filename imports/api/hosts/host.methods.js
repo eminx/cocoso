@@ -2,7 +2,7 @@ import { Meteor } from 'meteor/meteor';
 import { check } from 'meteor/check';
 
 import Platform from '/imports/api/platform/platform';
-import { getHost } from '../_utils/shared';
+import { getHost, sanitizeHostBackgroundImage } from '../_utils/shared';
 import Hosts from './host';
 import Pages from '../pages/page';
 import {
@@ -73,7 +73,7 @@ Meteor.methods({
   async getPortalHost() {
     try {
       const portalHost = await Hosts.findOneAsync({ isPortalHost: true });
-      return portalHost;
+      return sanitizeHostBackgroundImage(portalHost);
     } catch (error) {
       throw new Meteor.Error(error);
     }
@@ -99,14 +99,14 @@ Meteor.methods({
       );
       const platform = await Platform.findOneAsync();
       const isPortalHost = platform?.portalHost === host;
-      return { ...currentHost, isPortalHost };
+      return sanitizeHostBackgroundImage({ ...currentHost, isPortalHost });
     } catch (error) {
       throw new Meteor.Error(error);
     }
   },
 
   async getHost(host) {
-    return await Hosts.findOneAsync(
+    const foundHost = await Hosts.findOneAsync(
       { host },
       {
         fields: {
@@ -122,11 +122,24 @@ Meteor.methods({
         },
       }
     );
+    return sanitizeHostBackgroundImage(foundHost);
   },
 
   async getAllHosts() {
     try {
-      const hosts = await Hosts.find().fetchAsync();
+      const hosts = await Hosts.find(
+        {},
+        {
+          fields: {
+            host: 1,
+            logo: 1,
+            createdAt: 1,
+            'settings.name': 1,
+            'settings.city': 1,
+            'settings.country': 1,
+          },
+        }
+      ).fetchAsync();
 
       const counts = await Memberships.rawCollection()
         .aggregate([{ $group: { _id: '$host', count: { $sum: 1 } } }])
@@ -252,6 +265,17 @@ Meteor.methods({
 
     if (!currentUser || !(await isAdmin(currentUser._id, host))) {
       throw new Meteor.Error('You are not allowed!');
+    }
+
+    const backgroundImage = theme?.body?.backgroundImage;
+    if (
+      typeof backgroundImage === 'string' &&
+      backgroundImage.startsWith('data:')
+    ) {
+      throw new Meteor.Error(
+        'invalid-background-image',
+        'Background image must be uploaded, not embedded as a data URL'
+      );
     }
 
     try {

@@ -14,6 +14,7 @@ import appRoutes from '/imports/appRoutes';
 import { getGlobalStyles } from '/imports/ui/utils/globalStylesManager';
 import i18n from '/imports/startup/i18n';
 import { resolveLangFromRequest } from '/imports/api/_utils/i18n/serverI18n';
+import { sanitizeHostBackgroundImage } from '/imports/api/_utils/shared';
 
 let stitchesConfig = null;
 
@@ -35,7 +36,9 @@ export default async function serverRenderer(sink) {
       stitchesConfig = await import('/stitches.config');
     }
     // 0.25rem matches defaultTheme.body.borderRadius (imports/startup/constants.js)
-    const globalCssString = getGlobalStyles({ body: { borderRadius: '0.25rem' } });
+    const globalCssString = getGlobalStyles({
+      body: { borderRadius: '0.25rem' },
+    });
     sink.appendToHead(`
       <style id="global-theme">${globalCssString}</style>
       <style id="stitches">${stitchesConfig.getCssText()}</style>
@@ -43,7 +46,7 @@ export default async function serverRenderer(sink) {
     return;
   }
 
-  const Host = await Hosts.findOneAsync({ host });
+  const Host = sanitizeHostBackgroundImage(await Hosts.findOneAsync({ host }));
   const allHosts = await Meteor.callAsync('getAllHosts');
   const platform = await Platform.findOneAsync();
   const pages = await Meteor.callAsync('getPageTitles');

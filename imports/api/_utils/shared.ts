@@ -616,6 +616,35 @@ function debounce<T extends (...args: unknown[]) => void>(
 const getHost = (self: MeteorContext | undefined): string | undefined =>
   self?.connection?.httpHeaders?.host;
 
+// Background images must be stored as uploaded URLs, never inline data URLs.
+// Older versions of the design editor could persist a FileReader data URL in
+// `theme.body.backgroundImage`; a single multi-MB value is then read and
+// inlined into every SSR response, exhausting server memory. Treat oversized
+// embedded values as unset instead of rendering them.
+const MAX_INLINE_BACKGROUND_IMAGE_LENGTH = 600_000;
+
+export const sanitizeHostBackgroundImage = (host: any) => {
+  const backgroundImage = host?.theme?.body?.backgroundImage;
+  if (
+    typeof backgroundImage !== 'string' ||
+    !backgroundImage.startsWith('data:') ||
+    backgroundImage.length <= MAX_INLINE_BACKGROUND_IMAGE_LENGTH
+  ) {
+    return host;
+  }
+
+  return {
+    ...host,
+    theme: {
+      ...host.theme,
+      body: {
+        ...host.theme.body,
+        backgroundImage: 'none',
+      },
+    },
+  };
+};
+
 const siteUrl = Meteor.absoluteUrl();
 
 async function filterListingWithPublicHostMenuItem(
