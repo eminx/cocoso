@@ -185,8 +185,8 @@ export interface DateAndTime {
  * Note: Different from Category which uses categoryId for embedded documents
  */
 export interface CategoryItem {
-  _id: string;
-  label: string;
+  _id: string | undefined;
+  label: string | undefined;
   categoryId?: string;
   color?: string;
 }

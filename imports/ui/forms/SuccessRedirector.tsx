@@ -7,7 +7,7 @@ import { initialLoader, loaderAtom } from '/imports/ui/utils/loaderHandler';
 export interface SuccessRedirectorProps {
   context?: string;
   forEdit?: boolean;
-  ping?: string;
+  ping?: string | null;
   children?: React.ReactNode;
 }
 

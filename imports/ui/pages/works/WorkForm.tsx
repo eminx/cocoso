@@ -67,7 +67,7 @@ export default function WorkForm({ work, onFinalize }: WorkFormProps) {
     try {
       const categories = await call('getCategories');
       if (!categories || !Array.isArray(categories)) return;
-      setState((prevState) => ({
+      setState((prevState: any) => ({
         ...prevState,
         categories: categories?.sort((a, b) => a.label.localeCompare(b.label)),
       }));
@@ -111,8 +111,8 @@ export default function WorkForm({ work, onFinalize }: WorkFormProps) {
     const newWork: WorkData = {
       ...state.formValues,
       category: {
-        label: selectedCategory.label,
-        _id: selectedCategory._id,
+        label: selectedCategory?.label,
+        _id: selectedCategory?._id,
       },
       images,
     };
@@ -141,7 +141,7 @@ export default function WorkForm({ work, onFinalize }: WorkFormProps) {
       const newCategoryId = await call('addNewCategory', categoryLabel, 'work');
       message.success(tc('message.success.create'));
       await getCategories();
-      setState((prevState) => ({
+      setState((prevState: any) => ({
         ...prevState,
         selectedCategory: {
           categoryId: newCategoryId,
@@ -158,6 +158,7 @@ export default function WorkForm({ work, onFinalize }: WorkFormProps) {
     <GenericEntryForm
       childrenIndex={2}
       defaultValues={work || emptyFormValues}
+      //@ts-ignore
       formFields={workFormFields(t, tc)}
       onSubmit={handleSubmit}
     >
@@ -186,14 +187,19 @@ export default function WorkForm({ work, onFinalize }: WorkFormProps) {
           placeholder={t('works.category.holder')}
           options={state.categories}
           value={state.selectedCategory}
+          //@ts-ignore
           style={{
             width: '100%',
             marginTop: '1rem',
           }}
           styles={{
+            menu: (base) => ({
+              ...base,
+              zIndex: 12,
+            }),
             control: cocosoReactSelectAdapter,
           }}
-          getOptionValue={(option) => option._id}
+          getOptionValue={(option: any) => option?._id}
           onChange={handleAutoCompleteSelectChange}
           onCreateOption={(newCategory) => createCategory(newCategory)}
         />

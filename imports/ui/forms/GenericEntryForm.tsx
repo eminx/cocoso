@@ -46,9 +46,9 @@ interface GenericEntryFormProps {
   childrenIndex?: number;
   children?: React.ReactNode;
   defaultValues?: Record<string, any> | null;
-  formFields: FormFieldItem[];
+  formFields: () => FormFieldItem[];
   isSubmitButtonDisabled: boolean;
-  onSubmit: () => void;
+  onSubmit: (formValues: Record<string, any>) => void;
 }
 
 function FieldItemHandler({ control, item, register }: FieldItemHandlerProps) {

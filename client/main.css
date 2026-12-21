@@ -1761,7 +1761,7 @@ body {
   position: sticky;
   top: 0;
   transition: box-shadow 0.2s ease;
-  z-index: 100;
+  z-index: 10;
 }
 .cocoso-modal-body .quill > .ql-toolbar.ql-snow {
   background: var(--cocoso-colors-gray-50);

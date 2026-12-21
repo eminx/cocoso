@@ -23,7 +23,7 @@ export default function NewWork() {
 
   return (
     <SuccessRedirector
-      context={`@${currentUser.username}/works`}
+      context={`@${currentUser?.username}/works`}
       ping={newEntryId}
     >
       <WorkForm onFinalize={createWork} />

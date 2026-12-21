@@ -184,6 +184,7 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
       data-desktop-mobile={isBurgerMenuOnDesktop ? 'true' : 'false'}
       id="main-menu"
       justify={justifyValue}
+      mx="2"
       p="2"
       pb="3"
       wrap="wrap"
