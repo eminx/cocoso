@@ -247,6 +247,29 @@ class RouteErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('Route loading error:', error, errorInfo);
+
+    // After a new deploy, an old tab can still request a lazy chunk from the
+    // previous bundle and get "Cannot find module". Reload once to pull the
+    // current bundle instead of leaving the user on the error screen.
+    const message = String(error?.message || '');
+    const isStaleChunkError =
+      message.includes('Cannot find module') ||
+      message.includes('Loading chunk') ||
+      message.includes('ChunkLoadError');
+
+    if (!isStaleChunkError || typeof window === 'undefined') return;
+
+    try {
+      const reloadKey = 'cocoso_last_chunk_error_reload';
+      const lastReload = Number(sessionStorage.getItem(reloadKey) || 0);
+      // Guard against reload loops if a module is genuinely missing.
+      if (Date.now() - lastReload > 30000) {
+        sessionStorage.setItem(reloadKey, String(Date.now()));
+        window.location.reload();
+      }
+    } catch {
+      // Storage unavailable (private mode etc.) — leave the error screen.
+    }
   }
 
   render() {

@@ -655,7 +655,10 @@ async function filterListingWithPublicHostMenuItem(
   const hostsWithPublicListing = (
     await Promise.all(
       [...hostsSet].map(async (host) => {
-        const Host = await Hosts.findOneAsync({ host });
+        const Host = await Hosts.findOneAsync(
+          { host },
+          { fields: { 'settings.menu': 1 } }
+        );
         const visible =
           Host?.settings?.menu?.find((item: MenuItem) => item.name === listing)
             ?.visibility === 'everyone';
