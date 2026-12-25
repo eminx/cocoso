@@ -218,8 +218,9 @@ export default function ComposablePageHybrid({
         {hideTitle ? null : (
           <Heading
             className="cocoso-heading-font"
-            css={{ textAlign: 'center', margin: '1.5rem 0 0.5rem' }}
+            css={{ margin: '1.5rem 0 0.5rem' }}
             size="lg"
+            textAlign="center"
           >
             {composablePage.title}
           </Heading>

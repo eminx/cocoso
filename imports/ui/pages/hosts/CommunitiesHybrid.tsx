@@ -116,7 +116,13 @@ export default function CommunitiesHybrid({ Host, hosts }) {
 
   return (
     <>
-      <Heading as="h1" size="lg" textAlign="center">
+      <Heading
+        as="h1"
+        className="cocoso-heading-font"
+        size="lg"
+        textAlign="center"
+        css={{ margin: 0 }}
+      >
         <Trans i18nKey="common:platform.communities">Communities</Trans>
       </Heading>
       <Center py="2">
