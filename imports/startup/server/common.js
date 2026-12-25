@@ -14,6 +14,23 @@ import mailtranslations from './mailtranslations';
 
 const { cdn_server } = Meteor.settings;
 
+// This app serves multiple tenant hostnames, while ROOT_URL points at the
+// platform portal. Meteor's dynamic-import package would otherwise POST lazy
+// chunk requests to ROOT_URL (portal.fanus.app), making every tenant site's
+// chunk load cross-origin. Force it to use the current location origin so
+// loadable()/import() chunks load same-origin from whichever tenant domain
+// the visitor is on.
+if (!Meteor.settings.public) {
+  Meteor.settings.public = {};
+}
+Meteor.settings.public.packages = {
+  ...(Meteor.settings.public.packages || {}),
+  'dynamic-import': {
+    ...((Meteor.settings.public.packages || {})['dynamic-import'] || {}),
+    useLocationOrigin: true,
+  },
+};
+
 function setupSMTP() {
   const smtp = Meteor.settings?.mailCredentials?.smtp;
   const authDomain = Meteor.settings?.public?.authDomain;
