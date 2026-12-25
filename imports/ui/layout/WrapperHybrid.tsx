@@ -7,14 +7,11 @@ import { useHydrateAtoms } from 'jotai/utils';
 import { useAtom, useSetAtom } from 'jotai';
 import { Toaster } from 'react-hot-toast';
 import dayjs from 'dayjs';
+import updateLocale from 'dayjs/plugin/updateLocale';
 import 'dayjs/locale/en-gb';
 import 'dayjs/locale/sv';
 import 'dayjs/locale/tr';
-import updateLocale from 'dayjs/plugin/updateLocale';
 
-import useMediaQuery from '/imports/api/_utils/useMediaQuery';
-import Memberships from '/imports/api/memberships/membership';
-import i18n from '/imports/startup/i18n';
 import {
   allHostsAtom,
   currentHostAtom,
@@ -26,10 +23,13 @@ import {
   isMobileAtom,
   renderedAtom,
 } from '/imports/state';
+import i18n from '/imports/startup/i18n';
+import { Box, Loader } from '/imports/ui/core';
+import useMediaQuery from '/imports/api/_utils/useMediaQuery';
+import Memberships from '/imports/api/memberships/membership';
 import { applyGlobalStyles } from '/imports/ui/utils/globalStylesManager';
 import { restoreKeyFromSession } from '/imports/utils/setupEncryption';
 import { call } from '/imports/api/_utils/shared';
-import { Box, Loader } from '/imports/ui/core';
 
 import HelmetHybrid from './HelmetHybrid';
 import DummyWrapper from './DummyWrapper';
@@ -157,6 +157,10 @@ export default function WrapperHybrid({
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  const pushDown =
+    // Boolean(platform?.isFederationLayout) ||
+    !isDesktopValue || currentHost?.theme?.logo?.placement !== 'center';
+
   return (
     <>
       <HelmetHybrid Host={currentHost || Host} />
@@ -164,7 +168,7 @@ export default function WrapperHybrid({
       <I18nextProvider i18n={i18nInstance || i18n}>
         <Suspense fallback={<Loader />}>
           <DummyWrapper
-            animate={rendered}
+            animate={pushDown && rendered}
             theme={currentHost?.theme || Host?.theme}
           >
             {rendered && !adminPage && <TopBarHandler slideStart={rendered} />}
