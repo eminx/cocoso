@@ -151,15 +151,12 @@ export default function WrapperHybrid({
   const adminPage = ['admin', 'superadmin'].includes(pathnameSplitted[1]);
 
   useEffect(() => {
-    // if (pathnameSplitted[1][0] === '@' && !pathnameSplitted[3]) {
-    //   return;
-    // }
     window.scrollTo(0, 0);
   }, [pathname]);
 
   const pushDown =
-    // Boolean(platform?.isFederationLayout) ||
-    !isDesktopValue || currentHost?.theme?.logo?.placement !== 'center';
+    !isDesktopValue ||
+    ['right', 'left'].includes(currentHost?.theme?.logo?.placement);
 
   return (
     <>
