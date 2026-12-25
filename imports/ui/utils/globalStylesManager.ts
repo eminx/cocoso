@@ -11,17 +11,21 @@
 // 50%. Chroma is clamped to the sRGB gamut per hue/step so the browser never
 // has to gamut-map the colour (which shifts hue and muddies the ramp).
 
+// Lightness ramp tuned to keep the middle/dark steps readable instead of
+// collapsing 500–900 toward black. The old HSL ramp had a wider, more even
+// visual spread across the whole scale; these OKLCH values approximate that
+// while staying perceptually uniform across hues.
 const LIGHTNESS: Record<string, number> = {
   '50': 0.97,
-  '100': 0.92,
-  '200': 0.85,
-  '300': 0.75,
-  '400': 0.65,
-  '500': 0.5,
-  '600': 0.38,
-  '700': 0.26,
-  '800': 0.18,
-  '900': 0.12,
+  '100': 0.93,
+  '200': 0.87,
+  '300': 0.79,
+  '400': 0.71,
+  '500': 0.61,
+  '600': 0.5,
+  '700': 0.39,
+  '800': 0.29,
+  '900': 0.19,
 };
 
 // Target chroma per step. This roughly matches the saturation of the old

@@ -106,7 +106,7 @@ export default function CommunitiesHybrid({ Host, hosts }) {
   };
 
   const handleActionButtonClick = () => {
-    window.location.href = `https://${modalItem.host}`;
+    window.location.href = `https://${modalItem?.host}`;
   };
 
   const hostsSorted = getHostsSorted();

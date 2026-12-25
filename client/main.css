@@ -128,7 +128,7 @@ img {
 }
 
 .logo-tagline {
-  color: var(--cocoso-colors-gray-700);
+  color: var(--cocoso-colors-theme-600);
   font-family: var(--cocoso-system-font-family);
   font-size: 1.2rem;
   font-style: italic;

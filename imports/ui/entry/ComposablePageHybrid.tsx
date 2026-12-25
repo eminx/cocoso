@@ -219,7 +219,7 @@ export default function ComposablePageHybrid({
           <Heading
             className="cocoso-heading-font"
             css={{ textAlign: 'center', margin: '1.5rem 0 0.5rem' }}
-            size="xl"
+            size="lg"
           >
             {composablePage.title}
           </Heading>
