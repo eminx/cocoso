@@ -321,6 +321,7 @@ const logoProps = {
   id: 'header',
   justify: 'space-between',
   p: '6',
+  pb: '4',
   mb: '4',
   w: '100%',
 };
