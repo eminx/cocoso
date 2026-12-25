@@ -93,11 +93,15 @@ img {
     var(--cocoso-colors-theme-50) 0%,
     rgba(255, 255, 255, 1) 100%
   );
+
+  @media (max-width: 960px) {
+    width: 100%;
+  }
 }
 
-@media (max-width: 960px) {
-  #main-viewport {
-    width: 100%;
+#header {
+  @media (max-width: 960px) {
+    flex-wrap: wrap;
   }
 }
 

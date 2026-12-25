@@ -197,7 +197,9 @@ export const getGlobalStyles = (theme: any): string => {
       --cocoso-body-font-family: var(--cocoso-theme-body-font-family);
       --cocoso-menu-font-family: var(--cocoso-theme-menu-font-family);
       --cocoso-menu-font-size: ${theme?.menu?.fontSize || '16px'};
-      --cocoso-heading-font-family: var(--cocoso-ui-heading-font-family);
+      /* Headings default to the host's chosen heading font. System-font
+         contexts (admin, modals, popups) reset this to the UI heading font. */
+      --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
     }
 
     /* General UI defaults to the system stack; user-generated body content
@@ -230,7 +232,8 @@ export const getGlobalStyles = (theme: any): string => {
       font-family: var(--cocoso-system-font-family);
     }
 
-    /* Opt into the host's heading font (listing page titles + entry titles). */
+    /* Re-opt into the host's heading font inside system-font contexts (or
+       for other elements that should share the heading font). */
     .cocoso-heading-font {
       --cocoso-heading-font-family: var(--cocoso-theme-heading-font-family);
       font-family: var(--cocoso-heading-font-family);

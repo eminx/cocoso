@@ -200,8 +200,7 @@ export default function PageHeading({
             <div ref={headingWrapRef}>
               <Heading
                 as="h1"
-                className="cocoso-heading-font"
-                size="lg"
+                size="xl"
                 textAlign="center"
                 css={{ marginBottom: 0 }}
               >

@@ -186,7 +186,6 @@ function HeaderMenu({ Host, pageTitles }: HeaderMenuProps) {
       justify={justifyValue}
       mx="2"
       p="2"
-      pb="3"
       wrap="wrap"
       css={{ ...menuStyles, fontFamily: 'var(--cocoso-menu-font-family)' }}
     >
@@ -322,6 +321,7 @@ const logoProps = {
   id: 'header',
   justify: 'space-between',
   p: '6',
+  mb: '4',
   w: '100%',
 };
 
